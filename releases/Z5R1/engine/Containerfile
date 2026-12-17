@@ -1,0 +1,23 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE} AS compiler
+USER root
+COPY packages/ /tmp/packages/
+RUN set -eu; . /etc/os-release; test "$VERSION_CODENAME" = noble; \
+    mkdir -p /opt/tools; for f in /tmp/packages/*.deb; do dpkg-deb -x "$f" /opt/tools; done
+ENV PATH=/opt/tools/usr/bin:$PATH
+ENV LD_LIBRARY_PATH=/opt/tools/usr/lib/x86_64-linux-gnu:/millet-z:/opt/rocm/lib
+WORKDIR /z5-src
+COPY src/ ./
+COPY compile.sh /compile.sh
+ARG JOBS=4
+RUN sh /compile.sh
+FROM ${BASE_IMAGE}
+COPY --from=compiler /out/z5/ /opt/spitfire-z5/
+COPY NAMEPLATE.txt /opt/spitfire-z5/
+ENV LD_LIBRARY_PATH=/opt/spitfire-z5:/millet-z:/opt/rocm/lib
+ENV GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+RUN set -eu; ldd -r /millet-z/llama-server > /tmp/z5-links 2>&1; \
+    cat /tmp/z5-links; grep -F '=> /opt/spitfire-z5/libggml-cpu.so' /tmp/z5-links; \
+    ! grep -E 'not found|undefined symbol' /tmp/z5-links || exit 1; \
+    rm /tmp/z5-links; cat /opt/spitfire-z5/NAMEPLATE.txt
+ENTRYPOINT ["/millet-z/llama-server"]

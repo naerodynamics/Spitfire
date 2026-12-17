@@ -1,0 +1,52 @@
+{
+  "qwen4exp-moe": {
+    "synthetic_gguf_sha256": "640101f4e566b5994e6622baf669ce0e8dd86ed9acca6329a3ad5c340916d775",
+    "rows": 96,
+    "vocabulary": 128,
+    "max_abs_difference": 2.9802322387695312e-08,
+    "normalized_squared_error": 6.549182493519259e-15,
+    "top1_matches": 96,
+    "stock_cpu_sha256": "bb63f184856f08d9f49c953daf7ec559d3191610d851ccbe2869a9e85f76004c",
+    "ported_cpu_sha256": "8e715e1c5ff90f12ba6fbb41722b8128138b4ff0fc8f1830d50a7166b4a8e006"
+  },
+  "qwen35moe-moe": {
+    "synthetic_gguf_sha256": "9bc0d338e00f81e84d3979542d1c1fdc76be0b2f73df06f140611fdad05b3df4",
+    "rows": 96,
+    "vocabulary": 128,
+    "max_abs_difference": 1.1920928955078125e-07,
+    "normalized_squared_error": 9.26459183693649e-15,
+    "top1_matches": 96,
+    "stock_cpu_sha256": "4830531ee5b18904536355a66f4d36e6552dbb452b2d89bcd874124f53598282",
+    "ported_cpu_sha256": "c0d94189ac2e42698beb024b4f5506708f49d19e9e2ed270284bf5529efa26ff"
+  },
+  "llama-dense": {
+    "synthetic_gguf_sha256": "7578eac4277724e12d9a37e57b685916e0e26ef2920c777f9c407ee35cbe9dcd",
+    "rows": 96,
+    "vocabulary": 128,
+    "max_abs_difference": 2.8312206268310547e-07,
+    "normalized_squared_error": 3.4274281892342594e-14,
+    "top1_matches": 96,
+    "stock_cpu_sha256": "ea4e9a8c6c03d024a8aed46b2938555ff8c579a49cdca61ff6f1a68e2d58c25c",
+    "ported_cpu_sha256": "3fc6fc34d4c21428a4518407cd24f2f0000f985e0944226a0a458ad4430c31cc"
+  },
+  "llama-moe": {
+    "synthetic_gguf_sha256": "dda9357820c178b082ca19a1a7ae41d2c4e0f63f68d72f2f9c0fd59946c8b283",
+    "rows": 96,
+    "vocabulary": 128,
+    "max_abs_difference": 2.980232238769531e-07,
+    "normalized_squared_error": 3.6412446501337975e-14,
+    "top1_matches": 96,
+    "stock_cpu_sha256": "c8d40d92315bf940db4d498ffe269f2e3ed0aefb11f7cbd21b508e85ace9b7a9",
+    "ported_cpu_sha256": "6a7c25d0d56f5ce1d97e25d3bb97198609c6460c2da7b2df7f8f62b8fb0db583"
+  },
+  "inkling2-moe": {
+    "synthetic_gguf_sha256": "ed737104a166669c5140f1a16fb846ba29a30fbe31ae882a90a3150172338c51",
+    "rows": 96,
+    "vocabulary": 128,
+    "max_abs_difference": 1.4454126358032227e-06,
+    "normalized_squared_error": 2.083489144505737e-12,
+    "top1_matches": 96,
+    "stock_cpu_sha256": "ccde7eb06bda35788629594ae3ac43bb1c966a2f6c3d8239797b90c4b1b27d3f",
+    "ported_cpu_sha256": "893dc43f2f5a69ed570cbc2e3dd2da1901d0b1d03349ab2aee424cafea5496b9"
+  }
+}

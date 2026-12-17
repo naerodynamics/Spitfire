@@ -1,0 +1,68 @@
+{
+  "name": "raphael-research",
+  "displayName": "Raphael Research",
+  "description": "Local, read-only code research with Millet Z and the Spitfire bridges.",
+  "version": "0.2.1",
+  "publisher": "naero",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "license": "UNLICENSED",
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "raphael",
+          "title": "Raphael",
+          "icon": "feather.svg"
+        }
+      ]
+    },
+    "views": {
+      "raphael": [
+        {
+          "type": "webview",
+          "id": "raphael.research",
+          "name": "Research",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "raphael.open",
+        "title": "Raphael: Open Research"
+      },
+      {
+        "command": "raphael.key",
+        "title": "Raphael: Set Bridge Key"
+      },
+      {
+        "command": "raphael.forget",
+        "title": "Raphael: Forget Bridge Key"
+      },
+      {
+        "command": "raphael.bridge",
+        "title": "Raphael: Choose Bridge"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
