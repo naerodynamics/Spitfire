@@ -1,0 +1,25 @@
+# Millet Z. Use the same local ROCm toolchain and four FA pairs as the baseline.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE} AS deps
+ENV LD_LIBRARY_PATH=/opt/rocm/lib
+FROM deps AS build
+WORKDIR /millet-build
+COPY src/ ./
+ARG JOBS=4
+RUN HIPCXX="$(hipconfig -l)/clang" HIP_PATH="$(hipconfig -R)" cmake -S . -B build \
+ -DCMAKE_BUILD_TYPE=Release -DGGML_HIP=ON -DAMDGPU_TARGETS=gfx1100 -DCMAKE_HIP_ARCHITECTURES=gfx1100 \
+ -DGGML_NATIVE=ON -DGGML_CPU_ALL_VARIANTS=OFF -DGGML_BACKEND_DL=OFF -DGGML_RPC=OFF \
+ -DGGML_HIP_RCCL=OFF -DCMAKE_HIP_FLAGS="-mcmodel=large -ftls-model=initial-exec" \
+ -DGGML_CUDA_FA_QUANTS="f16-f16;q8_0-q8_0;q8_0-f16;bf16-bf16" \
+ -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_APP=OFF -DLLAMA_BUILD_EXAMPLES=OFF \
+ -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_COMMIT=6790357d4-zr527-mtp1 -DLLAMA_BUILD_NUMBER=13235 \
+ && cmake --build build --target llama-server --parallel "$JOBS" \
+ && test -f build/bin/libggml-hip.so && test -x build/bin/llama-server
+FROM deps
+WORKDIR /millet-z
+COPY --from=build /millet-build/build/bin/ /millet-z/
+COPY notices/ /millet-z/notices/
+ENV LD_LIBRARY_PATH=/millet-z:/opt/rocm/lib
+# Preserve b13235's first-N CPU placement and avoid r527 auto-sizing a GPU expert cache.
+ENV LLAMA_HOST_EXPERTS_FROM_END=0 MOE_EXPERT_CACHE_MIB_TOTAL=0
+ENTRYPOINT ["/millet-z/llama-server"]

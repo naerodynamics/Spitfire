@@ -1,0 +1,48 @@
+Millet Z CPU test suite
+      Start 17: test-fusion-gate-beta-multiseq
+ 1/18 Test #17: test-fusion-gate-beta-multiseq ...   Passed    0.01 sec
+      Start 19: test-sampling
+ 2/18 Test #19: test-sampling ....................   Passed    2.53 sec
+      Start 25: test-kv-cache
+ 3/18 Test #25: test-kv-cache ....................   Passed    0.04 sec
+      Start 27: test-server-component
+ 4/18 Test #27: test-server-component ............   Passed    0.08 sec
+      Start 48: test-chat-template
+ 5/18 Test #48: test-chat-template ...............   Passed    0.06 sec
+      Start 49: test-model-scan
+ 6/18 Test #49: test-model-scan ..................   Passed    2.80 sec
+      Start 55: test-arg-parser
+ 7/18 Test #55: test-arg-parser ..................   Passed   21.09 sec
+      Start 56: test-preset
+ 8/18 Test #56: test-preset ......................   Passed    0.02 sec
+      Start 57: test-speculative-adaptive
+ 9/18 Test #57: test-speculative-adaptive ........   Passed    0.00 sec
+      Start 62: test-moe-cache-ops
+10/18 Test #62: test-moe-cache-ops ...............   Passed    0.01 sec
+      Start 63: test-backend-tensor
+11/18 Test #63: test-backend-tensor ..............   Passed    0.04 sec
+      Start 64: test-backend-meta-plan
+12/18 Test #64: test-backend-meta-plan ...........   Passed    0.03 sec
+      Start 66: test-backend-sched
+13/18 Test #66: test-backend-sched ...............   Passed    0.01 sec
+      Start 73: test-quantize-fns
+14/18 Test #73: test-quantize-fns ................   Passed   18.99 sec
+      Start 82: test-gguf-model-data
+15/18 Test #82: test-gguf-model-data .............   Passed   17.38 sec
+      Start 83: test-quant-type-selection
+16/18 Test #83: test-quant-type-selection ........   Passed   46.26 sec
+      Start 84: test-gguf
+17/18 Test #84: test-gguf ........................   Passed    0.14 sec
+      Start 85: test-alloc
+18/18 Test #85: test-alloc .......................   Passed    0.01 sec
+
+100% tests passed out of 18
+
+Label Time Summary:
+behavior            =  26.76 sec*proc (8 tests)
+behavior backend    =   0.01 sec*proc (1 test)
+main                =   0.10 sec*proc (6 tests)
+main behavior       =  18.99 sec*proc (1 test)
+model behavior      =  63.64 sec*proc (2 tests)
+
+Total Test time (real) = 109.56 sec
