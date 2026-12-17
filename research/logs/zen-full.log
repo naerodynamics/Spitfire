@@ -1,0 +1,138 @@
+Unchanged binaries: 496b002ecf3a832039d8a6790ac380aae935f04a2b57d22e2feb814651fc6fcf  /app/libggml-hip.so
+d6835cf2c5f6bdde7d6b89249d0fe0f7e13ac787fc8faf987a2fcf09beedd4ab  /app/llama-server
+69aae35b33f43a8942000892c42729d98429697f63987e9ece086e56aa567afa  /app/libggml-base.so
+778fdb99280f8096a63a6ce9db3be56992840de023f08bb3d6c5ddc8bdf0671d  /app/libggml-cpu.so
+orig libggml-cpu.so.1 => /app/libggml-cpu.so.1 (0x00007ff6260aa000)
+z4 libggml-cpu.so.1 => /opt/zen/z4/libggml-cpu.so.1 (0x00007f6235825000)
+t5 libggml-cpu.so.1 => /opt/zen/t5/libggml-cpu.so.1 (0x00007f6333719000)
+z5 libggml-cpu.so.1 => /opt/zen/z5/libggml-cpu.so.1 (0x00007fd6851cc000)
+Shared runtime for all arms: original image runtime
+GPU trials: network off, label=disable, 3 GiB sampled free floor. Do not switch profiles.
+card1: 16.21 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Pausing Millet only. Recovery if interrupted: podman start millet4-llama
+card1: 2.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('orig', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.19 GiB VRAM used
+  Explanation 1: 74.17 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 72.81 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.79 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 71.85 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 71.34 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 76.15 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+card1: 2.06 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('z4', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.19 GiB VRAM used
+  Explanation 1: 74.80 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 74.33 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.90 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 72.85 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 71.68 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 75.91 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+card1: 2.06 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('t5', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.19 GiB VRAM used
+  Explanation 1: 74.77 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 74.35 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.61 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 71.96 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 71.76 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 75.50 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+card1: 2.05 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('z5', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.17 GiB VRAM used
+  Explanation 1: 74.82 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 73.99 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.84 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 72.16 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 71.79 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 75.72 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+card1: 2.05 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('z5', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.17 GiB VRAM used
+  Explanation 1: 74.66 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 73.50 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.19 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 71.63 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 71.25 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 75.23 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+card1: 2.05 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('t5', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.17 GiB VRAM used
+  Explanation 1: 73.94 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 73.94 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.20 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 72.28 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 70.48 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 76.04 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+card1: 2.05 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('z4', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.17 GiB VRAM used
+  Explanation 1: 73.73 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 73.66 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.47 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 71.95 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 72.15 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 75.83 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+card1: 2.05 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('orig', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.17 GiB VRAM used
+  Explanation 1: 74.06 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 73.58 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.27 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 71.97 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 71.59 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 76.26 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+Restoring Millet
+Original Millet healthy
+('orig', 21, 3, 'f16', 0) | prose 71.91, Lua 75.53 t/s | min sampled free 3.53 GiB
+('z4', 21, 3, 'f16', 0) | prose 72.50, Lua 75.65 t/s | min sampled free 3.53 GiB
+('t5', 21, 3, 'f16', 0) | prose 72.12, Lua 75.35 t/s | min sampled free 3.55 GiB
+('z5', 21, 3, 'f16', 0) | prose 71.98, Lua 75.21 t/s | min sampled free 3.55 GiB
+('orig', 21, 3, 'f16', 0) -> ('z5', 21, 3, 'f16', 0)
+  prose: +0.09% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: -0.42% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+('z4', 21, 3, 'f16', 0) -> ('t5', 21, 3, 'f16', 0)
+  prose: -0.53% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: -0.39% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+('t5', 21, 3, 'f16', 0) -> ('z5', 21, 3, 'f16', 0)
+  prose: -0.20% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: -0.18% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+('z4', 21, 3, 'f16', 0) -> ('z5', 21, 3, 'f16', 0)
+  prose: -0.72% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: -0.58% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+('orig', 21, 3, 'f16', 0) -> ('z4', 21, 3, 'f16', 0)
+  prose: +0.82% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: +0.16% | DIFFERENT OUTPUT OR LENGTH - interpret with caution

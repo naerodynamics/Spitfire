@@ -1,0 +1,232 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+Current image c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 profile peer CPU expert layers 19 running True
+card1: 16.63 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Parked (inspection only) image 332c187175bec8ad7b37c11757161db94e5c5f884b5d1bfd29fd3ac6a8e1e04a profile peer CPU expert layers 21 running False
+stock 332c187175bec8ad7b37c11757161db94e5c5f884b5d1bfd29fd3ac6a8e1e04a Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 5040 MiB free)
+  ROCm1: AMD Ryzen 7 9800X3D 8-Core Processor (30954 MiB, 30932 MiB free)
+
+gold2 c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 5040 MiB free)
+
+Stopping Millet temporarily. Recovery after an unclean exit: check podman ps for millet-bench-9315810de3 before podman start millet4-llama
+Pass 1 of 6 A
+card1: 1.50 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+A stock CPU 21 projected free 3.89 GiB
+
+32K | CPU experts 21 | draft 3
+Verified A
+After load: 15.63 GiB VRAM used
+  Explanation 1: 80.92 t/s | 160 tokens | response 1445b98b81c67628
+  Lua 1: 81.70 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 83.28 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 80.26 t/s | 160 tokens | response e55dcb04f826107b
+  Explanation 3: 76.41 t/s | 160 tokens | response 9b061f03eb7d2d82
+  Lua 3: 79.52 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 651/891 (73.1%)
+  Inventory: 5829 prompt tokens, 1217.41 prompt t/s, 57.74 generation t/s, code match True | output 192 tokens hash 840df3187b22a7a1
+  Inventory: 5829 prompt tokens, 1229.87 prompt t/s, 50.41 generation t/s, code match True | output 192 tokens hash dfce4d1d76e72456
+  Inventory: 5829 prompt tokens, 1234.47 prompt t/s, 61.96 generation t/s, code match True | output 192 tokens hash 1f1dbc00384f34cb
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.04.889.834 I slot print_timing: id  0 | task 0 | prompt eval time =     419.97 ms /    36 tokens (   11.67 ms per token,    85.72 tokens per second)
+  trace: 0.07.194.472 I slot print_timing: id  0 | task 10 | prompt eval time =     286.81 ms /    41 tokens (    7.00 ms per token,   142.95 tokens per second)
+  trace: 0.09.492.054 I slot print_timing: id  0 | task 64 | prompt eval time =     296.00 ms /    47 tokens (    6.30 ms per token,   158.78 tokens per second)
+  trace: 0.11.791.781 I slot print_timing: id  0 | task 118 | prompt eval time =     294.01 ms /    47 tokens (    6.26 ms per token,   159.86 tokens per second)
+  trace: 0.14.101.334 I slot print_timing: id  0 | task 171 | prompt eval time =     288.75 ms /    41 tokens (    7.04 ms per token,   141.99 tokens per second)
+  trace: 0.16.510.912 I slot print_timing: id  0 | task 225 | prompt eval time =     274.59 ms /    41 tokens (    6.70 ms per token,   149.31 tokens per second)
+  trace: 0.18.850.034 I slot print_timing: id  0 | task 282 | prompt eval time =     285.31 ms /    47 tokens (    6.07 ms per token,   164.73 tokens per second)
+  trace: 0.26.987.370 I slot print_timing: id  0 | task 337 | prompt eval time =    4788.03 ms /  5829 tokens (    0.82 ms per token,  1217.41 tokens per second)
+  trace: 0.35.593.728 I slot print_timing: id  0 | task 422 | prompt eval time =    4739.52 ms /  5829 tokens (    0.81 ms per token,  1229.87 tokens per second)
+  trace: 0.43.475.316 I slot print_timing: id  0 | task 521 | prompt eval time =    4721.86 ms /  5829 tokens (    0.81 ms per token,  1234.47 tokens per second)
+CPU 21 draft 3 f16 | prose 80.26 | Lua 81.70 peak 83.28 | prefill 1229.87 long decode 57.74 | hits 3/3 | MTP 73.1% | sampled used 16.06 GiB | score 68.68
+Pass 2 of 6 B
+card1: 1.50 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B gold2 CPU 21 projected free 4.03 GiB
+
+32K | CPU experts 21 | draft 3
+Verified B GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+After load: 15.73 GiB VRAM used
+  Explanation 1: 81.96 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 79.09 t/s | 160 tokens | response b0076d04984fad60
+  Lua 2: 78.91 t/s | 160 tokens | response b0076d04984fad60
+  Explanation 2: 84.18 t/s | 160 tokens | response ccc7be1f64b1177e
+  Explanation 3: 85.45 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 3: 81.25 t/s | 160 tokens | response b0076d04984fad60
+Draft acceptance: 656/876 (74.9%)
+  Inventory: 5829 prompt tokens, 1161.37 prompt t/s, 60.12 generation t/s, code match True | output 192 tokens hash 89586045ea1943f4
+  Inventory: 5829 prompt tokens, 1216.14 prompt t/s, 60.63 generation t/s, code match True | output 192 tokens hash 3247978db874ec94
+  Inventory: 5829 prompt tokens, 1210.20 prompt t/s, 57.17 generation t/s, code match True | output 192 tokens hash 5f0c38f7ced3c068
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.01.832.423 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.02.714.161 I slot print_timing: id  0 | task 0 | prompt eval time =     383.19 ms /    36 tokens (   10.64 ms per token,    93.95 tokens per second)
+  trace: 0.05.014.178 I slot print_timing: id  0 | task 10 | prompt eval time =     309.02 ms /    41 tokens (    7.54 ms per token,   132.68 tokens per second)
+  trace: 0.07.393.348 I slot print_timing: id  0 | task 62 | prompt eval time =     322.31 ms /    47 tokens (    6.86 ms per token,   145.82 tokens per second)
+  trace: 0.09.774.393 I slot print_timing: id  0 | task 117 | prompt eval time =     317.40 ms /    47 tokens (    6.75 ms per token,   148.08 tokens per second)
+  trace: 0.11.988.494 I slot print_timing: id  0 | task 173 | prompt eval time =     286.53 ms /    41 tokens (    6.99 ms per token,   143.09 tokens per second)
+  trace: 0.14.174.844 I slot print_timing: id  0 | task 225 | prompt eval time =     286.01 ms /    41 tokens (    6.98 ms per token,   143.35 tokens per second)
+  trace: 0.16.469.404 I slot print_timing: id  0 | task 277 | prompt eval time =     297.83 ms /    47 tokens (    6.34 ms per token,   157.81 tokens per second)
+  trace: 0.24.706.190 I slot print_timing: id  0 | task 332 | prompt eval time =    5019.08 ms /  5829 tokens (    0.86 ms per token,  1161.37 tokens per second)
+  trace: 0.32.746.590 I slot print_timing: id  0 | task 421 | prompt eval time =    4793.03 ms /  5829 tokens (    0.82 ms per token,  1216.14 tokens per second)
+  trace: 0.40.957.182 I slot print_timing: id  0 | task 509 | prompt eval time =    4816.54 ms /  5829 tokens (    0.83 ms per token,  1210.20 tokens per second)
+  server: 0.01.422.856 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+CPU 21 draft 3 f16 | prose 84.18 | Lua 79.09 peak 81.25 | prefill 1210.20 long decode 60.12 | hits 3/3 | MTP 74.9% | sampled used 15.73 GiB | score 68.96
+Pass 3 of 6 C
+card1: 1.50 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+C gold2 CPU 19 projected free 3.23 GiB
+
+32K | CPU experts 19 | draft 3
+Verified C GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+After load: 16.64 GiB VRAM used
+  Explanation 1: 83.40 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 86.25 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 88.64 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 87.01 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Explanation 3: 89.58 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 3: 88.03 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 652/891 (73.2%)
+  Inventory: 5829 prompt tokens, 1244.49 prompt t/s, 60.06 generation t/s, code match True | output 192 tokens hash 8d546b31d369d92f
+  Inventory: 5829 prompt tokens, 1297.66 prompt t/s, 65.22 generation t/s, code match True | output 192 tokens hash 17a6d3d135890604
+  Inventory: 5829 prompt tokens, 1308.70 prompt t/s, 68.14 generation t/s, code match True | output 192 tokens hash 1622aa0e0091fa0f
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.895.109 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.04.739.623 I slot print_timing: id  0 | task 0 | prompt eval time =     377.19 ms /    36 tokens (   10.48 ms per token,    95.44 tokens per second)
+  trace: 0.06.982.125 I slot print_timing: id  0 | task 10 | prompt eval time =     292.98 ms /    41 tokens (    7.15 ms per token,   139.94 tokens per second)
+  trace: 0.09.175.106 I slot print_timing: id  0 | task 64 | prompt eval time =     302.54 ms /    47 tokens (    6.44 ms per token,   155.35 tokens per second)
+  trace: 0.11.318.613 I slot print_timing: id  0 | task 119 | prompt eval time =     299.55 ms /    47 tokens (    6.37 ms per token,   156.90 tokens per second)
+  trace: 0.13.457.002 I slot print_timing: id  0 | task 174 | prompt eval time =     271.94 ms /    41 tokens (    6.63 ms per token,   150.77 tokens per second)
+  trace: 0.15.541.215 I slot print_timing: id  0 | task 228 | prompt eval time =     270.73 ms /    41 tokens (    6.60 ms per token,   151.44 tokens per second)
+  trace: 0.17.672.778 I slot print_timing: id  0 | task 281 | prompt eval time =     284.75 ms /    47 tokens (    6.06 ms per token,   165.06 tokens per second)
+  trace: 0.25.575.938 I slot print_timing: id  0 | task 336 | prompt eval time =    4683.86 ms /  5829 tokens (    0.80 ms per token,  1244.49 tokens per second)
+  trace: 0.33.090.536 I slot print_timing: id  0 | task 429 | prompt eval time =    4491.92 ms /  5829 tokens (    0.77 ms per token,  1297.66 tokens per second)
+  trace: 0.40.399.266 I slot print_timing: id  0 | task 515 | prompt eval time =    4454.05 ms /  5829 tokens (    0.76 ms per token,  1308.70 tokens per second)
+  server: 0.03.503.748 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+CPU 19 draft 3 f16 | prose 87.01 | Lua 88.03 peak 88.64 | prefill 1297.66 long decode 65.22 | hits 3/3 | MTP 73.2% | sampled used 16.64 GiB | score 75.77
+Pass 4 of 6 C
+card1: 1.51 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+C gold2 CPU 19 projected free 3.22 GiB
+
+32K | CPU experts 19 | draft 3
+Verified C GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+After load: 16.62 GiB VRAM used
+  Explanation 1: 77.43 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 82.26 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 89.36 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 88.84 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Explanation 3: 90.37 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 3: 89.65 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 652/891 (73.2%)
+  Inventory: 5829 prompt tokens, 1243.16 prompt t/s, 61.63 generation t/s, code match True | output 192 tokens hash 8d546b31d369d92f
+  Inventory: 5829 prompt tokens, 1306.35 prompt t/s, 66.80 generation t/s, code match True | output 192 tokens hash 17a6d3d135890604
+  Inventory: 5829 prompt tokens, 1307.92 prompt t/s, 68.21 generation t/s, code match True | output 192 tokens hash 1622aa0e0091fa0f
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.978.806 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.04.726.285 I slot print_timing: id  0 | task 0 | prompt eval time =     360.21 ms /    36 tokens (   10.01 ms per token,    99.94 tokens per second)
+  trace: 0.07.121.625 I slot print_timing: id  0 | task 10 | prompt eval time =     290.29 ms /    41 tokens (    7.08 ms per token,   141.24 tokens per second)
+  trace: 0.09.407.905 I slot print_timing: id  0 | task 64 | prompt eval time =     307.74 ms /    47 tokens (    6.55 ms per token,   152.72 tokens per second)
+  trace: 0.11.529.414 I slot print_timing: id  0 | task 119 | prompt eval time =     296.53 ms /    47 tokens (    6.31 ms per token,   158.50 tokens per second)
+  trace: 0.13.627.594 I slot print_timing: id  0 | task 174 | prompt eval time =     268.23 ms /    41 tokens (    6.54 ms per token,   152.85 tokens per second)
+  trace: 0.15.693.851 I slot print_timing: id  0 | task 228 | prompt eval time =     267.94 ms /    41 tokens (    6.54 ms per token,   153.02 tokens per second)
+  trace: 0.17.786.973 I slot print_timing: id  0 | task 281 | prompt eval time =     281.86 ms /    47 tokens (    6.00 ms per token,   166.75 tokens per second)
+  trace: 0.25.616.102 I slot print_timing: id  0 | task 336 | prompt eval time =    4688.85 ms /  5829 tokens (    0.80 ms per token,  1243.16 tokens per second)
+  trace: 0.33.030.680 I slot print_timing: id  0 | task 429 | prompt eval time =    4462.05 ms /  5829 tokens (    0.77 ms per token,  1306.35 tokens per second)
+  trace: 0.40.348.957 I slot print_timing: id  0 | task 515 | prompt eval time =    4456.70 ms /  5829 tokens (    0.76 ms per token,  1307.92 tokens per second)
+  server: 0.03.589.531 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+CPU 19 draft 3 f16 | prose 88.84 | Lua 89.36 peak 89.65 | prefill 1306.35 long decode 66.80 | hits 3/3 | MTP 73.2% | sampled used 16.62 GiB | score 77.26
+Pass 5 of 6 B
+card1: 1.48 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B gold2 CPU 21 projected free 4.05 GiB
+
+32K | CPU experts 21 | draft 3
+Verified B GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+After load: 15.71 GiB VRAM used
+  Explanation 1: 79.78 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 78.22 t/s | 160 tokens | response b0076d04984fad60
+  Lua 2: 79.44 t/s | 160 tokens | response b0076d04984fad60
+  Explanation 2: 85.86 t/s | 160 tokens | response ccc7be1f64b1177e
+  Explanation 3: 85.51 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 3: 80.36 t/s | 160 tokens | response b0076d04984fad60
+Draft acceptance: 656/876 (74.9%)
+  Inventory: 5829 prompt tokens, 1135.28 prompt t/s, 59.26 generation t/s, code match True | output 192 tokens hash 89586045ea1943f4
+  Inventory: 5829 prompt tokens, 1219.04 prompt t/s, 59.81 generation t/s, code match True | output 192 tokens hash 3247978db874ec94
+  Inventory: 5829 prompt tokens, 1210.04 prompt t/s, 58.38 generation t/s, code match True | output 192 tokens hash 5f0c38f7ced3c068
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.875.016 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.04.952.231 I slot print_timing: id  0 | task 0 | prompt eval time =     493.44 ms /    36 tokens (   13.71 ms per token,    72.96 tokens per second)
+  trace: 0.07.305.593 I slot print_timing: id  0 | task 10 | prompt eval time =     318.15 ms /    41 tokens (    7.76 ms per token,   128.87 tokens per second)
+  trace: 0.09.701.389 I slot print_timing: id  0 | task 62 | prompt eval time =     317.88 ms /    47 tokens (    6.76 ms per token,   147.85 tokens per second)
+  trace: 0.12.064.374 I slot print_timing: id  0 | task 117 | prompt eval time =     314.00 ms /    47 tokens (    6.68 ms per token,   149.68 tokens per second)
+  trace: 0.14.240.341 I slot print_timing: id  0 | task 173 | prompt eval time =     284.80 ms /    41 tokens (    6.95 ms per token,   143.96 tokens per second)
+  trace: 0.16.424.427 I slot print_timing: id  0 | task 225 | prompt eval time =     283.80 ms /    41 tokens (    6.92 ms per token,   144.47 tokens per second)
+  trace: 0.18.738.680 I slot print_timing: id  0 | task 277 | prompt eval time =     297.72 ms /    47 tokens (    6.33 ms per token,   157.87 tokens per second)
+  trace: 0.27.135.432 I slot print_timing: id  0 | task 332 | prompt eval time =    5134.42 ms /  5829 tokens (    0.88 ms per token,  1135.28 tokens per second)
+  trace: 0.35.199.857 I slot print_timing: id  0 | task 421 | prompt eval time =    4781.63 ms /  5829 tokens (    0.82 ms per token,  1219.04 tokens per second)
+  trace: 0.43.351.596 I slot print_timing: id  0 | task 509 | prompt eval time =    4817.20 ms /  5829 tokens (    0.83 ms per token,  1210.04 tokens per second)
+  server: 0.03.358.526 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+CPU 21 draft 3 f16 | prose 85.51 | Lua 79.44 peak 80.36 | prefill 1210.04 long decode 59.26 | hits 3/3 | MTP 74.9% | sampled used 15.71 GiB | score 68.61
+Pass 6 of 6 A
+card1: 1.48 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+A stock CPU 21 projected free 3.91 GiB
+
+32K | CPU experts 21 | draft 3
+Verified A
+After load: 15.62 GiB VRAM used
+  Explanation 1: 80.56 t/s | 160 tokens | response 1445b98b81c67628
+  Lua 1: 81.09 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 82.69 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 74.03 t/s | 160 tokens | response e55dcb04f826107b
+  Explanation 3: 74.95 t/s | 160 tokens | response 9b061f03eb7d2d82
+  Lua 3: 75.01 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 651/891 (73.1%)
+  Inventory: 5829 prompt tokens, 1210.46 prompt t/s, 59.64 generation t/s, code match True | output 192 tokens hash 840df3187b22a7a1
+  Inventory: 5829 prompt tokens, 1218.03 prompt t/s, 51.07 generation t/s, code match True | output 192 tokens hash dfce4d1d76e72456
+  Inventory: 5829 prompt tokens, 1216.83 prompt t/s, 61.71 generation t/s, code match True | output 192 tokens hash 1f1dbc00384f34cb
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.04.816.894 I slot print_timing: id  0 | task 0 | prompt eval time =     408.49 ms /    36 tokens (   11.35 ms per token,    88.13 tokens per second)
+  trace: 0.07.126.953 I slot print_timing: id  0 | task 10 | prompt eval time =     283.94 ms /    41 tokens (    6.93 ms per token,   144.39 tokens per second)
+  trace: 0.09.454.838 I slot print_timing: id  0 | task 64 | prompt eval time =     312.40 ms /    47 tokens (    6.65 ms per token,   150.45 tokens per second)
+  trace: 0.11.730.010 I slot print_timing: id  0 | task 118 | prompt eval time =     295.25 ms /    47 tokens (    6.28 ms per token,   159.19 tokens per second)
+  trace: 0.14.208.758 I slot print_timing: id  0 | task 171 | prompt eval time =     292.08 ms /    41 tokens (    7.12 ms per token,   140.37 tokens per second)
+  trace: 0.16.668.188 I slot print_timing: id  0 | task 225 | prompt eval time =     282.76 ms /    41 tokens (    6.90 ms per token,   145.00 tokens per second)
+  trace: 0.19.128.208 I slot print_timing: id  0 | task 282 | prompt eval time =     295.16 ms /    47 tokens (    6.28 ms per token,   159.23 tokens per second)
+  trace: 0.27.186.178 I slot print_timing: id  0 | task 337 | prompt eval time =    4815.51 ms /  5829 tokens (    0.83 ms per token,  1210.46 tokens per second)
+  trace: 0.35.790.615 I slot print_timing: id  0 | task 422 | prompt eval time =    4785.61 ms /  5829 tokens (    0.82 ms per token,  1218.03 tokens per second)
+  trace: 0.43.754.226 I slot print_timing: id  0 | task 521 | prompt eval time =    4790.32 ms /  5829 tokens (    0.82 ms per token,  1216.83 tokens per second)
+CPU 21 draft 3 f16 | prose 74.95 | Lua 81.09 peak 82.69 | prefill 1216.83 long decode 59.64 | hits 3/3 | MTP 73.1% | sampled used 16.04 GiB | score 69.54
+Restoring Millet
+Original Millet healthy
+Pooled results | 6 samples per workload per profile
+A stock
+CPU 21 draft 3 f16 | prose 78.34 | Lua 81.40 peak 83.28 | prefill 1217.72 long decode 58.69 | hits 6/6 | MTP 73.1% | sampled used 16.06 GiB | score 69.12
+B gold2
+CPU 21 draft 3 f16 | prose 84.82 | Lua 79.26 peak 81.25 | prefill 1210.12 long decode 59.54 | hits 6/6 | MTP 74.9% | sampled used 15.73 GiB | score 68.70
+C gold2
+CPU 19 draft 3 f16 | prose 87.93 | Lua 88.34 peak 89.65 | prefill 1302.01 long decode 66.01 | hits 6/6 | MTP 73.2% | sampled used 16.64 GiB | score 76.36
+A -> B Gold II build + settings
+  prose: 78.34 -> 84.82 (+8.27%)
+  Lua: 81.40 -> 79.26 (-2.62%)
+  prefill: 1217.72 -> 1210.12 (-0.62%)
+  long_decode: 58.69 -> 59.54 (+1.44%)
+  balanced: 69.12 -> 68.70 (-0.61%)
+  WARNING: response hashes differ. Generated work may differ. Check quality separately.
+B -> C expert placement
+  prose: 84.82 -> 87.93 (+3.67%)
+  Lua: 79.26 -> 88.34 (+11.45%)
+  prefill: 1210.12 -> 1302.01 (+7.59%)
+  long_decode: 59.54 -> 66.01 (+10.88%)
+  balanced: 68.70 -> 76.36 (+11.16%)
+  WARNING: response hashes differ. Generated work may differ. Check quality separately.
+A -> C combined
+  prose: 78.34 -> 87.93 (+12.24%)
+  Lua: 81.40 -> 88.34 (+8.53%)
+  prefill: 1217.72 -> 1302.01 (+6.92%)
+  long_decode: 58.69 -> 66.01 (+12.47%)
+  balanced: 69.12 -> 76.36 (+10.48%)
+  WARNING: response hashes differ. Generated work may differ. Check quality separately.
+VRAM sampled at checkpoints. No profile installed.

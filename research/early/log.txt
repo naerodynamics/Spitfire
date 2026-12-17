@@ -1,0 +1,32 @@
+191 Run 1: 15.33 tokens/s
+192 Run 2: 16.30 tokens/s
+193 Run 3: 15.92 tokens/s
+194 card1: 8.64 / 19.98 GiB
+195 card0: 0.02 / 2.00 GiB
+196 Baseline median: 15.92 tokens/s
+197 card1: 8.64 / 19.98 GiB
+198 card0: 0.02 / 2.00 GiB
+200 card1: 14.70 / 19.98 GiB
+201 card0: 0.02 / 2.00 GiB
+202 Run 1: 19.61 tokens/s
+203 Run 2: 20.18 tokens/s
+204 Run 3: 20.41 tokens/s
+205 card1: 14.70 / 19.98 GiB
+206 card0: 0.02 / 2.00 GiB
+207 12 layers: 15.92 | 24 layers: 20.18 tokens/s (median)
+212 Run 1: 14.48 tokens/s
+213 Run 2: 13.52 tokens/s
+214 Run 3: 13.82 tokens/s
+215 card1: 8.63 / 19.98 GiB
+216 card0: 0.02 / 2.00 GiB
+217 Baseline median: 13.82 tokens/s
+218 card1: 8.63 / 19.98 GiB
+219 card0: 0.02 / 2.00 GiB
+221 card1: 16.71 / 19.98 GiB
+222 card0: 0.02 / 2.00 GiB
+223 Run 1: 22.18 tokens/s
+224 Run 2: 22.54 tokens/s
+225 Run 3: 22.29 tokens/s
+226 card1: 16.70 / 19.98 GiB
+227 card0: 0.02 / 2.00 GiB
+228 12 layers: 13.82 | 28 layers: 22.29 tokens/s (median)

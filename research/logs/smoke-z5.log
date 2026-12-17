@@ -1,0 +1,43 @@
+Assistant: Millet Z
+Model: Qwen4 35B A3B
+Engine: Spitfire Z5
+
+Gold II server, base and HIP hashes matched. Loaded Z5 CPU backend.
+Inherited server version (CPU plugin built separately) version: 1.1.1-dev (build 13235, commit 6790357d4-zr527-mtp1)
+built with GNU 13.3.0 for Linux x86_64
+
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+Current image c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 profile peer CPU expert layers 19 running True
+card1: 16.48 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Parked (inspection only) image 332c187175bec8ad7b37c11757161db94e5c5f884b5d1bfd29fd3ac6a8e1e04a profile peer CPU expert layers 21 running False
+gold2 c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 5040 MiB free)
+
+z5 ee8cc28e1756adcca75e99ad64067b549e1bc649366c9f5b668b7dd3aaa3ac04 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 5040 MiB free)
+
+Stopping Millet temporarily. Recovery after an unclean exit: check podman ps for millet-bench-10fe001613 before podman start millet4-llama
+Pass 1 of 1 B
+card1: 1.32 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B z5 CPU 19 projected free 3.41 GiB
+
+32K | CPU experts 19 | draft 3
+Verified B GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+After load: 16.46 GiB VRAM used
+  Explanation 1: 80.87 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 84.01 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 217/298 (72.8%)
+  Inventory: 5829 prompt tokens, 1233.00 prompt t/s, 59.85 generation t/s, code match True | output 192 tokens hash 8d546b31d369d92f
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.04.016.616 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.04.779.416 I slot print_timing: id  0 | task 0 | prompt eval time =     407.83 ms /    36 tokens (   11.33 ms per token,    88.27 tokens per second)
+  trace: 0.07.102.427 I slot print_timing: id  0 | task 10 | prompt eval time =     306.35 ms /    41 tokens (    7.47 ms per token,   133.84 tokens per second)
+  trace: 0.09.341.565 I slot print_timing: id  0 | task 64 | prompt eval time =     308.24 ms /    47 tokens (    6.56 ms per token,   152.48 tokens per second)
+  trace: 0.17.312.086 I slot print_timing: id  0 | task 119 | prompt eval time =    4727.49 ms /  5829 tokens (    0.81 ms per token,  1233.00 tokens per second)
+  server: 0.03.628.267 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+CPU 19 draft 3 f16 | prose 80.87 | Lua 84.01 peak 84.01 | prefill 1233.00 long decode 59.85 | hits 1/1 | MTP 72.8% | sampled used 16.46 GiB | score 70.91
+Restoring Millet
+Original Millet healthy
+Z5 smoke passed. No profile installed.

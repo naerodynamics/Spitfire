@@ -1,0 +1,552 @@
+1 Run 2: 48.61 tokens/s
+2 Run 3: 50.04 tokens/s
+3 card1: 17.10 / 19.98 GiB
+4 card0: 0.02 / 2.00 GiB
+5 ROCm, CPU experts on first 16 layers: 48.61 tokens/s (median)
+12 card1: 8.61 / 19.98 GiB
+13 card0: 0.02 / 2.00 GiB
+20 card1: 16.68 / 19.98 GiB
+21 card0: 0.02 / 2.00 GiB
+22 Run 1: 36.10 tokens/s
+23 Run 2: 44.94 tokens/s
+24 Run 3: 38.21 tokens/s
+25 card1: 16.86 / 19.98 GiB
+26 card0: 0.02 / 2.00 GiB
+27 ROCm, CPU experts on first 18 layers: 38.21 tokens/s (median)
+31 card1: 8.62 / 19.98 GiB
+32 card0: 0.02 / 2.00 GiB
+39 card1: 17.58 / 19.98 GiB
+40 card0: 0.02 / 2.00 GiB
+41 Run 1: 49.07 tokens/s
+42 Run 2: 50.41 tokens/s
+43 Run 3: 47.35 tokens/s
+44 card1: 17.76 / 19.98 GiB
+45 card0: 0.02 / 2.00 GiB
+46 ROCm, CPU experts on first 16 layers: 49.07 tokens/s (median)
+53 card1: 8.63 / 19.98 GiB
+54 card0: 0.02 / 2.00 GiB
+63   Explanation 1: 46.88 t/s
+64   Lua 1: 50.16 t/s
+65   Lua 2: 50.37 t/s
+66   Explanation 2: 49.75 t/s
+67   Explanation 3: 51.22 t/s
+68   Lua 3: 51.25 t/s
+69   Lua 4: 49.93 t/s
+70   Explanation 4: 50.71 t/s
+71   Explanation 5: 50.19 t/s
+72   Lua 5: 50.65 t/s
+75   Explanation 1: 48.61 t/s
+76   Lua 1: 48.28 t/s
+77   Lua 2: 47.11 t/s
+78   Explanation 2: 48.78 t/s
+79   Explanation 3: 47.65 t/s
+80   Lua 3: 46.64 t/s
+81   Lua 4: 45.71 t/s
+82   Explanation 4: 42.44 t/s
+83   Explanation 5: 33.13 t/s
+84   Lua 5: 45.08 t/s
+87   Explanation 1: 63.15 t/s
+88   Lua 1: 64.07 t/s
+89   Lua 2: 65.70 t/s
+90   Explanation 2: 62.39 t/s
+91   Explanation 3: 65.66 t/s
+92   Lua 3: 61.04 t/s
+93   Lua 4: 61.10 t/s
+94   Explanation 4: 59.07 t/s
+95   Explanation 5: 63.35 t/s
+96   Lua 5: 63.65 t/s
+104   Explanation 1: 66.52 t/s
+105   Lua 1: 72.24 t/s
+106   Lua 2: 71.35 t/s
+107   Explanation 2: 75.82 t/s
+108   Explanation 3: 71.72 t/s
+109   Lua 3: 59.58 t/s
+110   Lua 4: 68.51 t/s
+111   Explanation 4: 57.69 t/s
+112   Explanation 5: 71.90 t/s
+113   Lua 5: 75.08 t/s
+127 card1: 8.64 / 19.98 GiB
+128 card0: 0.02 / 2.00 GiB
+136 card1: 2.03 / 19.98 GiB
+137 card0: 0.02 / 2.00 GiB
+141   Explanation 1: 58.57 t/s
+142   Lua 1: 53.36 t/s
+143   Lua 2: 57.54 t/s
+144   Explanation 2: 70.90 t/s
+145   Explanation 3: 77.58 t/s
+146   Lua 3: 73.93 t/s
+147   Lua 4: 75.84 t/s
+148   Explanation 4: 76.49 t/s
+149   Explanation 5: 76.26 t/s
+150   Lua 5: 76.37 t/s
+156 card1: 2.04 / 19.98 GiB
+157 card0: 0.02 / 2.00 GiB
+161   Explanation 1: 71.46 t/s
+162   Lua 1: 77.97 t/s
+163   Lua 2: 78.44 t/s
+164   Explanation 2: 77.87 t/s
+165   Explanation 3: 77.27 t/s
+166   Lua 3: 78.95 t/s
+167   Lua 4: 77.04 t/s
+168   Explanation 4: 76.34 t/s
+169   Explanation 5: 76.88 t/s
+170   Lua 5: 79.29 t/s
+176 card1: 2.03 / 19.98 GiB
+177 card0: 0.02 / 2.00 GiB
+181   Explanation 1: 77.37 t/s
+182   Lua 1: 80.16 t/s
+183   Lua 2: 77.37 t/s
+184   Explanation 2: 74.45 t/s
+185   Explanation 3: 79.53 t/s
+186   Lua 3: 81.88 t/s
+187   Lua 4: 78.47 t/s
+188   Explanation 4: 73.47 t/s
+189   Explanation 5: 83.24 t/s
+190   Lua 5: 79.88 t/s
+203 card1: 8.65 / 19.98 GiB
+204 card0: 0.02 / 2.00 GiB
+212 card1: 2.03 / 19.98 GiB
+213 card0: 0.02 / 2.00 GiB
+217   Explanation 1: 75.42 t/s
+218   Lua 1: 79.74 t/s
+219   Lua 2: 73.48 t/s
+220   Explanation 2: 73.00 t/s
+221   Explanation 3: 71.48 t/s
+222   Lua 3: 73.82 t/s
+223   Lua 4: 78.01 t/s
+224   Explanation 4: 74.47 t/s
+225   Explanation 5: 68.37 t/s
+226   Lua 5: 76.59 t/s
+232 card1: 2.05 / 19.98 GiB
+233 card0: 0.02 / 2.00 GiB
+237   Explanation 1: 59.67 t/s
+238   Lua 1: 58.23 t/s
+239   Lua 2: 57.92 t/s
+240   Explanation 2: 56.05 t/s
+241   Explanation 3: 74.64 t/s
+242   Lua 3: 79.31 t/s
+243   Lua 4: 75.15 t/s
+244   Explanation 4: 75.53 t/s
+245   Explanation 5: 77.21 t/s
+246   Lua 5: 75.24 t/s
+252 card1: 2.05 / 19.98 GiB
+253 card0: 0.02 / 2.00 GiB
+257   Explanation 1: 72.73 t/s
+258   Lua 1: 74.67 t/s
+259   Lua 2: 77.49 t/s
+260   Explanation 2: 69.29 t/s
+261   Explanation 3: 75.38 t/s
+262   Lua 3: 77.32 t/s
+263   Lua 4: 74.48 t/s
+264   Explanation 4: 81.81 t/s
+265   Explanation 5: 75.90 t/s
+266   Lua 5: 83.48 t/s
+272 card1: 2.05 / 19.98 GiB
+273 card0: 0.02 / 2.00 GiB
+277   Explanation 1: 77.88 t/s
+278   Lua 1: 76.41 t/s
+279   Lua 2: 64.10 t/s
+280   Explanation 2: 71.25 t/s
+281   Explanation 3: 75.76 t/s
+282   Lua 3: 74.43 t/s
+283   Lua 4: 67.14 t/s
+284   Explanation 4: 74.40 t/s
+285   Explanation 5: 72.23 t/s
+286   Lua 5: 83.58 t/s
+292 card1: 2.05 / 19.98 GiB
+293 card0: 0.02 / 2.00 GiB
+297   Explanation 1: 70.31 t/s
+298   Lua 1: 79.56 t/s
+299   Lua 2: 79.17 t/s
+300   Explanation 2: 79.92 t/s
+301   Explanation 3: 82.29 t/s
+302   Lua 3: 81.52 t/s
+303   Lua 4: 79.94 t/s
+304   Explanation 4: 79.28 t/s
+305   Explanation 5: 79.01 t/s
+306   Lua 5: 83.21 t/s
+312 card1: 2.05 / 19.98 GiB
+313 card0: 0.02 / 2.00 GiB
+317   Explanation 1: 74.85 t/s
+318   Lua 1: 82.00 t/s
+319   Lua 2: 77.45 t/s
+320   Explanation 2: 70.51 t/s
+321   Explanation 3: 74.30 t/s
+322   Lua 3: 75.19 t/s
+323   Lua 4: 71.83 t/s
+324   Explanation 4: 76.10 t/s
+325   Explanation 5: 74.51 t/s
+326   Lua 5: 76.41 t/s
+340 card1: 8.65 / 19.98 GiB
+341 card0: 0.02 / 2.00 GiB
+349 card1: 2.03 / 19.98 GiB
+350 card0: 0.02 / 2.00 GiB
+354   Explanation 1: 73.72 t/s
+355   Lua 1: 76.52 t/s
+356   Lua 2: 74.84 t/s
+357   Explanation 2: 72.51 t/s
+358   Explanation 3: 72.58 t/s
+359   Lua 3: 72.89 t/s
+360   Lua 4: 76.74 t/s
+361   Explanation 4: 80.07 t/s
+362   Explanation 5: 65.17 t/s
+363   Lua 5: 75.57 t/s
+369 card1: 2.04 / 19.98 GiB
+370 card0: 0.02 / 2.00 GiB
+374   Explanation 1: 78.44 t/s
+375   Lua 1: 85.31 t/s
+376   Lua 2: 76.51 t/s
+377   Explanation 2: 82.42 t/s
+378   Explanation 3: 80.43 t/s
+379   Lua 3: 85.53 t/s
+380   Lua 4: 83.03 t/s
+381   Explanation 4: 83.01 t/s
+382   Explanation 5: 84.09 t/s
+383   Lua 5: 85.10 t/s
+389 card1: 2.04 / 19.98 GiB
+390 card0: 0.02 / 2.00 GiB
+394   Explanation 1: 81.40 t/s
+395   Lua 1: 84.68 t/s
+396   Lua 2: 78.03 t/s
+397   Explanation 2: 82.46 t/s
+398   Explanation 3: 81.53 t/s
+399   Lua 3: 87.88 t/s
+400   Lua 4: 82.61 t/s
+401   Explanation 4: 81.15 t/s
+402   Explanation 5: 86.11 t/s
+403   Lua 5: 83.60 t/s
+409 card1: 2.04 / 19.98 GiB
+410 card0: 0.02 / 2.00 GiB
+414   Explanation 1: 68.07 t/s
+415   Lua 1: 68.67 t/s
+416   Lua 2: 72.30 t/s
+417   Explanation 2: 69.28 t/s
+418   Explanation 3: 76.17 t/s
+419   Lua 3: 78.73 t/s
+420   Lua 4: 74.80 t/s
+421   Explanation 4: 72.87 t/s
+422   Explanation 5: 78.53 t/s
+423   Lua 5: 81.24 t/s
+436 Commander, we moved one layer’s experts onto the GPU. Millet went from 75.20 to 84.14 tokens/s writing Lua.
+442 card1: 8.66 / 19.98 GiB
+443 card0: 0.02 / 2.00 GiB
+453 card1: 2.05 / 19.98 GiB
+454 card0: 0.02 / 2.00 GiB
+457   Explanation 1: 58.64 t/s
+458   Lua 1: 53.59 t/s
+459   Lua 2: 82.99 t/s
+460   Explanation 2: 79.72 t/s
+461   Explanation 3: 78.75 t/s
+462   Lua 3: 83.24 t/s
+467 card1: 2.07 / 19.98 GiB
+468 card0: 0.02 / 2.00 GiB
+471   Explanation 1: 84.73 t/s
+472   Lua 1: 82.50 t/s
+473   Lua 2: 80.75 t/s
+474   Explanation 2: 68.22 t/s
+475   Explanation 3: 77.45 t/s
+476   Lua 3: 85.01 t/s
+481 card1: 2.07 / 19.98 GiB
+482 card0: 0.02 / 2.00 GiB
+485   Explanation 1: 80.12 t/s
+486   Lua 1: 84.74 t/s
+487   Lua 2: 83.66 t/s
+488   Explanation 2: 68.95 t/s
+489   Explanation 3: 79.20 t/s
+490   Lua 3: 86.56 t/s
+495 card1: 2.07 / 19.98 GiB
+496 card0: 0.02 / 2.00 GiB
+499   Explanation 1: 75.69 t/s
+500   Lua 1: 81.20 t/s
+501   Lua 2: 81.01 t/s
+502   Explanation 2: 82.00 t/s
+503   Explanation 3: 79.82 t/s
+504   Lua 3: 82.39 t/s
+509 card1: 2.06 / 19.98 GiB
+510 card0: 0.02 / 2.00 GiB
+513   Explanation 1: 74.54 t/s
+514   Lua 1: 78.34 t/s
+515   Lua 2: 82.45 t/s
+516   Explanation 2: 79.73 t/s
+517   Explanation 3: 76.68 t/s
+518   Lua 3: 79.71 t/s
+523 card1: 2.06 / 19.98 GiB
+524 card0: 0.02 / 2.00 GiB
+527   Explanation 1: 82.31 t/s
+528   Lua 1: 81.05 t/s
+529   Lua 2: 81.59 t/s
+530   Explanation 2: 67.28 t/s
+531   Explanation 3: 78.21 t/s
+532   Lua 3: 84.21 t/s
+537 card1: 2.06 / 19.98 GiB
+538 card0: 0.02 / 2.00 GiB
+541   Explanation 1: 80.05 t/s
+542   Lua 1: 79.02 t/s
+543   Lua 2: 79.13 t/s
+544   Explanation 2: 65.46 t/s
+545   Explanation 3: 76.11 t/s
+546   Lua 3: 82.38 t/s
+551 card1: 2.06 / 19.98 GiB
+552 card0: 0.02 / 2.00 GiB
+555   Explanation 1: 72.02 t/s
+556   Lua 1: 77.91 t/s
+557   Lua 2: 77.90 t/s
+558   Explanation 2: 76.21 t/s
+559   Explanation 3: 77.46 t/s
+560   Lua 3: 78.03 t/s
+565 card1: 2.06 / 19.98 GiB
+566 card0: 0.02 / 2.00 GiB
+569   Explanation 1: 78.72 t/s
+570   Lua 1: 84.98 t/s
+571   Lua 2: 84.93 t/s
+572   Explanation 2: 83.24 t/s
+573   Explanation 3: 83.98 t/s
+574   Lua 3: 84.86 t/s
+579 card1: 2.05 / 19.98 GiB
+580 card0: 0.02 / 2.00 GiB
+583   Explanation 1: 88.10 t/s
+584   Lua 1: 86.05 t/s
+585   Lua 2: 86.34 t/s
+586   Explanation 2: 71.32 t/s
+587   Explanation 3: 82.43 t/s
+588   Lua 3: 88.86 t/s
+593 card1: 2.05 / 19.98 GiB
+594 card0: 0.02 / 2.00 GiB
+597   Explanation 1: 78.88 t/s
+598   Lua 1: 77.22 t/s
+599   Lua 2: 77.44 t/s
+600   Explanation 2: 63.75 t/s
+601   Explanation 3: 74.42 t/s
+602   Lua 3: 80.23 t/s
+607 card1: 2.05 / 19.98 GiB
+608 card0: 0.02 / 2.00 GiB
+611   Explanation 1: 70.76 t/s
+612   Lua 1: 76.53 t/s
+613   Lua 2: 76.24 t/s
+614   Explanation 2: 74.85 t/s
+615   Explanation 3: 75.70 t/s
+616   Lua 3: 76.15 t/s
+635 card1: 2.05 / 19.98 GiB
+636 card0: 0.02 / 2.00 GiB
+639   Explanation 1: 73.53 t/s
+640   Lua 1: 81.79 t/s
+641   Lua 2: 84.86 t/s
+642   Explanation 2: 81.12 t/s
+643   Explanation 3: 78.64 t/s
+644   Lua 3: 83.88 t/s
+645   Lua 4: 80.58 t/s
+646   Explanation 4: 78.24 t/s
+647   Explanation 5: 81.31 t/s
+648   Lua 5: 82.08 t/s
+653 card1: 2.05 / 19.98 GiB
+654 card0: 0.02 / 2.00 GiB
+657   Explanation 1: 87.48 t/s
+658   Lua 1: 86.72 t/s
+659   Lua 2: 86.33 t/s
+660   Explanation 2: 71.48 t/s
+661   Explanation 3: 83.06 t/s
+662   Lua 3: 89.98 t/s
+663   Lua 4: 88.02 t/s
+664   Explanation 4: 71.15 t/s
+665   Explanation 5: 84.74 t/s
+666   Lua 5: 80.69 t/s
+671 card1: 2.05 / 19.98 GiB
+672 card0: 0.02 / 2.00 GiB
+675   Explanation 1: 87.24 t/s
+676   Lua 1: 85.67 t/s
+677   Lua 2: 85.95 t/s
+678   Explanation 2: 71.02 t/s
+679   Explanation 3: 82.67 t/s
+680   Lua 3: 88.12 t/s
+681   Lua 4: 86.32 t/s
+682   Explanation 4: 70.92 t/s
+683   Explanation 5: 81.86 t/s
+684   Lua 5: 82.95 t/s
+689 card1: 2.05 / 19.98 GiB
+690 card0: 0.02 / 2.00 GiB
+693   Explanation 1: 70.88 t/s
+694   Lua 1: 79.52 t/s
+695   Lua 2: 84.39 t/s
+696   Explanation 2: 80.46 t/s
+697   Explanation 3: 76.94 t/s
+698   Lua 3: 85.60 t/s
+699   Lua 4: 69.33 t/s
+700   Explanation 4: 74.79 t/s
+701   Explanation 5: 78.89 t/s
+702   Lua 5: 82.67 t/s
+710 Best confirmed Lua median 86.32 t/s. Target 92: still open.
+713 card1: 8.67 / 19.98 GiB
+714 card0: 0.02 / 2.00 GiB
+724 card1: 2.06 / 19.98 GiB
+725 card0: 0.02 / 2.00 GiB
+728   Explanation 1: 79.01 t/s
+729   Lua 1: 81.00 t/s
+730   Lua 2: 74.99 t/s
+731   Explanation 2: 82.81 t/s
+732   Explanation 3: 80.50 t/s
+733   Lua 3: 84.27 t/s
+738 card1: 2.06 / 19.98 GiB
+739 card0: 0.02 / 2.00 GiB
+742   Explanation 1: 83.04 t/s
+743   Lua 1: 82.01 t/s
+744   Lua 2: 85.69 t/s
+745   Explanation 2: 78.70 t/s
+746   Explanation 3: 68.28 t/s
+747   Lua 3: 81.06 t/s
+752 card1: 2.07 / 19.98 GiB
+753 card0: 0.02 / 2.00 GiB
+756   Explanation 1: 80.22 t/s
+757   Lua 1: 83.76 t/s
+758   Lua 2: 79.60 t/s
+759   Explanation 2: 79.93 t/s
+760   Explanation 3: 72.74 t/s
+761   Lua 3: 77.14 t/s
+766 card1: 2.06 / 19.98 GiB
+767 card0: 0.02 / 2.00 GiB
+777 card1: 7.98 / 19.98 GiB
+778 card0: 0.02 / 2.00 GiB
+788 card1: 1.36 / 19.98 GiB
+789 card0: 0.02 / 2.00 GiB
+792   Explanation 1: 80.13 t/s
+793   Lua 1: 82.98 t/s
+794   Lua 2: 76.76 t/s
+795   Explanation 2: 82.34 t/s
+796   Explanation 3: 83.34 t/s
+797   Lua 3: 86.20 t/s
+802 card1: 1.36 / 19.98 GiB
+803 card0: 0.02 / 2.00 GiB
+806   Explanation 1: 86.61 t/s
+807   Lua 1: 89.35 t/s
+808   Lua 2: 85.32 t/s
+809   Explanation 2: 82.97 t/s
+810   Explanation 3: 78.19 t/s
+811   Lua 3: 84.74 t/s
+816 card1: 1.36 / 19.98 GiB
+817 card0: 0.02 / 2.00 GiB
+820   Explanation 1: 84.07 t/s
+821   Lua 1: 87.02 t/s
+822   Lua 2: 83.00 t/s
+823   Explanation 2: 83.19 t/s
+824   Explanation 3: 79.04 t/s
+825   Lua 3: 87.41 t/s
+830 card1: 1.36 / 19.98 GiB
+831 card0: 0.02 / 2.00 GiB
+834   Explanation 1: 82.07 t/s
+835   Lua 1: 83.58 t/s
+836   Lua 2: 78.59 t/s
+837   Explanation 2: 83.44 t/s
+838   Explanation 3: 82.73 t/s
+839   Lua 3: 86.90 t/s
+844 card1: 1.38 / 19.98 GiB
+845 card0: 0.02 / 2.00 GiB
+848   Explanation 1: 80.78 t/s
+849   Lua 1: 83.39 t/s
+850   Lua 2: 75.73 t/s
+851   Explanation 2: 82.06 t/s
+852   Explanation 3: 80.61 t/s
+853   Lua 3: 83.23 t/s
+858 card1: 1.41 / 19.98 GiB
+859 card0: 0.02 / 2.00 GiB
+862   Explanation 1: 84.11 t/s
+863   Lua 1: 86.73 t/s
+864   Lua 2: 83.34 t/s
+865   Explanation 2: 81.48 t/s
+866   Explanation 3: 78.29 t/s
+867   Lua 3: 83.95 t/s
+872 card1: 1.41 / 19.98 GiB
+873 card0: 0.02 / 2.00 GiB
+876   Explanation 1: 81.01 t/s
+877   Lua 1: 84.10 t/s
+878   Lua 2: 81.09 t/s
+879   Explanation 2: 78.54 t/s
+880   Explanation 3: 75.29 t/s
+881   Lua 3: 81.06 t/s
+886 card1: 1.41 / 19.98 GiB
+887 card0: 0.02 / 2.00 GiB
+890   Explanation 1: 77.88 t/s
+891   Lua 1: 80.17 t/s
+892   Lua 2: 73.63 t/s
+893   Explanation 2: 77.91 t/s
+894   Explanation 3: 77.45 t/s
+895   Lua 3: 80.77 t/s
+900 card1: 1.41 / 19.98 GiB
+901 card0: 0.02 / 2.00 GiB
+904   Explanation 1: 84.75 t/s
+905   Lua 1: 87.76 t/s
+906   Lua 2: 80.04 t/s
+907   Explanation 2: 85.76 t/s
+908   Explanation 3: 85.30 t/s
+909   Lua 3: 88.07 t/s
+914 card1: 1.41 / 19.98 GiB
+915 card0: 0.02 / 2.00 GiB
+918   Explanation 1: 88.44 t/s
+919   Lua 1: 91.18 t/s
+920   Lua 2: 87.59 t/s
+921   Explanation 2: 86.09 t/s
+922   Explanation 3: 81.37 t/s
+923   Lua 3: 88.81 t/s
+928 card1: 1.41 / 19.98 GiB
+929 card0: 0.02 / 2.00 GiB
+932   Explanation 1: 79.27 t/s
+933   Lua 1: 80.47 t/s
+934   Lua 2: 79.55 t/s
+935   Explanation 2: 77.08 t/s
+936   Explanation 3: 74.09 t/s
+937   Lua 3: 79.17 t/s
+942 card1: 1.41 / 19.98 GiB
+943 card0: 0.02 / 2.00 GiB
+946   Explanation 1: 76.30 t/s
+947   Lua 1: 78.71 t/s
+948   Lua 2: 70.18 t/s
+949   Explanation 2: 77.28 t/s
+950   Explanation 3: 75.79 t/s
+951   Lua 3: 79.49 t/s
+970 card1: 1.41 / 19.98 GiB
+971 card0: 0.02 / 2.00 GiB
+974   Explanation 1: 80.36 t/s
+975   Lua 1: 83.73 t/s
+976   Lua 2: 77.24 t/s
+977   Explanation 2: 80.00 t/s
+978   Explanation 3: 79.58 t/s
+979   Lua 3: 85.06 t/s
+980   Lua 4: 81.04 t/s
+981   Explanation 4: 80.74 t/s
+982   Explanation 5: 84.11 t/s
+983   Lua 5: 83.66 t/s
+988 card1: 1.41 / 19.98 GiB
+989 card0: 0.02 / 2.00 GiB
+992   Explanation 1: 88.84 t/s
+993   Lua 1: 91.72 t/s
+994   Lua 2: 87.94 t/s
+995   Explanation 2: 84.34 t/s
+996   Explanation 3: 82.00 t/s
+997   Lua 3: 88.61 t/s
+998   Lua 4: 88.19 t/s
+999   Explanation 4: 85.62 t/s
+1000   Explanation 5: 84.43 t/s
+1001   Lua 5: 88.76 t/s
+1006 card1: 1.41 / 19.98 GiB
+1007 card0: 0.02 / 2.00 GiB
+1010   Explanation 1: 88.44 t/s
+1011   Lua 1: 91.96 t/s
+1012   Lua 2: 88.09 t/s
+1013   Explanation 2: 85.78 t/s
+1014   Explanation 3: 82.10 t/s
+1015   Lua 3: 87.69 t/s
+1016   Lua 4: 88.13 t/s
+1017   Explanation 4: 86.18 t/s
+1018   Explanation 5: 85.53 t/s
+1019   Lua 5: 89.50 t/s
+1024 card1: 1.41 / 19.98 GiB
+1025 card0: 0.02 / 2.00 GiB
+1028   Explanation 1: 81.01 t/s
+1029   Lua 1: 84.65 t/s
+1030   Lua 2: 76.76 t/s
+1031   Explanation 2: 82.24 t/s
+1032   Explanation 3: 79.81 t/s
+1033   Lua 3: 86.34 t/s
+1034   Lua 4: 82.47 t/s
+1035   Explanation 4: 82.31 t/s
+1036   Explanation 5: 83.33 t/s
+1037   Lua 5: 85.04 t/s
+1045 Best confirmed Lua median 88.40 t/s. Target 92: still open.

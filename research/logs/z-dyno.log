@@ -1,0 +1,108 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+card1: 14.21 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+version: 1.1.1-dev (build 0, commit 6790357d4)
+built with GNU 13.3.0 for Linux x86_64
+
+matched a99c122a196b2d3766f85335119de39dee6a9ad0b9f8c39fc198d14f06b73037 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 6034 MiB free)
+  ROCm1: AMD Radeon Graphics (30954 MiB, 30944 MiB free)
+
+version: 1.1.1-dev (build 13235, commit 6790357d4-zr527)
+built with GNU 13.3.0 for Linux x86_64
+
+Z b2f5830dad8f6b293f4dbb330499f59a345a73917064d421117a00fd5a9a2f05 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 6034 MiB free)
+
+Stopping Millet temporarily. Recovery if interrupted: podman start millet4-llama
+Pass 1 of 4 matched
+card1: 0.08 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 3 f16 projected free 1.21 GiB
+
+32K | CPU experts 12 | draft 3
+After load: 18.29 GiB VRAM used
+  Explanation 1: 94.85 t/s | 160 tokens | response 1445b98b81c67628
+  Lua 1: 99.17 t/s | 160 tokens | response 13425118dd610ddf
+  Lua 2: 95.76 t/s | 160 tokens | response 6fcbbff4a7723379
+  Explanation 2: 94.86 t/s | 160 tokens | response 39b1937797935936
+  Explanation 3: 79.49 t/s | 160 tokens | response e618401c3776b8c4
+  Lua 3: 100.46 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 634/945 (67.1%)
+  Inventory: 5829 prompt tokens, 1531.59 prompt t/s, 70.58 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1670.42 prompt t/s, 62.89 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1749.53 prompt t/s, 66.69 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.543.202 I load_tensors:   CPU_Mapped model buffer size =  2752.00 MiB
+  server: 0.00.543.202 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.543.203 I load_tensors:   CPU_Mapped model buffer size =  1760.00 MiB
+  server: 0.00.543.203 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.543.203 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.543.204 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.543.204 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.228.032 I llama_context: flash_attn            = enabled
+  server: 0.01.228.278 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.229.429 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.229.432 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.229.736 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.01.230.216 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+  server: 0.01.230.218 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.254.913 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.254.916 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.375.830 I llama_context: flash_attn            = enabled
+  server: 0.01.376.060 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.376.599 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.376.601 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.376.950 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.376.952 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.388.721 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.388.723 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.390.818 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.391.436 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.391.437 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.140.008 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.140.010 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 12 draft 3 f16 | prose 94.85 | Lua 99.17 peak 100.46 | prefill 1670.42 long decode 66.69 | hits 3/3 | MTP 67.1% | sampled used 18.58 GiB | score 81.33
+Pass 2 of 4 Z
+card1: 0.08 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 3 f16 projected free 1.21 GiB
+
+32K | CPU experts 12 | draft 3
+0.01.596.506 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.01.596.611 I qwen4exp_seqpar_not_engaged: sequence parallelism not engaged: split mode is not a tensor split (-sm tensor / relaxed-tensor) (logged once per reason)
+0.01.598.359 I qwen4exp_seqpar_not_engaged: sequence parallelism not engaged: split mode is not a tensor split (-sm tensor / relaxed-tensor) (logged once per reason)
+0.01.600.078 I sched_graph_realloc: graph reallocation: nodes = 5552 (changed = 0), splits = 14, n_same = 1, n_diff = 0
+0.01.786.567 I cuda_h2d_gbps: H2D bandwidth calibration: 28.5 GB/s (512 MiB x3 in 56.56 ms, from cudaMalloc)
+0.01.794.764 I sched_stage_min_tokens: H2D staging calibration: 28.5 GB/s -> min_tokens=64
+0.01.796.470 I ggml_cuda_async_input_arm_locked: device ring: batched graph-input uploads on (GGML_CUDA_ASYNC_INPUT_BATCH=0 disables)
+0.01.796.473 I ggml_cuda_async_input_set: device 0: async graph-input uploads on (GGML_CUDA_ASYNC_INPUT=1 enables)
+0.02.169.873 I common_speculative_init_result: creating MTP draft context against the target model '/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf'
+0.02.169.905 I llama_context: constructing llama_context
+0.02.169.964 E llama_init_from_model: failed to initialize the context: qwen4exp encoder width mismatch: draft 2048 != target 0
+0.02.169.968 E common_speculative_init_result: failed to create MTP context
+0.02.169.971 E srv    load_model: failed to create MTP context
+0.02.169.979 I srv    operator(): operator(): cleaning up before exit...
+0.02.170.228 E srv  server_run_i: exiting due to model loading error
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.132.527 I moe_cache_set_host_pool: host pool enabled: the loader's explicit budget (-lme N)
+  server: 0.00.309.328 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.309.329 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.309.329 I load_tensors: ROCm_HostMap model buffer size =  2752.00 MiB
+  server: 0.00.309.330 I load_tensors: ROCm_HostMap model buffer size =   576.00 MiB
+  server: 0.00.309.330 I load_tensors: ROCm_HostMap model buffer size =  1760.00 MiB
+  server: 0.00.309.330 I load_tensors: ROCm_HostMap model buffer size =   352.00 MiB
+  server: 0.00.309.331 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.559.103 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+  server: 0.01.559.160 I llama_context: flash_attn            = enabled
+  server: 0.01.559.402 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.560.974 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.560.978 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.561.234 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.01.561.646 I llama_kv_cache:      ROCm0 KV buffer size =    80.00 MiB
+  server: 0.01.561.647 I llama_kv_cache: size =   80.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):   80.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.596.431 I sched_reserve:      ROCm0 compute buffer size =   686.53 MiB
+  server: 0.01.596.433 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+Restoring Millet
+Original Millet healthy
+Could not confirm readiness: fc96c4a324eae89be03312b28f2d63ba3fcc736bdbba1374a541b0663432a0fe

@@ -1,0 +1,36 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+Current image c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 profile peer CPU expert layers 19 running True
+card1: 16.51 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+version: 1.1.1-dev (build 13235, commit 6790357d4)
+built with GNU 15.2.0 for Linux x86_64
+
+vulkan 07c1daf3f874b00f5edf011211cbd6a5646f068cda6743fc17e19713bfc3f4e3 Available devices:
+  Vulkan0: AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 3559 MiB free)
+  Vulkan1: AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32967 MiB free)
+
+Estimates use prior ROCm runs. Vulkan memory use is unknown.
+Stopping Millet temporarily. Recovery after an unclean exit: check podman ps for millet-bench-bbf8e09db2 before podman start millet4-llama
+Pass 1 of 1 B
+card1: 1.36 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B vulkan CPU 19 projected free 3.27 GiB
+
+32K | CPU experts 19 | draft 3
+Verified B vulkan Vulkan0
+After load: 16.10 GiB VRAM used
+  Explanation 1: 78.50 t/s | 160 tokens | response 1d4b4941c1787b62
+  Lua 1: 78.07 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 215/305 (70.5%)
+  Inventory: 5829 prompt tokens, 823.03 prompt t/s, 60.87 generation t/s, code match True | output 192 tokens hash 1adb6bc7347efdf5
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.07.410.972 I slot print_timing: id  0 | task 0 | prompt eval time =     726.15 ms /    36 tokens (   20.17 ms per token,    49.58 tokens per second)
+  trace: 0.09.775.111 I slot print_timing: id  0 | task 10 | prompt eval time =     279.99 ms /    41 tokens (    6.83 ms per token,   146.43 tokens per second)
+  trace: 0.12.155.009 I slot print_timing: id  0 | task 65 | prompt eval time =     291.79 ms /    47 tokens (    6.21 ms per token,   161.08 tokens per second)
+  trace: 0.22.435.900 I slot print_timing: id  0 | task 121 | prompt eval time =    7082.35 ms /  5829 tokens (    1.22 ms per token,   823.03 tokens per second)
+  server: 0.03.678.226 W resolve_fused_ops: layer 3 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+  server: 0.04.248.189 W resolve_fused_ops: layer 40 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+CPU 19 draft 3 f16 | prose 78.50 | Lua 78.07 peak 78.07 | prefill 823.03 long decode 60.87 | hits 1/1 | MTP 70.5% | sampled used 16.18 GiB | score 68.93
+Restoring Millet
+Original Millet healthy
+Vulkan smoke passed. No profile installed.

@@ -1,0 +1,454 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+Current image c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 profile peer CPU expert layers 19 running True
+card1: 16.55 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Parked (inspection only) image 332c187175bec8ad7b37c11757161db94e5c5f884b5d1bfd29fd3ac6a8e1e04a profile peer CPU expert layers 21 running False
+gold2 c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 5040 MiB free)
+
+z5 ee8cc28e1756adcca75e99ad64067b549e1bc649366c9f5b668b7dd3aaa3ac04 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 5040 MiB free)
+
+Spitfire Z5 | ROCm | 19 CPU expert layers | 512 vs 1024 | estimated allocation, 3 GiB checkpoint reserve
+Stopping Millet temporarily. Recovery after an unclean exit: check podman ps for millet-bench-fa68feca34 before podman start millet4-llama
+Pass 1 of 4 A ubatch 512
+card1: 1.41 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+A z5 CPU 19 projected free 3.32 GiB
+
+32K | CPU experts 19 | draft 3
+Verified A GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+After load: 16.54 GiB VRAM used
+  Explanation 1: 82.68 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 84.63 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 83.61 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 84.31 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Explanation 3: 86.57 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 3: 85.87 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 652/891 (73.2%)
+  Inventory: 5829 prompt tokens, 1234.05 prompt t/s, 58.45 generation t/s, code match True | output 192 tokens hash 8d546b31d369d92f
+  Inventory: 5829 prompt tokens, 1301.12 prompt t/s, 63.79 generation t/s, code match True | output 192 tokens hash 17a6d3d135890604
+  Inventory: 5829 prompt tokens, 1306.43 prompt t/s, 65.45 generation t/s, code match True | output 192 tokens hash 1622aa0e0091fa0f
+Sampled minimum free 3.440 GiB
+  KV diagnostic: 0.03.526.693 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.526.696 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.03.900.312 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.900.314 I llama_context: flash_attn            = enabled
+Observed n_batch [2048, 2048] expected [target, draft] [2048, 2048]
+Observed n_ubatch [512, 512] expected [target, draft] [512, 512]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.526.694 I llama_context: n_batch               = 2048
+  trace: 0.03.526.695 I llama_context: n_ubatch              = 512
+  trace: 0.03.534.351 I build_qsa_top_k: qsa derived visibility: columns 1, streams 1, tokens 64, kv 32768
+  trace: 0.03.900.313 I llama_context: n_batch               = 2048
+  trace: 0.03.900.313 I llama_context: n_ubatch              = 512
+  trace: 0.03.917.354 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.04.785.744 I slot print_timing: id  0 | task 0 | prompt eval time =     409.83 ms /    36 tokens (   11.38 ms per token,    87.84 tokens per second)
+  trace: 0.07.063.347 I slot print_timing: id  0 | task 10 | prompt eval time =     304.32 ms /    41 tokens (    7.42 ms per token,   134.73 tokens per second)
+  trace: 0.09.294.954 I slot print_timing: id  0 | task 64 | prompt eval time =     305.19 ms /    47 tokens (    6.49 ms per token,   154.00 tokens per second)
+  trace: 0.11.548.083 I slot print_timing: id  0 | task 119 | prompt eval time =     303.37 ms /    47 tokens (    6.45 ms per token,   154.93 tokens per second)
+  trace: 0.13.755.209 I slot print_timing: id  0 | task 174 | prompt eval time =     279.78 ms /    41 tokens (    6.82 ms per token,   146.55 tokens per second)
+  trace: 0.15.912.051 I slot print_timing: id  0 | task 228 | prompt eval time =     279.91 ms /    41 tokens (    6.83 ms per token,   146.47 tokens per second)
+  trace: 0.18.087.293 I slot print_timing: id  0 | task 281 | prompt eval time =     284.73 ms /    47 tokens (    6.06 ms per token,   165.07 tokens per second)
+  trace: 0.26.120.541 I slot print_timing: id  0 | task 336 | prompt eval time =    4723.46 ms /  5829 tokens (    0.81 ms per token,  1234.05 tokens per second)
+  trace: 0.33.724.148 I slot print_timing: id  0 | task 429 | prompt eval time =    4479.97 ms /  5829 tokens (    0.77 ms per token,  1301.12 tokens per second)
+  trace: 0.41.165.121 I slot print_timing: id  0 | task 515 | prompt eval time =    4461.79 ms /  5829 tokens (    0.77 ms per token,  1306.43 tokens per second)
+  server: 0.00.015.239 I cmn  common_param:   - ROCm0   : AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 20402 MiB free)
+  server: 0.00.015.282 I cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 8 | ROCm : NO_VMM = 1 | FA_QUANTS = f16-f16,q8_0-q8_0,q8_0-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX
+  server: 0.00.054.575 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon RX 7900 XT (gfx1100)) (0000:03:00.0) - 20402 MiB free
+  server: 0.00.136.981 I moe_cache_set_host_pool: host pool enabled: the loader's explicit budget (-lme N)
+  server: 0.00.326.049 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.326.050 I load_tensors:        ROCm0 model buffer size = 13536.16 MiB
+  server: 0.00.326.050 I load_tensors: ROCm_HostMap model buffer size =  5344.00 MiB
+  server: 0.00.326.051 I load_tensors: ROCm_HostMap model buffer size =  3344.00 MiB
+  server: 0.00.326.051 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.03.526.640 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+  server: 0.03.526.696 I llama_context: flash_attn            = enabled
+  server: 0.03.526.938 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.529.321 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.03.529.325 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.03.529.659 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.03.530.070 I llama_kv_cache:      ROCm0 KV buffer size =    80.00 MiB
+  server: 0.03.530.072 I llama_kv_cache: size =   80.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):   80.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.552.383 I sched_reserve:      ROCm0 compute buffer size =   391.60 MiB
+  server: 0.03.552.385 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.03.900.314 I llama_context: flash_attn            = enabled
+  server: 0.03.900.579 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.900.903 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.03.900.905 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.03.901.022 I llama_kv_cache:      ROCm0 KV buffer size =     8.00 MiB
+  server: 0.03.901.023 I llama_kv_cache: size =    8.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):    8.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.915.328 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.03.915.330 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.03.917.468 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.03.920.443 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.03.920.445 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.04.114.607 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 20.56 MiB to 20.57 MiB
+  server: 0.04.123.500 I sched_reserve:      ROCm0 compute buffer size =   391.60 MiB
+  server: 0.04.123.502 I sched_reserve:  ROCm_Host compute buffer size =    20.57 MiB
+  server: 0.04.839.528 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.04.937.395 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.04.937.720 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.07.114.575 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.07.207.815 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.07.208.155 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.09.346.277 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.09.439.418 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.09.439.744 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.11.592.852 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.11.683.561 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.11.683.893 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.13.798.460 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.13.889.558 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.13.889.899 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.15.953.942 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.16.040.979 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.16.041.347 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.18.132.044 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.18.223.737 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 356.00 MiB
+  server: 0.18.224.014 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 20.78 MiB
+  server: 0.18.242.006 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.18.806.034 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 20.78 MiB to 21.28 MiB
+  server: 0.19.150.687 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 21.28 MiB to 21.78 MiB
+  server: 0.22.379.907 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.23.802.889 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.45 MiB to 0.46 MiB
+  server: 0.26.255.214 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.46 MiB to 1.34 MiB
+CPU 19 draft 3 f16 | prose 84.31 | Lua 84.63 peak 85.87 | prefill 1301.12 long decode 63.79 | hits 3/3 | MTP 73.2% | sampled used 16.54 GiB | decode-only score 73.48
+Estimated median inventory compute time 7.490 s | sampled minimum free 3.440 GiB
+Pass 2 of 4 B ubatch 1024
+card1: 1.41 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B z5 CPU 19 projected free 3.12 GiB
+
+32K | CPU experts 19 | draft 3
+Verified B GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+After load: 16.60 GiB VRAM used
+  Explanation 1: 81.90 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 83.54 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 84.58 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 84.69 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Explanation 3: 86.63 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 3: 84.93 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 652/891 (73.2%)
+  Inventory: 5829 prompt tokens, 1736.48 prompt t/s, 65.60 generation t/s, code match True | output 192 tokens hash b0db79b2b5dcd2c6
+  Inventory: 5829 prompt tokens, 1892.64 prompt t/s, 59.44 generation t/s, code match True | output 192 tokens hash 8fde1f2317cbf3a0
+  Inventory: 5829 prompt tokens, 1895.19 prompt t/s, 59.66 generation t/s, code match True | output 192 tokens hash 8ec5faef4166dbd5
+Sampled minimum free 3.379 GiB
+  KV diagnostic: 0.03.542.768 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.542.771 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.03.920.183 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.920.185 I llama_context: flash_attn            = enabled
+Observed n_batch [2048, 2048] expected [target, draft] [2048, 2048]
+Observed n_ubatch [1024, 512] expected [target, draft] [1024, 512]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.542.769 I llama_context: n_batch               = 2048
+  trace: 0.03.542.769 I llama_context: n_ubatch              = 1024
+  trace: 0.03.550.575 I build_qsa_top_k: qsa derived visibility: columns 1, streams 1, tokens 64, kv 32768
+  trace: 0.03.920.184 I llama_context: n_batch               = 2048
+  trace: 0.03.920.184 I llama_context: n_ubatch              = 512
+  trace: 0.03.937.078 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.04.767.989 I slot print_timing: id  0 | task 0 | prompt eval time =     391.84 ms /    36 tokens (   10.88 ms per token,    91.87 tokens per second)
+  trace: 0.07.054.075 I slot print_timing: id  0 | task 10 | prompt eval time =     302.15 ms /    41 tokens (    7.37 ms per token,   135.70 tokens per second)
+  trace: 0.09.305.753 I slot print_timing: id  0 | task 64 | prompt eval time =     310.57 ms /    47 tokens (    6.61 ms per token,   151.33 tokens per second)
+  trace: 0.11.532.047 I slot print_timing: id  0 | task 119 | prompt eval time =     308.28 ms /    47 tokens (    6.56 ms per token,   152.46 tokens per second)
+  trace: 0.13.729.874 I slot print_timing: id  0 | task 174 | prompt eval time =     280.21 ms /    41 tokens (    6.83 ms per token,   146.32 tokens per second)
+  trace: 0.15.885.629 I slot print_timing: id  0 | task 228 | prompt eval time =     278.36 ms /    41 tokens (    6.79 ms per token,   147.29 tokens per second)
+  trace: 0.18.089.640 I slot print_timing: id  0 | task 281 | prompt eval time =     293.48 ms /    47 tokens (    6.24 ms per token,   160.15 tokens per second)
+  trace: 0.24.391.324 I slot print_timing: id  0 | task 336 | prompt eval time =    3356.80 ms /  5829 tokens (    0.58 ms per token,  1736.48 tokens per second)
+  trace: 0.30.776.785 I slot print_timing: id  0 | task 421 | prompt eval time =    3079.82 ms /  5829 tokens (    0.53 ms per token,  1892.64 tokens per second)
+  trace: 0.37.111.111 I slot print_timing: id  0 | task 511 | prompt eval time =    3075.68 ms /  5829 tokens (    0.53 ms per token,  1895.19 tokens per second)
+  server: 0.00.015.727 I cmn  common_param:   - ROCm0   : AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 20402 MiB free)
+  server: 0.00.015.771 I cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 8 | ROCm : NO_VMM = 1 | FA_QUANTS = f16-f16,q8_0-q8_0,q8_0-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX
+  server: 0.00.055.352 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon RX 7900 XT (gfx1100)) (0000:03:00.0) - 20402 MiB free
+  server: 0.00.138.217 I moe_cache_set_host_pool: host pool enabled: the loader's explicit budget (-lme N)
+  server: 0.00.330.816 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.330.817 I load_tensors:        ROCm0 model buffer size = 13536.16 MiB
+  server: 0.00.330.818 I load_tensors: ROCm_HostMap model buffer size =  5344.00 MiB
+  server: 0.00.330.818 I load_tensors: ROCm_HostMap model buffer size =  3344.00 MiB
+  server: 0.00.330.819 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.03.542.713 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+  server: 0.03.542.771 I llama_context: flash_attn            = enabled
+  server: 0.03.543.127 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.545.538 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.03.545.542 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.03.545.877 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.03.546.290 I llama_kv_cache:      ROCm0 KV buffer size =    80.00 MiB
+  server: 0.03.546.291 I llama_kv_cache: size =   80.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):   80.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.570.998 I sched_reserve:      ROCm0 compute buffer size =   448.83 MiB
+  server: 0.03.571.000 I sched_reserve:  ROCm_Host compute buffer size =    40.59 MiB
+  server: 0.03.920.185 I llama_context: flash_attn            = enabled
+  server: 0.03.920.451 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.920.776 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.03.920.778 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.03.920.898 I llama_kv_cache:      ROCm0 KV buffer size =     8.00 MiB
+  server: 0.03.920.899 I llama_kv_cache: size =    8.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):    8.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.935.134 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.03.935.136 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.03.938.132 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.03.940.887 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.03.940.889 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.04.113.393 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 40.59 MiB to 40.60 MiB
+  server: 0.04.125.813 I sched_reserve:      ROCm0 compute buffer size =   448.83 MiB
+  server: 0.04.125.816 I sched_reserve:  ROCm_Host compute buffer size =    40.60 MiB
+  server: 0.04.813.925 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.04.910.993 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.04.911.321 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.07.095.404 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.07.192.748 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.07.193.129 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.09.347.032 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.09.443.824 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.09.444.160 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.11.575.154 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.11.666.068 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.11.666.410 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.13.774.665 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.13.865.290 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.13.865.630 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.15.926.926 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.16.018.210 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.16.018.585 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.18.125.641 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.18.217.369 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 394.51 MiB
+  server: 0.18.217.722 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 42.56 MiB
+  server: 0.18.242.201 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.20.848.061 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.22.204.450 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.45 MiB to 0.46 MiB
+  server: 0.24.488.914 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.46 MiB to 1.34 MiB
+  server: 0.24.586.739 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 394.51 MiB
+  server: 0.24.587.108 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 42.56 MiB
+CPU 19 draft 3 f16 | prose 84.69 | Lua 84.58 peak 84.93 | prefill 1892.64 long decode 59.66 | hits 3/3 | MTP 73.2% | sampled used 16.60 GiB | decode-only score 71.04
+Estimated median inventory compute time 6.294 s | sampled minimum free 3.379 GiB
+Pass 3 of 4 B ubatch 1024
+card1: 1.42 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B z5 CPU 19 projected free 3.11 GiB
+
+32K | CPU experts 19 | draft 3
+Verified B GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+After load: 16.61 GiB VRAM used
+  Explanation 1: 80.58 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 84.04 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 85.77 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 85.21 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Explanation 3: 85.54 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 3: 83.58 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 652/891 (73.2%)
+  Inventory: 5829 prompt tokens, 1740.46 prompt t/s, 64.50 generation t/s, code match True | output 192 tokens hash b0db79b2b5dcd2c6
+  Inventory: 5829 prompt tokens, 1897.53 prompt t/s, 60.64 generation t/s, code match True | output 192 tokens hash 8fde1f2317cbf3a0
+  Inventory: 5829 prompt tokens, 1888.14 prompt t/s, 61.58 generation t/s, code match True | output 192 tokens hash 8ec5faef4166dbd5
+Sampled minimum free 3.372 GiB
+  KV diagnostic: 0.03.584.063 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.584.066 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.03.982.106 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.982.108 I llama_context: flash_attn            = enabled
+Observed n_batch [2048, 2048] expected [target, draft] [2048, 2048]
+Observed n_ubatch [1024, 512] expected [target, draft] [1024, 512]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.584.065 I llama_context: n_batch               = 2048
+  trace: 0.03.584.065 I llama_context: n_ubatch              = 1024
+  trace: 0.03.591.897 I build_qsa_top_k: qsa derived visibility: columns 1, streams 1, tokens 64, kv 32768
+  trace: 0.03.982.107 I llama_context: n_batch               = 2048
+  trace: 0.03.982.107 I llama_context: n_ubatch              = 512
+  trace: 0.03.999.911 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.04.787.305 I slot print_timing: id  0 | task 0 | prompt eval time =     398.81 ms /    36 tokens (   11.08 ms per token,    90.27 tokens per second)
+  trace: 0.07.120.432 I slot print_timing: id  0 | task 10 | prompt eval time =     308.78 ms /    41 tokens (    7.53 ms per token,   132.78 tokens per second)
+  trace: 0.09.374.539 I slot print_timing: id  0 | task 64 | prompt eval time =     312.21 ms /    47 tokens (    6.64 ms per token,   150.54 tokens per second)
+  trace: 0.11.582.788 I slot print_timing: id  0 | task 119 | prompt eval time =     308.53 ms /    47 tokens (    6.56 ms per token,   152.33 tokens per second)
+  trace: 0.13.765.701 I slot print_timing: id  0 | task 174 | prompt eval time =     277.85 ms /    41 tokens (    6.78 ms per token,   147.56 tokens per second)
+  trace: 0.15.934.607 I slot print_timing: id  0 | task 228 | prompt eval time =     270.90 ms /    41 tokens (    6.61 ms per token,   151.35 tokens per second)
+  trace: 0.18.168.253 I slot print_timing: id  0 | task 281 | prompt eval time =     291.95 ms /    47 tokens (    6.21 ms per token,   160.98 tokens per second)
+  trace: 0.24.512.660 I slot print_timing: id  0 | task 336 | prompt eval time =    3349.11 ms /  5829 tokens (    0.57 ms per token,  1740.46 tokens per second)
+  trace: 0.30.820.457 I slot print_timing: id  0 | task 421 | prompt eval time =    3071.88 ms /  5829 tokens (    0.53 ms per token,  1897.53 tokens per second)
+  trace: 0.37.069.546 I slot print_timing: id  0 | task 511 | prompt eval time =    3087.16 ms /  5829 tokens (    0.53 ms per token,  1888.14 tokens per second)
+  server: 0.00.015.420 I cmn  common_param:   - ROCm0   : AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 20402 MiB free)
+  server: 0.00.015.482 I cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 8 | ROCm : NO_VMM = 1 | FA_QUANTS = f16-f16,q8_0-q8_0,q8_0-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX
+  server: 0.00.054.808 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon RX 7900 XT (gfx1100)) (0000:03:00.0) - 20390 MiB free
+  server: 0.00.138.101 I moe_cache_set_host_pool: host pool enabled: the loader's explicit budget (-lme N)
+  server: 0.00.330.408 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.330.409 I load_tensors:        ROCm0 model buffer size = 13536.16 MiB
+  server: 0.00.330.410 I load_tensors: ROCm_HostMap model buffer size =  5344.00 MiB
+  server: 0.00.330.410 I load_tensors: ROCm_HostMap model buffer size =  3344.00 MiB
+  server: 0.00.330.410 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.03.584.007 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+  server: 0.03.584.066 I llama_context: flash_attn            = enabled
+  server: 0.03.584.310 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.586.778 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.03.586.782 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.03.587.127 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.03.587.542 I llama_kv_cache:      ROCm0 KV buffer size =    80.00 MiB
+  server: 0.03.587.544 I llama_kv_cache: size =   80.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):   80.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.612.759 I sched_reserve:      ROCm0 compute buffer size =   448.83 MiB
+  server: 0.03.612.762 I sched_reserve:  ROCm_Host compute buffer size =    40.59 MiB
+  server: 0.03.982.108 I llama_context: flash_attn            = enabled
+  server: 0.03.982.401 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.982.724 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.03.982.727 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.03.982.848 I llama_kv_cache:      ROCm0 KV buffer size =     8.00 MiB
+  server: 0.03.982.849 I llama_kv_cache: size =    8.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):    8.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.997.779 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.03.997.781 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.04.000.015 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.04.002.825 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.04.002.827 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.04.121.251 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 40.59 MiB to 40.60 MiB
+  server: 0.04.133.395 I sched_reserve:      ROCm0 compute buffer size =   448.83 MiB
+  server: 0.04.133.397 I sched_reserve:  ROCm_Host compute buffer size =    40.60 MiB
+  server: 0.04.841.920 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.04.940.510 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.04.940.870 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.07.173.352 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.07.271.851 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.07.272.173 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.09.423.820 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.09.521.005 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.09.521.349 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.11.624.777 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.11.714.692 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.11.715.016 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.13.807.995 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.13.894.646 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.13.895.000 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.15.976.919 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.16.067.363 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.16.067.697 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.18.205.070 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.18.296.536 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 394.51 MiB
+  server: 0.18.296.882 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 42.56 MiB
+  server: 0.18.321.836 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.20.925.542 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.22.290.403 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.45 MiB to 0.46 MiB
+  server: 0.24.603.746 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.46 MiB to 1.34 MiB
+  server: 0.24.701.250 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 394.51 MiB
+  server: 0.24.701.611 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 42.56 MiB
+CPU 19 draft 3 f16 | prose 85.21 | Lua 84.04 peak 85.77 | prefill 1888.14 long decode 61.58 | hits 3/3 | MTP 73.2% | sampled used 16.61 GiB | decode-only score 71.94
+Estimated median inventory compute time 6.238 s | sampled minimum free 3.372 GiB
+Pass 4 of 4 A ubatch 512
+card1: 1.41 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+A z5 CPU 19 projected free 3.32 GiB
+
+32K | CPU experts 19 | draft 3
+Verified A GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0
+After load: 16.57 GiB VRAM used
+  Explanation 1: 80.11 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 78.95 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 84.08 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 83.59 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Explanation 3: 85.27 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 3: 80.74 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 652/891 (73.2%)
+  Inventory: 5829 prompt tokens, 1209.15 prompt t/s, 57.85 generation t/s, code match True | output 192 tokens hash 8d546b31d369d92f
+  Inventory: 5829 prompt tokens, 1301.50 prompt t/s, 65.04 generation t/s, code match True | output 192 tokens hash 17a6d3d135890604
+  Inventory: 5829 prompt tokens, 1303.30 prompt t/s, 66.10 generation t/s, code match True | output 192 tokens hash 1622aa0e0091fa0f
+Sampled minimum free 3.414 GiB
+  KV diagnostic: 0.03.614.691 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.614.694 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.03.997.367 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.997.369 I llama_context: flash_attn            = enabled
+Observed n_batch [2048, 2048] expected [target, draft] [2048, 2048]
+Observed n_ubatch [512, 512] expected [target, draft] [512, 512]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.614.692 I llama_context: n_batch               = 2048
+  trace: 0.03.614.692 I llama_context: n_ubatch              = 512
+  trace: 0.03.621.455 I build_qsa_top_k: qsa derived visibility: columns 1, streams 1, tokens 64, kv 32768
+  trace: 0.03.997.368 I llama_context: n_batch               = 2048
+  trace: 0.03.997.368 I llama_context: n_ubatch              = 512
+  trace: 0.04.012.938 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.04.856.638 I slot print_timing: id  0 | task 0 | prompt eval time =     427.55 ms /    36 tokens (   11.88 ms per token,    84.20 tokens per second)
+  trace: 0.07.201.667 I slot print_timing: id  0 | task 10 | prompt eval time =     308.43 ms /    41 tokens (    7.52 ms per token,   132.93 tokens per second)
+  trace: 0.09.575.244 I slot print_timing: id  0 | task 64 | prompt eval time =     311.44 ms /    47 tokens (    6.63 ms per token,   150.91 tokens per second)
+  trace: 0.11.820.447 I slot print_timing: id  0 | task 119 | prompt eval time =     306.99 ms /    47 tokens (    6.53 ms per token,   153.10 tokens per second)
+  trace: 0.14.042.472 I slot print_timing: id  0 | task 174 | prompt eval time =     281.14 ms /    41 tokens (    6.86 ms per token,   145.84 tokens per second)
+  trace: 0.16.225.015 I slot print_timing: id  0 | task 228 | prompt eval time =     279.44 ms /    41 tokens (    6.82 ms per token,   146.72 tokens per second)
+  trace: 0.18.529.006 I slot print_timing: id  0 | task 281 | prompt eval time =     294.90 ms /    47 tokens (    6.27 ms per token,   159.37 tokens per second)
+  trace: 0.26.683.758 I slot print_timing: id  0 | task 336 | prompt eval time =    4820.73 ms /  5829 tokens (    0.83 ms per token,  1209.15 tokens per second)
+  trace: 0.34.194.812 I slot print_timing: id  0 | task 429 | prompt eval time =    4478.69 ms /  5829 tokens (    0.77 ms per token,  1301.50 tokens per second)
+  trace: 0.41.617.272 I slot print_timing: id  0 | task 515 | prompt eval time =    4472.48 ms /  5829 tokens (    0.77 ms per token,  1303.30 tokens per second)
+  server: 0.00.015.620 I cmn  common_param:   - ROCm0   : AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 20402 MiB free)
+  server: 0.00.015.669 I cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 8 | ROCm : NO_VMM = 1 | FA_QUANTS = f16-f16,q8_0-q8_0,q8_0-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX
+  server: 0.00.055.392 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon RX 7900 XT (gfx1100)) (0000:03:00.0) - 20402 MiB free
+  server: 0.00.138.230 I moe_cache_set_host_pool: host pool enabled: the loader's explicit budget (-lme N)
+  server: 0.00.330.778 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.330.778 I load_tensors:        ROCm0 model buffer size = 13536.16 MiB
+  server: 0.00.330.779 I load_tensors: ROCm_HostMap model buffer size =  5344.00 MiB
+  server: 0.00.330.779 I load_tensors: ROCm_HostMap model buffer size =  3344.00 MiB
+  server: 0.00.330.780 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.03.614.639 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+  server: 0.03.614.694 I llama_context: flash_attn            = enabled
+  server: 0.03.614.930 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.616.651 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.03.616.656 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.03.616.894 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.03.617.189 I llama_kv_cache:      ROCm0 KV buffer size =    80.00 MiB
+  server: 0.03.617.191 I llama_kv_cache: size =   80.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):   80.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.639.156 I sched_reserve:      ROCm0 compute buffer size =   391.60 MiB
+  server: 0.03.639.158 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.03.997.369 I llama_context: flash_attn            = enabled
+  server: 0.03.997.632 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.997.972 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.03.997.974 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.03.998.127 I llama_kv_cache:      ROCm0 KV buffer size =     8.00 MiB
+  server: 0.03.998.128 I llama_kv_cache: size =    8.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):    8.00 MiB, V (f16):    0.00 MiB
+  server: 0.04.010.863 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.04.010.865 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.04.013.050 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.04.017.820 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.04.017.822 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.04.160.744 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 20.56 MiB to 20.57 MiB
+  server: 0.04.169.477 I sched_reserve:      ROCm0 compute buffer size =   391.60 MiB
+  server: 0.04.169.479 I sched_reserve:  ROCm_Host compute buffer size =    20.57 MiB
+  server: 0.04.912.095 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.05.010.083 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.05.010.427 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.07.253.114 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.07.350.853 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.07.351.209 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.09.625.840 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.09.722.751 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.09.723.109 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.11.862.019 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.11.953.410 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.11.953.729 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.14.083.923 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.14.175.362 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 6.47 MiB
+  server: 0.14.175.553 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 2.47 MiB
+  server: 0.16.267.862 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.16.359.603 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.16.359.936 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.18.564.224 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.18.656.606 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 356.00 MiB
+  server: 0.18.659.045 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 20.78 MiB
+  server: 0.18.677.162 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.19.242.812 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 20.78 MiB to 21.28 MiB
+  server: 0.19.665.411 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 21.28 MiB to 21.78 MiB
+  server: 0.22.907.739 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.24.324.353 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.45 MiB to 0.46 MiB
+  server: 0.26.784.500 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.46 MiB to 1.34 MiB
+CPU 19 draft 3 f16 | prose 83.59 | Lua 80.74 peak 84.08 | prefill 1301.50 long decode 65.04 | hits 3/3 | MTP 73.2% | sampled used 16.57 GiB | decode-only score 72.47
+Estimated median inventory compute time 7.431 s | sampled minimum free 3.414 GiB
+Restoring Millet
+Original Millet healthy
+Pooled results | 6 samples per workload per profile
+A z5 ubatch 512
+CPU 19 draft 3 f16 | prose 83.95 | Lua 83.84 peak 85.87 | prefill 1301.31 long decode 64.42 | hits 6/6 | MTP 73.2% | sampled used 16.57 GiB | decode-only score 73.49
+Estimated median inventory compute time 7.460 s | sampled minimum free 3.414 GiB
+B z5 ubatch 1024
+CPU 19 draft 3 f16 | prose 84.95 | Lua 84.31 peak 85.77 | prefill 1890.39 long decode 61.11 | hits 6/6 | MTP 73.2% | sampled used 16.61 GiB | decode-only score 71.78
+Estimated median inventory compute time 6.289 s | sampled minimum free 3.372 GiB
+A -> B Z5 19 ubatch 512 to 1024
+Median server compute times in seconds (lower is better)
+  Prompt only: 4.479 -> 3.083 s (-31.16%)
+  Prompt + generation: 7.460 -> 6.289 s (-15.70%)
+  Pair 1 prefill 512 vs 1024: 1301.12 -> 1892.64 t/s (+45.46%)
+  Pair 2 prefill 512 vs 1024: 1301.50 -> 1888.14 t/s (+45.07%)
+  ubatch 512 first inventory 1221.60 vs later 1302.40 t/s (-6.20%). Prompt revisions differ.
+  ubatch 1024 first inventory 1738.47 vs later 1893.92 t/s (-8.21%). Prompt revisions differ.
+  prose: 83.95 -> 84.95 (+1.19%)
+  Lua: 83.84 -> 84.31 (+0.55%)
+  prefill: 1301.31 -> 1890.39 (+45.27%)
+  long_decode: 64.42 -> 61.11 (-5.13%)
+  decode_score: 73.49 -> 71.78 (-2.33%)
+  sampled VRAM used change: +0.042 GiB
+  WARNING: response hashes differ. Generated work may differ. Check quality separately.
+VRAM sampled at checkpoints. No profile installed.

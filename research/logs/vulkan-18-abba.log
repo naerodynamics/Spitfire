@@ -1,0 +1,164 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+Current image c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 profile peer CPU expert layers 19 running True
+card1: 16.51 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+version: 1.1.1-dev (build 13235, commit 6790357d4)
+built with GNU 15.2.0 for Linux x86_64
+
+vulkan 07c1daf3f874b00f5edf011211cbd6a5646f068cda6743fc17e19713bfc3f4e3 Available devices:
+  Vulkan0: AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 3556 MiB free)
+  Vulkan1: AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32967 MiB free)
+
+Estimates use Vulkan 19 plus 0.60 GiB for one extra GPU layer. Actual cost unknown.
+Stopping Millet temporarily. Recovery after an unclean exit: check podman ps for millet-bench-d4c247f9cb before podman start millet4-llama
+Pass 1 of 4 A
+card1: 1.38 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+A vulkan CPU 19 projected free 3.76 GiB
+
+32K | CPU experts 19 | draft 3
+Verified A vulkan Vulkan0
+After load: 16.14 GiB VRAM used
+  Explanation 1: 60.93 t/s | 160 tokens | response 1d4b4941c1787b62
+  Lua 1: 72.83 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 52.96 t/s | 160 tokens | response f37035e7a8a69582
+  Explanation 2: 75.93 t/s | 160 tokens | response 57614ca53dc6dfdf
+  Explanation 3: 78.46 t/s | 160 tokens | response 30387abfd54f0251
+  Lua 3: 78.95 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 642/922 (69.6%)
+  Inventory: 5829 prompt tokens, 817.47 prompt t/s, 60.80 generation t/s, code match True | output 192 tokens hash 1adb6bc7347efdf5
+  Inventory: 5829 prompt tokens, 874.00 prompt t/s, 63.22 generation t/s, code match True | output 192 tokens hash 7ebe551b35a64dd6
+  Inventory: 5829 prompt tokens, 874.99 prompt t/s, 58.85 generation t/s, code match True | output 192 tokens hash 2cb58db2e6d5f248
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.07.486.945 I slot print_timing: id  0 | task 0 | prompt eval time =     764.32 ms /    36 tokens (   21.23 ms per token,    47.10 tokens per second)
+  trace: 0.10.454.396 I slot print_timing: id  0 | task 10 | prompt eval time =     299.76 ms /    41 tokens (    7.31 ms per token,   136.78 tokens per second)
+  trace: 0.12.999.019 I slot print_timing: id  0 | task 65 | prompt eval time =     300.55 ms /    47 tokens (    6.39 ms per token,   156.38 tokens per second)
+  trace: 0.16.375.932 I slot print_timing: id  0 | task 121 | prompt eval time =     313.28 ms /    47 tokens (    6.67 ms per token,   150.03 tokens per second)
+  trace: 0.18.833.508 I slot print_timing: id  0 | task 182 | prompt eval time =     304.91 ms /    41 tokens (    7.44 ms per token,   134.47 tokens per second)
+  trace: 0.21.201.430 I slot print_timing: id  0 | task 236 | prompt eval time =     286.04 ms /    41 tokens (    6.98 ms per token,   143.34 tokens per second)
+  trace: 0.23.571.923 I slot print_timing: id  0 | task 291 | prompt eval time =     298.83 ms /    47 tokens (    6.36 ms per token,   157.28 tokens per second)
+  trace: 0.33.902.767 I slot print_timing: id  0 | task 346 | prompt eval time =    7130.54 ms /  5829 tokens (    1.22 ms per token,   817.47 tokens per second)
+  trace: 0.43.702.967 I slot print_timing: id  0 | task 433 | prompt eval time =    6669.35 ms /  5829 tokens (    1.14 ms per token,   874.00 tokens per second)
+  trace: 0.53.703.554 I slot print_timing: id  0 | task 518 | prompt eval time =    6661.79 ms /  5829 tokens (    1.14 ms per token,   874.99 tokens per second)
+  server: 0.03.687.219 W resolve_fused_ops: layer 3 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+  server: 0.04.280.999 W resolve_fused_ops: layer 40 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+CPU 19 draft 3 f16 | prose 75.93 | Lua 72.83 peak 78.95 | prefill 874.00 long decode 60.80 | hits 3/3 | MTP 69.6% | sampled used 16.22 GiB | score 66.54
+Estimated median inventory compute time 9.924 s | sampled minimum free 3.762 GiB
+Pass 2 of 4 B
+card1: 1.36 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B vulkan CPU 18 projected free 3.18 GiB
+
+32K | CPU experts 18 | draft 3
+Verified B vulkan Vulkan0
+After load: 16.53 GiB VRAM used
+  Explanation 1: 82.36 t/s | 160 tokens | response 1e49f7a87f506890
+  Lua 1: 77.43 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 82.04 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 78.81 t/s | 160 tokens | response 8f271b61bada72c4
+  Explanation 3: 77.98 t/s | 160 tokens | response ea576a019daf85b6
+  Lua 3: 84.25 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 641/925 (69.3%)
+  Inventory: 5829 prompt tokens, 852.74 prompt t/s, 61.29 generation t/s, code match True | output 192 tokens hash 368e5fa2465f2f09
+  Inventory: 5829 prompt tokens, 910.42 prompt t/s, 64.80 generation t/s, code match True | output 192 tokens hash d605034d7edb0af5
+  Inventory: 5829 prompt tokens, 910.09 prompt t/s, 57.31 generation t/s, code match True | output 192 tokens hash 4d2c35fe48112e3e
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.05.315.179 I slot print_timing: id  0 | task 0 | prompt eval time =     737.68 ms /    36 tokens (   20.49 ms per token,    48.80 tokens per second)
+  trace: 0.07.620.635 I slot print_timing: id  0 | task 10 | prompt eval time =     272.94 ms /    41 tokens (    6.66 ms per token,   150.22 tokens per second)
+  trace: 0.10.042.265 I slot print_timing: id  0 | task 65 | prompt eval time =     307.28 ms /    47 tokens (    6.54 ms per token,   152.96 tokens per second)
+  trace: 0.12.324.693 I slot print_timing: id  0 | task 120 | prompt eval time =     281.52 ms /    47 tokens (    5.99 ms per token,   166.95 tokens per second)
+  trace: 0.14.672.780 I slot print_timing: id  0 | task 175 | prompt eval time =     293.45 ms /    41 tokens (    7.16 ms per token,   139.72 tokens per second)
+  trace: 0.17.041.217 I slot print_timing: id  0 | task 233 | prompt eval time =     273.76 ms /    41 tokens (    6.68 ms per token,   149.76 tokens per second)
+  trace: 0.19.260.589 I slot print_timing: id  0 | task 291 | prompt eval time =     283.51 ms /    47 tokens (    6.03 ms per token,   165.78 tokens per second)
+  trace: 0.29.269.457 I slot print_timing: id  0 | task 347 | prompt eval time =    6835.61 ms /  5829 tokens (    1.17 ms per token,   852.74 tokens per second)
+  trace: 0.38.726.609 I slot print_timing: id  0 | task 437 | prompt eval time =    6402.51 ms /  5829 tokens (    1.10 ms per token,   910.42 tokens per second)
+  trace: 0.48.549.270 I slot print_timing: id  0 | task 521 | prompt eval time =    6404.83 ms /  5829 tokens (    1.10 ms per token,   910.09 tokens per second)
+  server: 0.01.886.886 W resolve_fused_ops: layer 3 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+  server: 0.02.472.240 W resolve_fused_ops: layer 40 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+CPU 18 draft 3 f16 | prose 78.81 | Lua 82.04 peak 84.25 | prefill 910.09 long decode 61.29 | hits 3/3 | MTP 69.3% | sampled used 16.66 GiB | score 70.91
+Estimated median inventory compute time 9.755 s | sampled minimum free 3.325 GiB
+Pass 3 of 4 B
+card1: 1.36 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B vulkan CPU 18 projected free 3.17 GiB
+
+32K | CPU experts 18 | draft 3
+Verified B vulkan Vulkan0
+After load: 16.54 GiB VRAM used
+  Explanation 1: 83.65 t/s | 160 tokens | response 1e49f7a87f506890
+  Lua 1: 85.50 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 86.35 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 80.10 t/s | 160 tokens | response 8f271b61bada72c4
+  Explanation 3: 80.17 t/s | 160 tokens | response ea576a019daf85b6
+  Lua 3: 84.63 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 641/925 (69.3%)
+  Inventory: 5829 prompt tokens, 850.58 prompt t/s, 57.11 generation t/s, code match True | output 192 tokens hash 368e5fa2465f2f09
+  Inventory: 5829 prompt tokens, 893.48 prompt t/s, 59.66 generation t/s, code match True | output 192 tokens hash d605034d7edb0af5
+  Inventory: 5829 prompt tokens, 907.73 prompt t/s, 60.19 generation t/s, code match True | output 192 tokens hash 4d2c35fe48112e3e
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.05.326.871 I slot print_timing: id  0 | task 0 | prompt eval time =     740.57 ms /    36 tokens (   20.57 ms per token,    48.61 tokens per second)
+  trace: 0.07.560.326 I slot print_timing: id  0 | task 10 | prompt eval time =     274.97 ms /    41 tokens (    6.71 ms per token,   149.11 tokens per second)
+  trace: 0.09.763.511 I slot print_timing: id  0 | task 65 | prompt eval time =     283.03 ms /    47 tokens (    6.02 ms per token,   166.06 tokens per second)
+  trace: 0.11.945.461 I slot print_timing: id  0 | task 120 | prompt eval time =     280.51 ms /    47 tokens (    5.97 ms per token,   167.55 tokens per second)
+  trace: 0.14.242.814 I slot print_timing: id  0 | task 175 | prompt eval time =     274.29 ms /    41 tokens (    6.69 ms per token,   149.48 tokens per second)
+  trace: 0.16.558.653 I slot print_timing: id  0 | task 233 | prompt eval time =     276.33 ms /    41 tokens (    6.74 ms per token,   148.37 tokens per second)
+  trace: 0.18.775.326 I slot print_timing: id  0 | task 291 | prompt eval time =     279.66 ms /    47 tokens (    5.95 ms per token,   168.06 tokens per second)
+  trace: 0.29.029.700 I slot print_timing: id  0 | task 347 | prompt eval time =    6852.96 ms /  5829 tokens (    1.18 ms per token,   850.58 tokens per second)
+  trace: 0.38.868.253 I slot print_timing: id  0 | task 437 | prompt eval time =    6523.95 ms /  5829 tokens (    1.12 ms per token,   893.48 tokens per second)
+  trace: 0.48.557.167 I slot print_timing: id  0 | task 521 | prompt eval time =    6421.51 ms /  5829 tokens (    1.10 ms per token,   907.73 tokens per second)
+  server: 0.01.893.294 W resolve_fused_ops: layer 3 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+  server: 0.02.470.582 W resolve_fused_ops: layer 40 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+CPU 18 draft 3 f16 | prose 80.17 | Lua 85.50 peak 86.35 | prefill 893.48 long decode 59.66 | hits 3/3 | MTP 69.3% | sampled used 16.66 GiB | score 71.42
+Estimated median inventory compute time 9.742 s | sampled minimum free 3.327 GiB
+Pass 4 of 4 A
+card1: 1.36 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+A vulkan CPU 19 projected free 3.78 GiB
+
+32K | CPU experts 19 | draft 3
+Verified A vulkan Vulkan0
+After load: 16.08 GiB VRAM used
+  Explanation 1: 80.90 t/s | 160 tokens | response 1d4b4941c1787b62
+  Lua 1: 80.65 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 72.63 t/s | 160 tokens | response f37035e7a8a69582
+  Explanation 2: 82.29 t/s | 160 tokens | response 57614ca53dc6dfdf
+  Explanation 3: 81.29 t/s | 160 tokens | response 30387abfd54f0251
+  Lua 3: 83.02 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 642/922 (69.6%)
+  Inventory: 5829 prompt tokens, 819.16 prompt t/s, 61.35 generation t/s, code match True | output 192 tokens hash 1adb6bc7347efdf5
+  Inventory: 5829 prompt tokens, 867.44 prompt t/s, 62.66 generation t/s, code match True | output 192 tokens hash 7ebe551b35a64dd6
+  Inventory: 5829 prompt tokens, 871.18 prompt t/s, 59.95 generation t/s, code match True | output 192 tokens hash 2cb58db2e6d5f248
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.05.322.863 I slot print_timing: id  0 | task 0 | prompt eval time =     745.58 ms /    36 tokens (   20.71 ms per token,    48.28 tokens per second)
+  trace: 0.07.676.942 I slot print_timing: id  0 | task 10 | prompt eval time =     325.05 ms /    41 tokens (    7.93 ms per token,   126.14 tokens per second)
+  trace: 0.10.000.267 I slot print_timing: id  0 | task 65 | prompt eval time =     291.84 ms /    47 tokens (    6.21 ms per token,   161.05 tokens per second)
+  trace: 0.12.538.030 I slot print_timing: id  0 | task 121 | prompt eval time =     288.27 ms /    47 tokens (    6.13 ms per token,   163.04 tokens per second)
+  trace: 0.14.809.877 I slot print_timing: id  0 | task 182 | prompt eval time =     281.43 ms /    41 tokens (    6.86 ms per token,   145.69 tokens per second)
+  trace: 0.17.104.463 I slot print_timing: id  0 | task 236 | prompt eval time =     282.36 ms /    41 tokens (    6.89 ms per token,   145.20 tokens per second)
+  trace: 0.19.370.441 I slot print_timing: id  0 | task 291 | prompt eval time =     292.34 ms /    47 tokens (    6.22 ms per token,   160.77 tokens per second)
+  trace: 0.29.657.493 I slot print_timing: id  0 | task 346 | prompt eval time =    7115.84 ms /  5829 tokens (    1.22 ms per token,   819.16 tokens per second)
+  trace: 0.39.538.001 I slot print_timing: id  0 | task 433 | prompt eval time =    6719.79 ms /  5829 tokens (    1.15 ms per token,   867.44 tokens per second)
+  trace: 0.49.511.739 I slot print_timing: id  0 | task 518 | prompt eval time =    6690.96 ms /  5829 tokens (    1.15 ms per token,   871.18 tokens per second)
+  server: 0.01.875.833 W resolve_fused_ops: layer 3 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+  server: 0.02.467.042 W resolve_fused_ops: layer 40 is assigned to device Vulkan0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+CPU 19 draft 3 f16 | prose 81.29 | Lua 80.65 peak 83.02 | prefill 867.44 long decode 61.35 | hits 3/3 | MTP 69.6% | sampled used 16.19 GiB | score 70.34
+Estimated median inventory compute time 9.894 s | sampled minimum free 3.796 GiB
+Restoring Millet
+Original Millet healthy
+Pooled results | 6 samples per workload per profile
+A vulkan
+CPU 19 draft 3 f16 | prose 79.68 | Lua 75.89 peak 83.02 | prefill 869.31 long decode 61.08 | hits 6/6 | MTP 69.6% | sampled used 16.22 GiB | score 68.08
+Estimated median inventory compute time 9.909 s | sampled minimum free 3.762 GiB
+B vulkan
+CPU 18 draft 3 f16 | prose 80.14 | Lua 84.44 peak 86.35 | prefill 900.60 long decode 59.93 | hits 6/6 | MTP 69.3% | sampled used 16.66 GiB | score 71.13
+Estimated median inventory compute time 9.748 s | sampled minimum free 3.325 GiB
+A -> B Vulkan CPU 19 to 18
+  prose: 79.68 -> 80.14 (+0.57%)
+  Lua: 75.89 -> 84.44 (+11.27%)
+  prefill: 869.31 -> 900.60 (+3.60%)
+  long_decode: 61.08 -> 59.93 (-1.88%)
+  balanced: 68.08 -> 71.13 (+4.49%)
+  inventory compute time (lower is better): 9.909 -> 9.748 s
+  sampled VRAM used change: +0.437 GiB
+  WARNING: response hashes differ. Generated work may differ. Check quality separately.
+VRAM sampled at checkpoints. No profile installed.

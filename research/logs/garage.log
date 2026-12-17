@@ -1,0 +1,68 @@
+.
+├── dyno-mtp.log
+├── kv-matched.log
+├── lightsoff
+│   ├── f16-final.log
+│   ├── millet-f16-final.py
+│   ├── millet-wildcard.py
+│   ├── millet-z
+│   │   ├── eleven.log
+│   │   ├── eleven-once.log
+│   │   ├── lightsoff.sh
+│   │   ├── millet-z-abba.py
+│   │   ├── Millet-Z-b13235.zip
+│   │   ├── millet-z-dyno.py
+│   │   ├── millet-z-eleven.py
+│   │   ├── Millet-Z-MTP1.zip
+│   │   ├── millet-z-offload.py
+│   │   ├── millet-z-once.py
+│   │   ├── millet-z-prefill.py
+│   │   ├── offload.log
+│   │   ├── prefill.log
+│   │   ├── smoke-mtp1.log
+│   │   ├── z-abba.log
+│   │   ├── z-dyno.log
+│   │   └── z-mtp1.log
+│   └── wildcard.log
+├── millet-dyno.py
+├── millet-kv-matched.py
+├── millet-modes.py
+├── millet-rdna-bench.log
+├── millet-rdna-bench-v2.log
+├── millet-rdna-build.log
+├── millet-rdna-probe.log
+├── millet-rdna.py
+├── millet-rdna-v2.py
+├── millet-revision.py
+├── millet-stock-native.log
+├── millet-thinking.py
+├── millet-vscode.py
+├── millet-vscode-v2.py
+├── millet-zen.py
+├── preflight.txt
+├── research
+│   ├── millet-15.log
+│   ├── millet-15.py
+│   ├── millet-32k.py
+│   ├── millet-92.py
+│   ├── millet-bench-28.py
+│   ├── millet-bench.py
+│   ├── millet-depth.py
+│   ├── millet-kv.log
+│   ├── millet-kv.py
+│   ├── millet-moe.py
+│   ├── millet-mtp.py
+│   ├── millet.py
+│   ├── millet-retry.py
+│   ├── millet-rocm-test.py
+│   ├── millet-rocm-v2.py
+│   ├── millet-sweep.py
+│   ├── millet-takara.py
+│   ├── millet-tty.log
+│   └── millet-tty.py
+├── revision-bench.log
+├── revision-build.log
+├── zen-build.log
+└── zen-full.log
+
+4 directories, 62 files

@@ -1,0 +1,70 @@
+Podman free GiB 942.0 temp free GiB 30.2
+GPU trials use label=disable and no network. Bench temporarily stops Millet.
+card1: 15.89 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+stock 332c187175bec8ad7b37c11757161db94e5c5f884b5d1bfd29fd3ac6a8e1e04a Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 6032 MiB free)
+  ROCm1: AMD Ryzen 7 9800X3D 8-Core Processor (30954 MiB, 30944 MiB free)
+
+native 7cb0f3dedac263c8d78474130c5924595c1a38fd0734c0faa1306e0c7d726fe4 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 6032 MiB free)
+  ROCm1: AMD Radeon Graphics (30954 MiB, 30944 MiB free)
+
+Pausing Millet only. Recovery if interrupted: podman start millet4-llama
+card1: 1.65 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring stock
+
+32K | CPU experts 21 | draft 3
+After load: 15.79 GiB VRAM used
+  Explanation 1: 78.59 t/s
+  Lua 1: 81.07 t/s
+  Lua 2: 83.13 t/s
+  Explanation 2: 78.87 t/s
+  Explanation 3: 74.81 t/s
+  Lua 3: 79.94 t/s
+Draft acceptance: 651/891 (73.1%)
+card1: 1.68 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring native
+
+32K | CPU experts 21 | draft 3
+After load: 15.81 GiB VRAM used
+  Explanation 1: 73.79 t/s
+  Lua 1: 73.70 t/s
+  Lua 2: 76.08 t/s
+  Explanation 2: 72.07 t/s
+  Explanation 3: 72.05 t/s
+  Lua 3: 76.14 t/s
+Draft acceptance: 637/934 (68.2%)
+card1: 1.70 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring native
+
+32K | CPU experts 21 | draft 3
+After load: 15.83 GiB VRAM used
+  Explanation 1: 74.17 t/s
+  Lua 1: 73.13 t/s
+  Lua 2: 75.42 t/s
+  Explanation 2: 71.98 t/s
+  Explanation 3: 72.10 t/s
+  Lua 3: 73.13 t/s
+Draft acceptance: 637/934 (68.2%)
+card1: 1.73 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring stock
+
+32K | CPU experts 21 | draft 3
+After load: 15.87 GiB VRAM used
+  Explanation 1: 79.78 t/s
+  Lua 1: 81.00 t/s
+  Lua 2: 83.37 t/s
+  Explanation 2: 79.88 t/s
+  Explanation 3: 76.16 t/s
+  Lua 3: 79.27 t/s
+Draft acceptance: 651/891 (73.1%)
+Restoring Millet
+Original Millet healthy
+stock: prose 78.73, Lua 81.03 t/s, min sampled free 3.73 GiB
+native: prose 72.08, Lua 74.56 t/s, min sampled free 3.87 GiB
+Median change vs stock -8.44% -7.99%

@@ -1,0 +1,60 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+card1: 15.84 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+version: 1.1.1-dev (build 13235, commit 6790357d4-zr527-mtp1)
+built with GNU 13.3.0 for Linux x86_64
+
+Z c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 6032 MiB free)
+
+Stopping Millet temporarily. Recovery if interrupted: podman start millet4-llama
+Pass 1 of 1 Z
+card1: 1.70 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 16 draft 3 f16 projected free 1.80 GiB
+
+32K | CPU experts 16 | draft 3
+After load: 18.13 GiB VRAM used
+  Explanation 1: 62.11 t/s | 160 tokens | response 29356d35780819e5
+  Lua 1: 63.32 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 215/301 (71.4%)
+  Inventory: 5829 prompt tokens, 1055.47 prompt t/s, 43.79 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.140.419 I moe_cache_set_host_pool: host pool enabled: the loader's explicit budget (-lme N)
+  server: 0.00.327.678 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.327.679 I load_tensors:        ROCm0 model buffer size = 14928.16 MiB
+  server: 0.00.327.679 I load_tensors: ROCm_HostMap model buffer size =  4480.00 MiB
+  server: 0.00.327.679 I load_tensors: ROCm_HostMap model buffer size =  2816.00 MiB
+  server: 0.00.327.680 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.628.491 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+  server: 0.01.628.554 I llama_context: flash_attn            = enabled
+  server: 0.01.628.832 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.630.670 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.630.680 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.631.240 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.01.631.519 I llama_kv_cache:      ROCm0 KV buffer size =    80.00 MiB
+  server: 0.01.631.521 I llama_kv_cache: size =   80.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):   80.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.660.838 I sched_reserve:      ROCm0 compute buffer size =   686.53 MiB
+  server: 0.01.660.840 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.02.241.842 I llama_context: flash_attn            = enabled
+  server: 0.02.242.058 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.02.242.380 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.02.242.383 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.02.242.608 I llama_kv_cache:      ROCm0 KV buffer size =     8.00 MiB
+  server: 0.02.242.610 I llama_kv_cache: size =    8.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):    8.00 MiB, V (f16):    0.00 MiB
+  server: 0.02.253.650 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.02.253.653 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.02.255.251 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.02.258.546 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.02.258.547 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.04.111.797 I sched_reserve:      ROCm0 compute buffer size =   686.53 MiB
+  server: 0.04.111.800 I sched_reserve:  ROCm_Host compute buffer size =    20.57 MiB
+  server: 0.10.867.713 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.15.726.935 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.16.204.552 I ggml_backend_sched_compute_splits: pipeline staging: 1 buffer(s) released at the prefill -> decode transition (4 tokens <= the 64-token staging gate); the slab gets the VRAM back for the arena
+CPU 16 draft 3 f16 | prose 62.11 | Lua 63.32 peak 63.32 | prefill 1055.47 long decode 43.79 | hits 1/1 | MTP 71.4% | sampled used 18.49 GiB | score 52.66
+Restoring Millet
+Original Millet healthy
+Z
+CPU 16 draft 3 f16 | prose 62.11 | Lua 63.32 peak 63.32 | prefill 1055.47 long decode 43.79 | hits 1/1 | MTP 71.4% | sampled used 18.49 GiB | score 52.66
+Z smoke passed. No comparative timing claim.

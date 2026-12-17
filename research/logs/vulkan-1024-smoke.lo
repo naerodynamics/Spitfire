@@ -1,0 +1,20 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+Current image c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 profile peer CPU expert layers 19 running True
+card1: 16.58 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+version: 1.1.1-dev (build 13235, commit 6790357d4)
+built with GNU 15.2.0 for Linux x86_64
+
+vulkan 07c1daf3f874b00f5edf011211cbd6a5646f068cda6743fc17e19713bfc3f4e3 Available devices:
+  Vulkan0: AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 3487 MiB free)
+  Vulkan1: AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32967 MiB free)
+
+Both arms use 18 CPU expert layers. Estimates use prior V18 results plus margin.
+Stopping Millet temporarily. Recovery after an unclean exit: check podman ps for millet-bench-020a0afaff before podman start millet4-llama
+Pass 1 of 1 B ubatch 1024
+card1: 1.44 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B vulkan CPU 18 projected free 3.08 GiB
+Restoring Millet
+Original Millet healthy
+Projected headroom insufficient. Close GPU apps and rerun the full test.

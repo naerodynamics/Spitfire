@@ -1,0 +1,14 @@
+Live Peer Assist, 32K F16/F16, draft 3, CPU layers 19
+Before benchmark: 16.95 GiB VRAM used
+  Explanation 1: 83.46 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 83.77 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 83.96 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 84.54 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Explanation 3: 85.43 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 3: 82.60 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 652/891 (73.2%)
+  Inventory: 5829 prompt tokens, 1256.50 prompt t/s, 59.20 generation t/s, code match True | output 192 tokens hash 8d546b31d369d92f
+  Inventory: 5829 prompt tokens, 1289.13 prompt t/s, 65.73 generation t/s, code match True | output 192 tokens hash 17a6d3d135890604
+  Inventory: 5829 prompt tokens, 1302.57 prompt t/s, 66.98 generation t/s, code match True | output 192 tokens hash 1622aa0e0091fa0f
+CPU 19 draft 3 f16 | prose 84.54 | Lua 83.77 peak 83.96 | prefill 1289.13 long decode 65.73 | hits 3/3 | MTP 73.2% | sampled used 16.96 GiB | score 74.21
+Peer benchmark complete. No container changes.

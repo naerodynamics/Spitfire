@@ -1,0 +1,77 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+Current image c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 profile peer CPU expert layers 19 running True
+card1: 16.55 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+version: 1.1.1-dev (build 13235, commit 6790357d4)
+built with GNU 15.2.0 for Linux x86_64
+
+vulkan 07c1daf3f874b00f5edf011211cbd6a5646f068cda6743fc17e19713bfc3f4e3 Available devices:
+  Vulkan0: AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 3521 MiB free)
+  Vulkan1: AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32967 MiB free)
+
+Both arms use 18 CPU expert layers. Estimates use prior V18 results plus margin.
+Stopping Millet temporarily. Recovery after an unclean exit: check podman ps for millet-bench-07b2807484 before podman start millet4-llama
+Pass 1 of 1 B ubatch 1024
+card1: 1.41 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B vulkan CPU 18 projected free 3.11 GiB
+
+32K | CPU experts 18 | draft 3
+KV row selection: ['LLAMA_KV_ROWS_DISABLE=1']
+Verified B vulkan Vulkan0
+After load: 16.74 GiB VRAM used
+  Explanation 1: 83.96 t/s | 160 tokens | response 1e49f7a87f506890
+  Lua 1: 85.35 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 216/305 (70.8%)
+  Inventory: 5829 prompt tokens, 1252.33 prompt t/s, 61.85 generation t/s, code match True | output 192 tokens hash 6d26646965ade283
+  KV diagnostic: 0.03.718.440 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.03.718.443 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.04.319.649 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.04.319.651 I llama_context: flash_attn            = enabled
+KV rows | explicit disable confirmations 2 | row probe messages 0
+Observed n_batch [2048, 2048]
+Observed n_ubatch [1024, 1024]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.718.442 I llama_context: n_batch               = 2048
+  trace: 0.03.718.442 I llama_context: n_ubatch              = 1024
+  trace: 0.04.319.650 I llama_context: n_batch               = 2048
+  trace: 0.04.319.650 I llama_context: n_ubatch              = 1024
+  trace: 0.07.446.971 I slot print_timing: id  0 | task 0 | prompt eval time =     730.61 ms /    36 tokens (   20.29 ms per token,    49.27 tokens per second)
+  trace: 0.09.674.671 I slot print_timing: id  0 | task 10 | prompt eval time =     274.68 ms /    41 tokens (    6.70 ms per token,   149.26 tokens per second)
+  trace: 0.11.882.576 I slot print_timing: id  0 | task 65 | prompt eval time =     282.29 ms /    47 tokens (    6.01 ms per token,   166.49 tokens per second)
+  trace: 0.19.688.308 I slot print_timing: id  0 | task 120 | prompt eval time =    4654.52 ms /  5829 tokens (    0.80 ms per token,  1252.33 tokens per second)
+  server: 0.00.032.809 I cmn  common_param:   - Vulkan0 : AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 19017 MiB free)
+  server: 0.00.033.132 I cmn  common_param:   - Vulkan1 : AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32968 MiB free)
+  server: 0.00.071.728 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon RX 7900 XT (RADV NAVI31)) (0000:03:00.0) - 19017 MiB free
+  server: 0.02.241.322 I load_tensors:   CPU_Mapped model buffer size =  5056.00 MiB
+  server: 0.02.241.323 I load_tensors:   CPU_Mapped model buffer size =  3168.00 MiB
+  server: 0.02.241.323 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.02.241.324 I load_tensors:      Vulkan0 model buffer size = 14000.13 MiB
+  server: 0.02.241.324 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.03.718.443 I llama_context: flash_attn            = enabled
+  server: 0.03.718.645 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.03.724.037 I llama_kv_cache:    Vulkan0 KV buffer size =   640.00 MiB
+  server: 0.03.724.042 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.03.724.481 I llama_memory_recurrent:    Vulkan0 RS buffer size =    69.81 MiB
+  server: 0.03.725.248 I llama_kv_cache:    Vulkan0 KV buffer size =   160.00 MiB
+  server: 0.03.725.250 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.759.564 I sched_reserve:    Vulkan0 compute buffer size =   453.91 MiB
+  server: 0.03.759.566 I sched_reserve: Vulkan_Host compute buffer size =    56.75 MiB
+  server: 0.04.319.651 I llama_context: flash_attn            = enabled
+  server: 0.04.319.772 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.04.319.974 I llama_kv_cache:    Vulkan0 KV buffer size =    64.00 MiB
+  server: 0.04.319.976 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.04.320.120 I llama_kv_cache:    Vulkan0 KV buffer size =    16.00 MiB
+  server: 0.04.320.121 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.04.326.002 I sched_reserve:    Vulkan0 compute buffer size =   217.47 MiB
+  server: 0.04.326.003 I sched_reserve: Vulkan_Host compute buffer size =    56.66 MiB
+  server: 0.04.326.168 I h_nextn_dev_alloc:    Vulkan0 h_nextn buffer size =    64.03 MiB
+  server: 0.04.330.802 I sched_reserve:    Vulkan0 compute buffer size =   217.47 MiB
+  server: 0.04.330.803 I sched_reserve: Vulkan_Host compute buffer size =    56.66 MiB
+  server: 0.06.327.587 I sched_reserve:    Vulkan0 compute buffer size =   453.91 MiB
+  server: 0.06.327.589 I sched_reserve: Vulkan_Host compute buffer size =    56.75 MiB
+CPU 18 draft 3 f16 | prose 83.96 | Lua 85.35 peak 85.35 | prefill 1252.33 long decode 61.85 | hits 1/1 | MTP 70.8% | sampled used 16.88 GiB | decode-only score 72.66
+Estimated median inventory compute time 7.759 s | sampled minimum free 3.107 GiB
+Restoring Millet
+Original Millet healthy
+Vulkan ubatch 1024 smoke passed. No profile installed.

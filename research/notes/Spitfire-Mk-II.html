@@ -1,0 +1,448 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Spitfire Mk. II · NAERO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e8;color:#292522;font:17px/1.62 system-ui}aside{background:#252222;color:#fff5e5;padding:24px;position:fixed;inset:0 auto 0 0;width:305px;overflow:auto}main{margin-left:305px;padding:5vw 6vw;max-width:1140px}small,header{font:bold 12px monospace;letter-spacing:2px;color:#a24424}small{color:#ffae78}h1,h2{font: bold 38px/1.15 Georgia;margin:22px 0}aside h1{font-size:29px;margin:12px 0}button,input,textarea{font:inherit}button{border:none;border-radius:6px;background:#923b1d;color:white;padding:9px 14px;cursor:pointer}nav button{background:none;text-align:left;width:100%;font-size:14px;line-height:1.35;padding:8px 6px;color:#e5dad1}nav button.active,nav button:hover{background:#513a31;color:#ffd2aa}progress{width:100%;accent-color:coral}#count{font:13px monospace}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid #d9caba;padding:9px;text-align:left}th{background:#eae0d0}td{font-variant-numeric:tabular-nums}pre{overflow:auto;background:#292422;color:#ffe5ca;padding:14px}li{margin:8px 0}textarea{width:100%;background:#fffcf6;border:1px solid #baac9a;padding:12px;border-radius:6px}footer,details{border-top:2px solid #cc794e;padding-top:18px;margin-top:32px}summary{cursor:pointer;color:#943c23;font-weight:bold}input[type=number]{width:110px;display:block}details label{display:inline-block;margin:8px}output{display:block;background:#f0e3cf;padding:12px}#save{font-size:13px}#next{float:right}section{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #d29e59} @media(max-width:800px){aside{position:static;width:100%;padding:14px 20px}main{margin:0;padding:22px}nav{max-height:120px;overflow:auto}h2{font-size:30px}table{font-size:13px}td,th{padding:4px}#next{float:none}}
+@media print{aside,footer,details{display:none}section[hidden]{display:block}section{break-before:page}main{margin:0;padding:0}}
+</style>
+<aside><small>NAERO / COURSE 01</small><h1>Spitfire Mk. II</h1><span id=count></span><progress max=12 value=0></progress><nav></nav></aside>
+<main><header></header><section><h2 id="performance-engineering-from-first-principles">Performance
+engineering from first principles</h2>
+<p><strong>NAERO · Independent study · 12 lessons · One original
+experiment</strong></p>
+<p>Your first research question is why Gold II can process about 1,700
+prompt tokens per second while generating about 112 tokens per second on
+a short Lua task. Your final task is to find where prefill spends time,
+predict a measurable change, and defend the result. A well-supported
+negative result earns full credit.</p>
+<p><strong>Start here.</strong> Lesson 1 needs only a pencil or
+calculator. Allow about 30–45 minutes per study session. Split a lab
+across evenings when needed. Lessons 2–6 use C++ on the CPU. Lessons 7–8
+introduce HIP. Lessons 9–12 return to Spitfire. Use the Mac or a laptop
+for the early work if convenient. Only the later hardware comparisons
+need Chimera.</p>
+<p><strong>How we work.</strong> You write the experiments. Before each
+run, write a prediction and one result that would change your mind. Keep
+raw measurements. For review, bring your reasoning, the smallest
+relevant code excerpt, and your results. Ask for a nudge, a targeted
+experiment, or a worked example from a different problem. Record which
+ideas you could explain independently.</p>
+<p><strong>The baseline.</strong> Chimera ran llama.cpp b13235 with the
+r527 port, Qwen4-35B-A3B UD-Q4_K_M, a Radeon RX 7900 XT and Ryzen 7
+9800X3D. Gold II used 12 CPU expert layers for this test, six threads,
+one slot, Flash Attention, F16 key and value caches, MTP draft depth 3
+and a 32,768-token allocation. Both GGML_MOE_HOST_OFFLOAD and
+GGML_SCHED_PIPELINE were set to 0. The inventory prompt occupied 5,829
+tokens. The 11-layer record and 19-layer desktop runs belong to separate
+experiments.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Gold II reference</th>
+<th style="text-align: right;">Measured rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inventory prefill</td>
+<td style="text-align: right;">1,699.83 tokens/s</td>
+</tr>
+<tr class="even">
+<td>Inventory generation</td>
+<td style="text-align: right;">81.72 tokens/s</td>
+</tr>
+<tr class="odd">
+<td>Short Lua generation</td>
+<td style="text-align: right;">112.36 tokens/s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stretch goal.</strong> Reach 2,000 prompt tokens/s at the
+same 12-layer settings and workload. Track generation speed, first-token
+latency, memory and correctness separately. Reproduce a fresh baseline
+before claiming a gain.</p>
+</section><section><h2 id="01--follow-a-token">01 · Follow a token</h2>
+<p><strong>Objective.</strong> Explain which work can happen together
+and turn benchmark rates into seconds.</p>
+<p>Imagine receiving the words “the little engine” and having to
+continue the sentence. You already know all three input words. You could
+look up their dictionary entries together. You cannot look up the actual
+fifth word until someone has chosen the fourth and then the fifth. Real
+tokenizers divide text into pieces that may be shorter or longer than
+words. For this exercise, use the counts in the table.</p>
+<p>During <strong>prefill</strong>, the model processes known input
+tokens and builds state for later use. In causal attention, each
+position can attend only to itself and earlier positions. Within a
+layer, the allowed relationships can be computed together using a mask.
+That restriction on information does not force one complete model run
+for each prompt token. Layers still depend on prior layers, and
+implementations can divide prompts into smaller batches.</p>
+<p>During <strong>decode</strong>, the next token depends on the
+sequence accepted so far. Ordinary generation extends that sequence step
+by step. Multi-token prediction can propose several candidates and
+verify them together. How much work that saves depends on which drafts
+are accepted. Known prompt positions also let matrix operations reuse
+loaded weights across many inputs. We will measure a small version of
+that reuse in Lesson 6.</p>
+<p><strong>Worked example.</strong> A machine reads 900 tokens at 300
+tokens/s, then writes 60 tokens at 20 tokens/s. Reading takes 3 seconds
+and writing takes 3 seconds. Doubling only the reading rate saves 1.5
+seconds. A 100% increase in one rate cuts this total by 25%.</p>
+<p><strong>Your first lab.</strong> Use the table below. These are
+hypothetical requests using rounded rates. Assume sequential phases, no
+prompt reuse, and no other overhead.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Request</th>
+<th style="text-align: right;">Input tokens</th>
+<th style="text-align: right;">Output tokens</th>
+<th style="text-align: right;">Prefill tokens/s</th>
+<th style="text-align: right;">Decode tokens/s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A · Source review</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<td>B · Write a tutorial</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">1,200</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">80</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Predict which request benefits more from faster prefill. Explain why
+before calculating.</li>
+<li>Compute each phase and total using seconds = tokens ÷ tokens per
+second.</li>
+<li>Raise prefill to 2,000 tokens/s. Compute seconds saved and
+percentage reduction in total time for each request.</li>
+<li>Return to the original rates. Instead raise decode to 100 tokens/s.
+Which improvement would you choose for each request?</li>
+<li>Draw four known prompt positions and two generated positions. Label
+one computation that can be shared or batched and one dependency that
+remains.</li>
+</ol>
+<p><strong>Checkpoint.</strong> Explain the difference between a faster
+phase and a faster request. For the real inventory workload, estimate
+how many milliseconds the 2,000 target would save over Gold II. Explain
+why this estimate excludes file search, queueing and network time. The
+first generated token can come from the final prompt evaluation, so this
+simplified sum is a planning estimate.</p>
+<details><summary>Check your timing predictions</summary><p>Enter a workload after making your estimate. This simple model assumes fixed rates and no overhead.</p><label>Input tokens<input type=number min=0 step=any value=900></label><label>Output tokens<input type=number min=0 step=any value=60></label><label>Prefill tokens/s<input type=number min=0 step=any value=300></label><label>Decode tokens/s<input type=number min=0 step=any value=20></label><output></output></details></section><section><h2 id="02--count-bytes-before-timing-anything">02 · Count bytes before
+timing anything</h2>
+<p><strong>Objective.</strong> Distinguish the size of a representation
+from the amount of data moved.</p>
+<p>A bit can hold two states. Eight bits form a byte on Chimera. A
+32-bit float occupies four bytes there. A KiB is 1,024 bytes, and a MiB
+is 1,024 KiB. A decimal GB is 1,000,000,000 bytes. State units every
+time you divide by elapsed time.</p>
+<p><strong>Lab.</strong> Write a small C++20 program using the standard
+library. Create two input arrays and a separate output array with
+std::vector<float>. A vector owns contiguous elements. Its size counts
+elements, while sizeof(float) gives bytes per element. Index i refers to
+the element at offset i, starting at zero. Use distinct arrays for this
+first experiment.</p>
+<ul>
+<li>Produce the elementwise sum for equal lengths. Choose and document
+behavior for unequal lengths.</li>
+<li>Check empty inputs, a single element, negative numbers and a length
+of 17. Use exactly representable small integers for the first
+checks.</li>
+<li>For one million elements, predict the bytes occupied by one array,
+all three, and the useful bytes read and written in one pass. Ignore
+allocation overhead. Explain what caches and stores could change about
+physical traffic.</li>
+</ul>
+<p><strong>Checkpoint.</strong> Show how your code verifies every output
+element and how you derived the byte count. Explain why sizeof applied
+to the vector object measures something different.</p>
+</section><section><h2 id="03--build-a-trustworthy-timer">03 · Build a trustworthy
+timer</h2>
+<p><strong>Objective.</strong> Make your measurements survive a change
+of compiler settings.</p>
+<p>A steady clock measures elapsed intervals without following
+wall-clock corrections. A single tiny operation can take less time than
+clock overhead. Optimizers can also remove work whose result is never
+observed.</p>
+<p><strong>Lab.</strong> Move allocation, initialization, verification
+and printing outside the timed section. Use std::chrono::steady_clock
+and convert elapsed durations to seconds. Warm up, collect at least nine
+samples, and report median and range. Consume each result after timing
+and inspect optimized code for the loop. If you repeat work inside a
+sample, ensure the compiler cannot collapse identical passes. Compare an
+unoptimized build and an optimized build with identical inputs.</p>
+<p>Suggested commands from a directory containing your own arrays.cpp,
+with a C++ compiler installed.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-std</span><span class="op">=</span>c++20 <span class="at">-Wall</span> <span class="at">-Wextra</span> <span class="at">-O0</span> arrays.cpp <span class="at">-o</span> arrays-debug</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-std</span><span class="op">=</span>c++20 <span class="at">-Wall</span> <span class="at">-Wextra</span> <span class="at">-O3</span> <span class="at">-march</span><span class="op">=</span>native arrays.cpp <span class="at">-o</span> arrays-fast</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./arrays-debug</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./arrays-fast</span></span></code></pre></div>
+<p><strong>Checkpoint.</strong> Explain a suspiciously fast result and
+design a check for it. Label useful bytes divided by seconds as
+effective bandwidth. Keep units consistent.</p>
+</section><section><h2 id="04--locate-the-memory-hierarchy">04 · Locate the memory
+hierarchy</h2>
+<p><strong>Objective.</strong> Relate changing working-set size to
+measured throughput.</p>
+<p>Caches retain recently accessed data close to the processor. A
+sequential traversal can use nearby values fetched together. A larger
+stride can leave most of that data unused.</p>
+<p><strong>Lab.</strong> Sweep the combined footprint of all three
+arrays from roughly 12 KiB to 192 MiB by doubling element counts. Keep
+enough repetitions for measurable intervals and the same access pattern.
+Plot effective GB/s against footprint. Repeat the sweep in reverse. Then
+try a larger stride at two sizes, adjusting useful bytes for the
+elements actually visited.</p>
+<p><strong>Checkpoint.</strong> Identify one change in the curve, give
+two plausible explanations, and propose a test that distinguishes them.
+A timing bend alone cannot identify a cache level.</p>
+</section><section><h2 id="05--see-what-the-compiler-did">05 · See what the compiler
+did</h2>
+<p><strong>Objective.</strong> Connect C++ loops with scalar and vector
+instructions.</p>
+<p>SIMD instructions apply an operation across several lanes. For
+example, a 128-bit register holds four 32-bit values. The compiler may
+choose different widths or generate extra code to handle leftover
+elements.</p>
+<p><strong>Lab.</strong> Generate a compiler report and assembly for
+your own loop.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-std</span><span class="op">=</span>c++20 <span class="at">-O3</span> <span class="at">-march</span><span class="op">=</span>native <span class="at">-fopt-info-vec-all</span><span class="op">=</span>vector.txt <span class="at">-S</span> <span class="at">-masm</span><span class="op">=</span>intel arrays.cpp <span class="at">-o</span> arrays.s</span></code></pre></div>
+<p>Match a report entry to the source loop. Find a load, arithmetic
+operation and store. Compare a multiple of the observed lane count with
+one extra element. Repeat with vectorization disabled using GCC's
+-fno-tree-vectorize and otherwise identical flags.</p>
+<p><strong>Checkpoint.</strong> Predict where wider instructions help
+least using your Lesson 4 plot. Test that prediction. Record compiler
+version and actual instructions before attributing changes to Zen 5.</p>
+</section><section><h2 id="06--reuse-a-matrix-across-tokens">06 · Reuse a matrix across
+tokens</h2>
+<p><strong>Objective.</strong> Explain why batching can change
+throughput even when the mathematical result is the same.</p>
+<p>A dot product multiplies corresponding elements and sums them. A
+matrix product builds each output from one row and one column. For X
+shaped B × K and W shaped K × N, the result has shape B × N. Think of B
+as known token positions and W as a shared set of weights. A
+conventional estimate counts about 2BKN floating-point operations.</p>
+<p><strong>Lab.</strong> Multiply a tiny rectangular example by hand.
+Implement a straightforward CPU reference. Compare B separate row
+products against one batched product with an intentionally chosen loop
+order that reuses weights. Try B = 1, 8, 32 and 128 with K = N = 512.
+Begin with small integers, then use fractional data and a
+higher-precision reference. Report time per row, total time and maximum
+error.</p>
+<p><strong>Checkpoint.</strong> Calculate operations divided by minimum
+useful bytes if each input is read once and the result written once.
+This idealized arithmetic intensity is a model. Explain what could force
+repeated reads. Relate your measurements to prefill and decode without
+claiming this tiny dense product reproduces a mixture-of-experts
+model.</p>
+</section><section><h2 id="07--move-the-array-lab-to-hip">07 · Move the array lab to
+HIP</h2>
+<p><strong>Objective.</strong> Separate GPU execution time from transfer
+and launch overhead.</p>
+<p>A GPU kernel runs many instances of a function. A grid contains
+blocks, and each block has threads. A final partial block needs bounds
+checks. Kernel launches can return before the GPU finishes.</p>
+<p><strong>Lab.</strong> In a separate ROCm development environment,
+port Lesson 2 to HIP. Begin with one output per thread. Verify return
+codes, allocation and copy sizes, launches and completion. Compare
+against your CPU reference for 1, 255, 256, 257 and one million
+elements. Handle empty input without launching a zero-sized grid.</p>
+<p>Measure device work with HIP events on the same stream, waiting for
+the end event. Also measure wall time across the full operation
+including transfers. Keep Millet idle during dedicated GPU measurements
+and preserve its working image.</p>
+<p><strong>Checkpoint.</strong> Explain a case where the GPU wins on
+kernel time but loses end to end. Draw the data path and mark every host
+wait.</p>
+</section><section><h2 id="08--find-the-bottleneck">08 · Find the bottleneck</h2>
+<p><strong>Objective.</strong> Use a simple roofline estimate to decide
+what to optimize.</p>
+<p>A rough upper bound on operations per second is the smaller of
+compute capacity and bandwidth times arithmetic intensity. Use the same
+precision and memory level throughout. A measured bandwidth from an
+unrelated device is a poor input.</p>
+<p><strong>Lab.</strong> Port a small matrix product to HIP and validate
+it against Lesson 6. Compare a simple version with one that reuses a
+tile of data within a block. Use a size that leaves a partial tile.
+Ensure every thread that must reach a block barrier does so, and guard
+out-of-range loads. Record elapsed time, operations/s and error. Keep
+host copies separate.</p>
+<p><strong>Checkpoint.</strong> Identify which bound you expected to
+dominate, what you observed, and one profiler measurement that would
+challenge your explanation. Treat theoretical ceilings as bounds, never
+promised throughput.</p>
+</section><section><h2 id="09--connect-the-lab-to-a-transformer">09 · Connect the lab to a
+transformer</h2>
+<p><strong>Objective.</strong> Explain why model size alone cannot
+predict latency.</p>
+<p>Tokens become vectors. A model transforms those vectors through many
+layers. Attention combines information from permitted positions. A KV
+cache retains keys and values for later use. A router in a
+mixture-of-experts layer selects expert computations for each token.
+Different input batches can involve different sets of experts. Quantized
+weights also require representation-specific work.</p>
+<p><strong>Lab.</strong> On paper, route six tokens to four experts with
+two distinct choices per token. Create one schedule with concentrated
+choices and another with evenly distributed choices. Put two experts on
+each of two hypothetical devices. Count assignments, distinct experts,
+and tokens that touch both devices. This toy placement differs from
+Spitfire's layer-based setting.</p>
+<p><strong>Checkpoint.</strong> Explain why an identical assignment
+count can produce different memory traffic. Identify one simplification
+that breaks when moving from this exercise to the actual model.</p>
+</section><section><h2 id="10--read-the-scheduler">10 · Read the scheduler</h2>
+<p><strong>Objective.</strong> Separate a measured setting change from a
+proven explanation.</p>
+<p>Use the patched source tree from the r527 port. In
+ggml/src/ggml-backend.cpp locate sched_pipe_on, GGML_SCHED_PIPELINE and
+ggml_backend_sched_compute_splits. The local helper caches the setting.
+Use separate server processes when comparing settings.</p>
+<p><strong>Lab.</strong> Trace the default and disabled paths. Record
+where the setting is consulted, buffers are acquired or released, host
+weights move, and execution waits. Draw both paths. Attach a file,
+function and revision to each claim. The earlier logs reported 36
+host-weight splits and one 176 MiB staging buffer in a pipeline-enabled
+run. Find out whether that record describes allocation, transfer volume
+or elapsed time.</p>
+<p><strong>Checkpoint.</strong> Propose two competing explanations for
+the prefill regression. For each, name a measurable prediction and an
+observation that would disprove it. Give Athena one bounded source
+question and independently verify the returned evidence if a researcher
+is available.</p>
+</section><section><h2 id="11--reconstruct-the-experiment">11 · Reconstruct the
+experiment</h2>
+<p><strong>Objective.</strong> Audit an existing performance claim from
+raw data before running another test.</p>
+<p>These are prompt rates from the original inventory experiment,
+rounded to two decimals. Gold used the default staging path. Gold II
+disabled it. Both disabled experimental MoE host offload. The full order
+was Gold, Gold II, dense, dense, Gold II, Gold. The dense alternative is
+omitted from this two-configuration exercise.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Pass</th>
+<th>Setting</th>
+<th style="text-align: right;">Revision 0</th>
+<th style="text-align: right;">Revision 1</th>
+<th style="text-align: right;">Revision 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Gold</td>
+<td style="text-align: right;">1161.45</td>
+<td style="text-align: right;">1316.93</td>
+<td style="text-align: right;">1314.21</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Gold II</td>
+<td style="text-align: right;">1611.91</td>
+<td style="text-align: right;">1704.07</td>
+<td style="text-align: right;">1707.92</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Gold II</td>
+<td style="text-align: right;">1607.45</td>
+<td style="text-align: right;">1699.22</td>
+<td style="text-align: right;">1700.44</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Gold</td>
+<td style="text-align: right;">1218.05</td>
+<td style="text-align: right;">1312.95</td>
+<td style="text-align: right;">1312.43</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lab.</strong> Calculate pooled medians, relative change and
+time saved for 5,829 tokens. Compare the first inventory request with
+later requests. Identify what is confounded by always sending revision 0
+first. Design a rotation that separates prompt content from request
+position. Treat repeated requests within one server launch as related
+observations.</p>
+<p><strong>Checkpoint.</strong> Explain why a roughly 29.49% rate gain
+does not save 29.49% of prompt time. Suggest a fresh run that could
+distinguish warm-up effects from workload effects. Preserve all samples,
+including slow ones.</p>
+</section><section><h2 id="12--defend-an-original-optimization">12 · Defend an original
+optimization</h2>
+<p><strong>Objective.</strong> Make one change whose effect you can
+explain, measure and reverse.</p>
+<ol type="1">
+<li>Keep the known-good image and the 12-layer configuration. Reproduce
+a baseline on Chimera and record image ID, source revision, flags,
+model, device state, prompt lengths and memory headroom.</li>
+<li>Collect a timeline for one prefill. Identify time spent on work,
+transfers and waits. Use a separate unprofiled run for final
+throughput.</li>
+<li>Select one change from your evidence. Write a hypothesis, expected
+direction, failure condition and rollback plan before editing. Choose
+acceptable decode and memory tradeoffs before seeing results.</li>
+<li>Compare original and candidate in forward and reverse order. Rotate
+prompts across restarts. Repeat across independent sessions. Verify
+actual prompt counts and cache reuse. Track first-token latency,
+prefill, generation, peak sampled memory and failures.</li>
+<li>Compare outputs and a reference computation. Check finite values,
+shape, error tolerances and representative prompts. Use retrieval as a
+smoke test. Matching hashes alone cannot establish general numerical
+correctness.</li>
+<li>Present a one-page decision to keep, revise or reject the change.
+Include raw observations, scatter, limits, costs, and the smallest
+follow-up experiment. A faster result with an unexplained correctness
+failure stays experimental.</li>
+</ol>
+<p><strong>Final review.</strong> Can another developer reproduce your
+baseline? Can you explain the relevant code path without notes? What
+evidence would make you reverse your conclusion? How much time does the
+change save on a real source-review request?</p>
+</section><section><h2 id="research-journal">Research journal</h2>
+<p>Copy this page for each experiment. Keep the data beside the code
+that generated it.</p>
+<ul>
+<li>Date, lesson and question</li>
+<li>Machine, revision, build flags and workload</li>
+<li>Prediction and what would disprove it</li>
+<li>One variable changed and controls held fixed</li>
+<li>Raw measurements, units and correctness checks</li>
+<li>Interpretation, competing explanation and uncertainty</li>
+<li>What I can now explain independently</li>
+<li>Hints or assistance I used</li>
+<li>Next bounded experiment</li>
+</ul>
+<p><strong>Resume with a mentor.</strong> Share your most recent entry
+and ask for a review of the first unsupported assumption. Keep ownership
+of your implementation. If you need a refresher, ask for a small example
+on a different input.</p>
+</section><footer><label for=notes><b>Lab notes</b></label><textarea rows=6 id=notes placeholder="Prediction, evidence, remaining uncertainty, next experiment…"></textarea>
+<p id=save></p><p id=mark><label><input type=checkbox id=done> I can explain this checkpoint</label></p>
+<button id=export>Export notes (.md)</button> <button id=next>Next →</button></footer></main>
+<script>
+const q=x=>document.querySelector(x), pages=[...document.querySelectorAll('section')], names=pages.map((p,i)=>i?p.querySelector('h2').innerText.replace(/\s+/g,' '):'Course overview'),key='naero-spitfire-course-v1';
+let state={notes:{},done:{},at:0};
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state));q('#save').textContent='Saved in this browser. Export notes before moving the file or clearing browser data.'}catch{q('#save').textContent='Storage unavailable. Export before closing.'}}
+function paint(){
+const n=Object.values(state.done).filter(Boolean).length;q('#count').textContent=n+' / 12 lessons';q('progress').value=n;
+q('nav').replaceChildren(...names.map((name,i)=>{const b=document.createElement('button');b.textContent=(state.done[i]?'✓ ':'')+name;b.onclick=()=>show(i);b.className=i===state.at?'active':'';return b}))}
+function show(i){state.at=i;pages.forEach((p,j)=>p.hidden=i!==j);q('header').textContent=i===0?'FIELD GUIDE':i===13?'NOTEBOOK':'LESSON '+String(i).padStart(2,'0')+' / 12';q('#notes').value=state.notes[i]||'';q('#done').checked=!!state.done[i];q('#mark').hidden=!i||i>12;q('#next').textContent=i===13?'Overview':i===0?'Start lesson 1 →':'Next →';paint();persist();window.scrollTo(0,0);q('.active').scrollIntoView({block:'nearest'})}
+q('#next').onclick=()=>show((state.at+1)%pages.length);
+q('#notes').oninput=e=>{state.notes[state.at]=e.target.value;persist()};
+q('#done').onchange=e=>{state.done[state.at]=e.target.checked;paint();persist()};
+q('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['# Spitfire Mk. II — Lab notes\n\n'+names.map((x,i)=>'## '+x+(state.done[i]?' ✓':'')+'\n\n'+(state.notes[i]||'')).join('\n\n')],{type:'text/markdown'}));a.download='Spitfire-notes.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+const fields=[...document.querySelectorAll('details input')];
+function calc(){const [x,y,p,d]=fields.map(f=>f.valueAsNumber);q('output').textContent=x>=0&&y>=0&&p>0&&d>0?'Read '+(x/p).toFixed(3)+' s · Write '+(y/d).toFixed(3)+' s · Total '+(x/p+y/d).toFixed(3)+' s':'Use nonnegative counts and positive rates.'}
+fields.forEach(f=>f.oninput=calc);calc();show(state.at)
+</script></html>

@@ -1,0 +1,330 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+Current image c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 profile peer CPU expert layers 19 running True
+card1: 16.55 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+version: 1.1.1-dev (build 13235, commit 6790357d4)
+built with GNU 15.2.0 for Linux x86_64
+
+vulkan 07c1daf3f874b00f5edf011211cbd6a5646f068cda6743fc17e19713bfc3f4e3 Available devices:
+  Vulkan0: AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 3518 MiB free)
+  Vulkan1: AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32967 MiB free)
+
+Both arms use 18 CPU expert layers. Estimates use prior V18 results plus margin.
+Stopping Millet temporarily. Recovery after an unclean exit: check podman ps for millet-bench-3465c5727c before podman start millet4-llama
+Pass 1 of 4 A ubatch 768
+card1: 1.41 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+A vulkan CPU 18 projected free 3.17 GiB
+
+32K | CPU experts 18 | draft 3
+KV row selection: ['LLAMA_KV_ROWS_DISABLE=1']
+Verified A vulkan Vulkan0
+After load: 16.66 GiB VRAM used
+  Explanation 1: 83.78 t/s | 160 tokens | response 1e49f7a87f506890
+  Lua 1: 85.34 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 86.15 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 80.02 t/s | 160 tokens | response 8f271b61bada72c4
+  Explanation 3: 79.79 t/s | 160 tokens | response ea576a019daf85b6
+  Lua 3: 84.31 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 641/925 (69.3%)
+  Inventory: 5829 prompt tokens, 1019.41 prompt t/s, 66.82 generation t/s, code match True | output 192 tokens hash 053dea7993780d69
+  Inventory: 5829 prompt tokens, 1093.56 prompt t/s, 63.69 generation t/s, code match True | output 192 tokens hash db9ee31b84d79925
+  Inventory: 5829 prompt tokens, 1100.45 prompt t/s, 63.11 generation t/s, code match True | output 192 tokens hash e9a7ee8987d1e319
+  KV diagnostic: 0.03.717.606 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.03.717.609 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.04.310.294 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.04.310.296 I llama_context: flash_attn            = enabled
+KV rows | explicit disable confirmations 2 | row probe messages 0
+Observed n_batch [2048, 2048]
+Observed n_ubatch [768, 768]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.717.608 I llama_context: n_batch               = 2048
+  trace: 0.03.717.608 I llama_context: n_ubatch              = 768
+  trace: 0.04.310.295 I llama_context: n_batch               = 2048
+  trace: 0.04.310.295 I llama_context: n_ubatch              = 768
+  trace: 0.07.414.231 I slot print_timing: id  0 | task 0 | prompt eval time =     733.24 ms /    36 tokens (   20.37 ms per token,    49.10 tokens per second)
+  trace: 0.09.653.212 I slot print_timing: id  0 | task 10 | prompt eval time =     277.37 ms /    41 tokens (    6.77 ms per token,   147.82 tokens per second)
+  trace: 0.11.869.873 I slot print_timing: id  0 | task 65 | prompt eval time =     292.62 ms /    47 tokens (    6.23 ms per token,   160.62 tokens per second)
+  trace: 0.14.070.522 I slot print_timing: id  0 | task 120 | prompt eval time =     294.98 ms /    47 tokens (    6.28 ms per token,   159.33 tokens per second)
+  trace: 0.16.373.770 I slot print_timing: id  0 | task 175 | prompt eval time =     275.81 ms /    41 tokens (    6.73 ms per token,   148.65 tokens per second)
+  trace: 0.18.697.405 I slot print_timing: id  0 | task 233 | prompt eval time =     274.49 ms /    41 tokens (    6.69 ms per token,   149.37 tokens per second)
+  trace: 0.20.930.724 I slot print_timing: id  0 | task 291 | prompt eval time =     287.94 ms /    47 tokens (    6.13 ms per token,   163.23 tokens per second)
+  trace: 0.29.564.967 I slot print_timing: id  0 | task 347 | prompt eval time =    5718.01 ms /  5829 tokens (    0.98 ms per token,  1019.41 tokens per second)
+  trace: 0.37.999.773 I slot print_timing: id  0 | task 431 | prompt eval time =    5330.28 ms /  5829 tokens (    0.91 ms per token,  1093.56 tokens per second)
+  trace: 0.46.418.876 I slot print_timing: id  0 | task 518 | prompt eval time =    5296.94 ms /  5829 tokens (    0.91 ms per token,  1100.45 tokens per second)
+  server: 0.00.033.249 I cmn  common_param:   - Vulkan0 : AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 19017 MiB free)
+  server: 0.00.033.569 I cmn  common_param:   - Vulkan1 : AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32968 MiB free)
+  server: 0.00.071.227 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon RX 7900 XT (RADV NAVI31)) (0000:03:00.0) - 19017 MiB free
+  server: 0.02.266.290 I load_tensors:   CPU_Mapped model buffer size =  5056.00 MiB
+  server: 0.02.266.290 I load_tensors:   CPU_Mapped model buffer size =  3168.00 MiB
+  server: 0.02.266.291 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.02.266.292 I load_tensors:      Vulkan0 model buffer size = 14000.13 MiB
+  server: 0.02.266.292 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.03.717.609 I llama_context: flash_attn            = enabled
+  server: 0.03.717.825 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.03.723.140 I llama_kv_cache:    Vulkan0 KV buffer size =   640.00 MiB
+  server: 0.03.723.144 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.03.723.570 I llama_memory_recurrent:    Vulkan0 RS buffer size =    69.81 MiB
+  server: 0.03.724.327 I llama_kv_cache:    Vulkan0 KV buffer size =   160.00 MiB
+  server: 0.03.724.329 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.757.943 I sched_reserve:    Vulkan0 compute buffer size =   428.59 MiB
+  server: 0.03.757.945 I sched_reserve: Vulkan_Host compute buffer size =    42.70 MiB
+  server: 0.04.310.296 I llama_context: flash_attn            = enabled
+  server: 0.04.310.432 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.04.310.644 I llama_kv_cache:    Vulkan0 KV buffer size =    64.00 MiB
+  server: 0.04.310.646 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.04.310.801 I llama_kv_cache:    Vulkan0 KV buffer size =    16.00 MiB
+  server: 0.04.310.802 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.04.317.429 I sched_reserve:    Vulkan0 compute buffer size =   157.05 MiB
+  server: 0.04.317.431 I sched_reserve: Vulkan_Host compute buffer size =    42.63 MiB
+  server: 0.04.317.594 I h_nextn_dev_alloc:    Vulkan0 h_nextn buffer size =    64.03 MiB
+  server: 0.04.318.467 I sched_reserve:    Vulkan0 compute buffer size =   157.05 MiB
+  server: 0.04.318.469 I sched_reserve: Vulkan_Host compute buffer size =    42.63 MiB
+  server: 0.06.292.750 I sched_reserve:    Vulkan0 compute buffer size =   428.59 MiB
+  server: 0.06.292.752 I sched_reserve: Vulkan_Host compute buffer size =    42.70 MiB
+CPU 18 draft 3 f16 | prose 80.02 | Lua 85.34 peak 86.15 | prefill 1093.56 long decode 63.69 | hits 3/3 | MTP 69.3% | sampled used 16.79 GiB | decode-only score 73.73
+Estimated median inventory compute time 8.345 s | sampled minimum free 3.199 GiB
+Pass 2 of 4 B ubatch 1024
+card1: 1.41 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B vulkan CPU 18 projected free 3.11 GiB
+
+32K | CPU experts 18 | draft 3
+KV row selection: ['LLAMA_KV_ROWS_DISABLE=1']
+Verified B vulkan Vulkan0
+After load: 16.74 GiB VRAM used
+  Explanation 1: 83.90 t/s | 160 tokens | response 1e49f7a87f506890
+  Lua 1: 83.30 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 86.01 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 79.60 t/s | 160 tokens | response 8f271b61bada72c4
+  Explanation 3: 79.96 t/s | 160 tokens | response ea576a019daf85b6
+  Lua 3: 84.21 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 641/925 (69.3%)
+  Inventory: 5829 prompt tokens, 1247.50 prompt t/s, 63.63 generation t/s, code match True | output 192 tokens hash 6d26646965ade283
+  Inventory: 5829 prompt tokens, 1366.92 prompt t/s, 66.43 generation t/s, code match True | output 192 tokens hash 6a6ec267ca568206
+  Inventory: 5829 prompt tokens, 1365.82 prompt t/s, 60.36 generation t/s, code match True | output 192 tokens hash 21eab5b52c273e3c
+  KV diagnostic: 0.01.878.954 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.01.878.956 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.02.464.481 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.02.464.484 I llama_context: flash_attn            = enabled
+KV rows | explicit disable confirmations 2 | row probe messages 0
+Observed n_batch [2048, 2048]
+Observed n_ubatch [1024, 1024]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.01.878.955 I llama_context: n_batch               = 2048
+  trace: 0.01.878.955 I llama_context: n_ubatch              = 1024
+  trace: 0.02.464.483 I llama_context: n_batch               = 2048
+  trace: 0.02.464.483 I llama_context: n_ubatch              = 1024
+  trace: 0.05.347.433 I slot print_timing: id  0 | task 0 | prompt eval time =     730.86 ms /    36 tokens (   20.30 ms per token,    49.26 tokens per second)
+  trace: 0.07.576.381 I slot print_timing: id  0 | task 10 | prompt eval time =     275.15 ms /    41 tokens (    6.71 ms per token,   149.01 tokens per second)
+  trace: 0.09.833.826 I slot print_timing: id  0 | task 65 | prompt eval time =     284.86 ms /    47 tokens (    6.06 ms per token,   164.99 tokens per second)
+  trace: 0.12.027.161 I slot print_timing: id  0 | task 120 | prompt eval time =     283.60 ms /    47 tokens (    6.03 ms per token,   165.73 tokens per second)
+  trace: 0.14.341.058 I slot print_timing: id  0 | task 175 | prompt eval time =     276.83 ms /    41 tokens (    6.75 ms per token,   148.10 tokens per second)
+  trace: 0.16.660.434 I slot print_timing: id  0 | task 233 | prompt eval time =     274.63 ms /    41 tokens (    6.70 ms per token,   149.29 tokens per second)
+  trace: 0.18.889.003 I slot print_timing: id  0 | task 291 | prompt eval time =     282.41 ms /    47 tokens (    6.01 ms per token,   166.43 tokens per second)
+  trace: 0.26.620.689 I slot print_timing: id  0 | task 347 | prompt eval time =    4672.53 ms /  5829 tokens (    0.80 ms per token,  1247.50 tokens per second)
+  trace: 0.33.880.534 I slot print_timing: id  0 | task 434 | prompt eval time =    4264.32 ms /  5829 tokens (    0.73 ms per token,  1366.92 tokens per second)
+  trace: 0.41.399.294 I slot print_timing: id  0 | task 516 | prompt eval time =    4267.75 ms /  5829 tokens (    0.73 ms per token,  1365.82 tokens per second)
+  server: 0.00.032.620 I cmn  common_param:   - Vulkan0 : AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 19017 MiB free)
+  server: 0.00.032.926 I cmn  common_param:   - Vulkan1 : AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32968 MiB free)
+  server: 0.00.070.224 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon RX 7900 XT (RADV NAVI31)) (0000:03:00.0) - 19017 MiB free
+  server: 0.00.425.891 I load_tensors:   CPU_Mapped model buffer size =  5056.00 MiB
+  server: 0.00.425.892 I load_tensors:   CPU_Mapped model buffer size =  3168.00 MiB
+  server: 0.00.425.892 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.425.893 I load_tensors:      Vulkan0 model buffer size = 14000.13 MiB
+  server: 0.00.425.893 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.878.956 I llama_context: flash_attn            = enabled
+  server: 0.01.879.136 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.01.884.489 I llama_kv_cache:    Vulkan0 KV buffer size =   640.00 MiB
+  server: 0.01.884.493 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.884.910 I llama_memory_recurrent:    Vulkan0 RS buffer size =    69.81 MiB
+  server: 0.01.885.683 I llama_kv_cache:    Vulkan0 KV buffer size =   160.00 MiB
+  server: 0.01.885.684 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.919.501 I sched_reserve:    Vulkan0 compute buffer size =   453.91 MiB
+  server: 0.01.919.503 I sched_reserve: Vulkan_Host compute buffer size =    56.75 MiB
+  server: 0.02.464.484 I llama_context: flash_attn            = enabled
+  server: 0.02.464.609 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.02.464.812 I llama_kv_cache:    Vulkan0 KV buffer size =    64.00 MiB
+  server: 0.02.464.814 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.02.464.939 I llama_kv_cache:    Vulkan0 KV buffer size =    16.00 MiB
+  server: 0.02.464.940 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.02.470.536 I sched_reserve:    Vulkan0 compute buffer size =   217.47 MiB
+  server: 0.02.470.537 I sched_reserve: Vulkan_Host compute buffer size =    56.66 MiB
+  server: 0.02.470.852 I h_nextn_dev_alloc:    Vulkan0 h_nextn buffer size =    64.03 MiB
+  server: 0.02.471.816 I sched_reserve:    Vulkan0 compute buffer size =   217.47 MiB
+  server: 0.02.471.818 I sched_reserve: Vulkan_Host compute buffer size =    56.66 MiB
+  server: 0.04.222.357 I sched_reserve:    Vulkan0 compute buffer size =   453.91 MiB
+  server: 0.04.222.359 I sched_reserve: Vulkan_Host compute buffer size =    56.75 MiB
+CPU 18 draft 3 f16 | prose 79.96 | Lua 84.21 peak 86.01 | prefill 1365.82 long decode 63.63 | hits 3/3 | MTP 69.3% | sampled used 16.88 GiB | decode-only score 73.20
+Estimated median inventory compute time 7.449 s | sampled minimum free 3.107 GiB
+Pass 3 of 4 B ubatch 1024
+card1: 1.41 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+B vulkan CPU 18 projected free 3.11 GiB
+
+32K | CPU experts 18 | draft 3
+KV row selection: ['LLAMA_KV_ROWS_DISABLE=1']
+Verified B vulkan Vulkan0
+After load: 16.74 GiB VRAM used
+  Explanation 1: 83.87 t/s | 160 tokens | response 1e49f7a87f506890
+  Lua 1: 85.26 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 86.17 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 79.94 t/s | 160 tokens | response 8f271b61bada72c4
+  Explanation 3: 80.14 t/s | 160 tokens | response ea576a019daf85b6
+  Lua 3: 84.54 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 641/925 (69.3%)
+  Inventory: 5829 prompt tokens, 1248.49 prompt t/s, 64.35 generation t/s, code match True | output 192 tokens hash 6d26646965ade283
+  Inventory: 5829 prompt tokens, 1367.00 prompt t/s, 67.70 generation t/s, code match True | output 192 tokens hash 6a6ec267ca568206
+  Inventory: 5829 prompt tokens, 1365.20 prompt t/s, 61.44 generation t/s, code match True | output 192 tokens hash 21eab5b52c273e3c
+  KV diagnostic: 0.01.875.277 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.01.875.280 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.02.471.964 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.02.471.966 I llama_context: flash_attn            = enabled
+KV rows | explicit disable confirmations 2 | row probe messages 0
+Observed n_batch [2048, 2048]
+Observed n_ubatch [1024, 1024]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.01.875.279 I llama_context: n_batch               = 2048
+  trace: 0.01.875.279 I llama_context: n_ubatch              = 1024
+  trace: 0.02.471.965 I llama_context: n_batch               = 2048
+  trace: 0.02.471.966 I llama_context: n_ubatch              = 1024
+  trace: 0.05.320.794 I slot print_timing: id  0 | task 0 | prompt eval time =     744.79 ms /    36 tokens (   20.69 ms per token,    48.34 tokens per second)
+  trace: 0.07.550.647 I slot print_timing: id  0 | task 10 | prompt eval time =     274.41 ms /    41 tokens (    6.69 ms per token,   149.41 tokens per second)
+  trace: 0.09.752.728 I slot print_timing: id  0 | task 65 | prompt eval time =     281.62 ms /    47 tokens (    5.99 ms per token,   166.89 tokens per second)
+  trace: 0.11.943.944 I slot print_timing: id  0 | task 120 | prompt eval time =     283.64 ms /    47 tokens (    6.03 ms per token,   165.70 tokens per second)
+  trace: 0.14.252.972 I slot print_timing: id  0 | task 175 | prompt eval time =     280.21 ms /    41 tokens (    6.83 ms per token,   146.32 tokens per second)
+  trace: 0.16.566.273 I slot print_timing: id  0 | task 233 | prompt eval time =     273.27 ms /    41 tokens (    6.67 ms per token,   150.04 tokens per second)
+  trace: 0.18.787.260 I slot print_timing: id  0 | task 291 | prompt eval time =     283.51 ms /    47 tokens (    6.03 ms per token,   165.78 tokens per second)
+  trace: 0.26.482.700 I slot print_timing: id  0 | task 347 | prompt eval time =    4668.84 ms /  5829 tokens (    0.80 ms per token,  1248.49 tokens per second)
+  trace: 0.33.681.578 I slot print_timing: id  0 | task 434 | prompt eval time =    4264.09 ms /  5829 tokens (    0.73 ms per token,  1367.00 tokens per second)
+  trace: 0.41.154.797 I slot print_timing: id  0 | task 516 | prompt eval time =    4269.69 ms /  5829 tokens (    0.73 ms per token,  1365.20 tokens per second)
+  server: 0.00.032.284 I cmn  common_param:   - Vulkan0 : AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 19019 MiB free)
+  server: 0.00.032.591 I cmn  common_param:   - Vulkan1 : AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32968 MiB free)
+  server: 0.00.069.817 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon RX 7900 XT (RADV NAVI31)) (0000:03:00.0) - 19019 MiB free
+  server: 0.00.425.444 I load_tensors:   CPU_Mapped model buffer size =  5056.00 MiB
+  server: 0.00.425.445 I load_tensors:   CPU_Mapped model buffer size =  3168.00 MiB
+  server: 0.00.425.445 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.425.446 I load_tensors:      Vulkan0 model buffer size = 14000.13 MiB
+  server: 0.00.425.446 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.875.280 I llama_context: flash_attn            = enabled
+  server: 0.01.875.462 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.01.880.616 I llama_kv_cache:    Vulkan0 KV buffer size =   640.00 MiB
+  server: 0.01.880.621 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.881.041 I llama_memory_recurrent:    Vulkan0 RS buffer size =    69.81 MiB
+  server: 0.01.881.804 I llama_kv_cache:    Vulkan0 KV buffer size =   160.00 MiB
+  server: 0.01.881.806 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.915.992 I sched_reserve:    Vulkan0 compute buffer size =   453.91 MiB
+  server: 0.01.915.994 I sched_reserve: Vulkan_Host compute buffer size =    56.75 MiB
+  server: 0.02.471.966 I llama_context: flash_attn            = enabled
+  server: 0.02.472.102 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.02.472.309 I llama_kv_cache:    Vulkan0 KV buffer size =    64.00 MiB
+  server: 0.02.472.311 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.02.472.445 I llama_kv_cache:    Vulkan0 KV buffer size =    16.00 MiB
+  server: 0.02.472.446 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.02.478.086 I sched_reserve:    Vulkan0 compute buffer size =   217.47 MiB
+  server: 0.02.478.088 I sched_reserve: Vulkan_Host compute buffer size =    56.66 MiB
+  server: 0.02.478.396 I h_nextn_dev_alloc:    Vulkan0 h_nextn buffer size =    64.03 MiB
+  server: 0.02.479.400 I sched_reserve:    Vulkan0 compute buffer size =   217.47 MiB
+  server: 0.02.479.401 I sched_reserve: Vulkan_Host compute buffer size =    56.66 MiB
+  server: 0.04.183.984 I sched_reserve:    Vulkan0 compute buffer size =   453.91 MiB
+  server: 0.04.183.986 I sched_reserve: Vulkan_Host compute buffer size =    56.75 MiB
+CPU 18 draft 3 f16 | prose 80.14 | Lua 85.26 peak 86.17 | prefill 1365.20 long decode 64.35 | hits 3/3 | MTP 69.3% | sampled used 16.88 GiB | decode-only score 74.07
+Estimated median inventory compute time 7.395 s | sampled minimum free 3.107 GiB
+Pass 4 of 4 A ubatch 768
+card1: 1.41 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+A vulkan CPU 18 projected free 3.17 GiB
+
+32K | CPU experts 18 | draft 3
+KV row selection: ['LLAMA_KV_ROWS_DISABLE=1']
+Verified A vulkan Vulkan0
+After load: 16.66 GiB VRAM used
+  Explanation 1: 81.73 t/s | 160 tokens | response 1e49f7a87f506890
+  Lua 1: 84.58 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 85.96 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 79.94 t/s | 160 tokens | response 8f271b61bada72c4
+  Explanation 3: 79.47 t/s | 160 tokens | response ea576a019daf85b6
+  Lua 3: 84.04 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 641/925 (69.3%)
+  Inventory: 5829 prompt tokens, 1015.95 prompt t/s, 66.66 generation t/s, code match True | output 192 tokens hash 053dea7993780d69
+  Inventory: 5829 prompt tokens, 1093.96 prompt t/s, 62.51 generation t/s, code match True | output 192 tokens hash db9ee31b84d79925
+  Inventory: 5829 prompt tokens, 1095.09 prompt t/s, 60.62 generation t/s, code match True | output 192 tokens hash e9a7ee8987d1e319
+  KV diagnostic: 0.01.905.240 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.01.905.242 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.02.494.840 I llama_context: LLAMA_KV_ROWS_DISABLE set, disabling kv_rows
+  KV diagnostic: 0.02.494.843 I llama_context: flash_attn            = enabled
+KV rows | explicit disable confirmations 2 | row probe messages 0
+Observed n_batch [2048, 2048]
+Observed n_ubatch [768, 768]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.01.905.241 I llama_context: n_batch               = 2048
+  trace: 0.01.905.241 I llama_context: n_ubatch              = 768
+  trace: 0.02.494.841 I llama_context: n_batch               = 2048
+  trace: 0.02.494.842 I llama_context: n_ubatch              = 768
+  trace: 0.05.334.293 I slot print_timing: id  0 | task 0 | prompt eval time =     725.54 ms /    36 tokens (   20.15 ms per token,    49.62 tokens per second)
+  trace: 0.07.654.937 I slot print_timing: id  0 | task 10 | prompt eval time =     311.37 ms /    41 tokens (    7.59 ms per token,   131.68 tokens per second)
+  trace: 0.09.878.922 I slot print_timing: id  0 | task 65 | prompt eval time =     282.86 ms /    47 tokens (    6.02 ms per token,   166.16 tokens per second)
+  trace: 0.12.070.503 I slot print_timing: id  0 | task 120 | prompt eval time =     281.69 ms /    47 tokens (    5.99 ms per token,   166.85 tokens per second)
+  trace: 0.14.375.267 I slot print_timing: id  0 | task 175 | prompt eval time =     275.45 ms /    41 tokens (    6.72 ms per token,   148.85 tokens per second)
+  trace: 0.16.706.893 I slot print_timing: id  0 | task 233 | prompt eval time =     275.91 ms /    41 tokens (    6.73 ms per token,   148.60 tokens per second)
+  trace: 0.18.938.959 I slot print_timing: id  0 | task 291 | prompt eval time =     283.25 ms /    47 tokens (    6.03 ms per token,   165.93 tokens per second)
+  trace: 0.27.600.166 I slot print_timing: id  0 | task 347 | prompt eval time =    5737.51 ms /  5829 tokens (    0.98 ms per token,  1015.95 tokens per second)
+  trace: 0.36.096.478 I slot print_timing: id  0 | task 431 | prompt eval time =    5328.36 ms /  5829 tokens (    0.91 ms per token,  1093.96 tokens per second)
+  trace: 0.44.656.104 I slot print_timing: id  0 | task 518 | prompt eval time =    5322.86 ms /  5829 tokens (    0.91 ms per token,  1095.09 tokens per second)
+  server: 0.00.032.598 I cmn  common_param:   - Vulkan0 : AMD Radeon RX 7900 XT (RADV NAVI31) (20464 MiB, 19019 MiB free)
+  server: 0.00.032.907 I cmn  common_param:   - Vulkan1 : AMD Ryzen 7 9800X3D 8-Core Processor (RADV RAPHAEL_MENDOCINO) (33002 MiB, 32968 MiB free)
+  server: 0.00.072.160 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon RX 7900 XT (RADV NAVI31)) (0000:03:00.0) - 19019 MiB free
+  server: 0.00.432.612 I load_tensors:   CPU_Mapped model buffer size =  5056.00 MiB
+  server: 0.00.432.613 I load_tensors:   CPU_Mapped model buffer size =  3168.00 MiB
+  server: 0.00.432.613 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.432.614 I load_tensors:      Vulkan0 model buffer size = 14000.13 MiB
+  server: 0.00.432.614 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.905.242 I llama_context: flash_attn            = enabled
+  server: 0.01.905.418 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.01.910.781 I llama_kv_cache:    Vulkan0 KV buffer size =   640.00 MiB
+  server: 0.01.910.785 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.911.200 I llama_memory_recurrent:    Vulkan0 RS buffer size =    69.81 MiB
+  server: 0.01.911.965 I llama_kv_cache:    Vulkan0 KV buffer size =   160.00 MiB
+  server: 0.01.911.967 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.946.017 I sched_reserve:    Vulkan0 compute buffer size =   428.59 MiB
+  server: 0.01.946.018 I sched_reserve: Vulkan_Host compute buffer size =    42.70 MiB
+  server: 0.02.494.843 I llama_context: flash_attn            = enabled
+  server: 0.02.494.978 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+  server: 0.02.495.195 I llama_kv_cache:    Vulkan0 KV buffer size =    64.00 MiB
+  server: 0.02.495.197 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.02.495.339 I llama_kv_cache:    Vulkan0 KV buffer size =    16.00 MiB
+  server: 0.02.495.340 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.02.501.095 I sched_reserve:    Vulkan0 compute buffer size =   157.05 MiB
+  server: 0.02.501.097 I sched_reserve: Vulkan_Host compute buffer size =    42.63 MiB
+  server: 0.02.501.253 I h_nextn_dev_alloc:    Vulkan0 h_nextn buffer size =    64.03 MiB
+  server: 0.02.502.100 I sched_reserve:    Vulkan0 compute buffer size =   157.05 MiB
+  server: 0.02.502.102 I sched_reserve: Vulkan_Host compute buffer size =    42.63 MiB
+  server: 0.04.219.133 I sched_reserve:    Vulkan0 compute buffer size =   428.59 MiB
+  server: 0.04.219.135 I sched_reserve: Vulkan_Host compute buffer size =    42.70 MiB
+CPU 18 draft 3 f16 | prose 79.94 | Lua 84.58 peak 85.96 | prefill 1093.96 long decode 62.51 | hits 3/3 | MTP 69.3% | sampled used 16.79 GiB | decode-only score 72.71
+Estimated median inventory compute time 8.490 s | sampled minimum free 3.196 GiB
+Restoring Millet
+Original Millet healthy
+Pooled results | 6 samples per workload per profile
+A vulkan ubatch 768
+CPU 18 draft 3 f16 | prose 79.98 | Lua 84.96 peak 86.15 | prefill 1093.76 long decode 63.40 | hits 6/6 | MTP 69.3% | sampled used 16.79 GiB | decode-only score 73.39
+Estimated median inventory compute time 8.445 s | sampled minimum free 3.196 GiB
+B vulkan ubatch 1024
+CPU 18 draft 3 f16 | prose 80.05 | Lua 84.90 peak 86.17 | prefill 1365.51 long decode 63.99 | hits 6/6 | MTP 69.3% | sampled used 16.88 GiB | decode-only score 73.71
+Estimated median inventory compute time 7.422 s | sampled minimum free 3.107 GiB
+A -> B Vulkan 18 ubatch 768 to 1024
+Median server compute times in seconds (lower is better)
+  Prompt only: 5.329 -> 4.269 s (-19.90%)
+  Prompt + generation: 8.445 -> 7.422 s (-12.12%)
+  Pair 1 prefill 768 vs 1024: 1093.56 -> 1365.82 t/s (+24.90%)
+  Pair 2 prefill 768 vs 1024: 1093.96 -> 1365.20 t/s (+24.79%)
+  ubatch 768 first inventory 1017.68 vs later 1094.52 t/s (-7.02%). Prompt revisions differ.
+  ubatch 1024 first inventory 1248.00 vs later 1366.37 t/s (-8.66%). Prompt revisions differ.
+  prose: 79.98 -> 80.05 (+0.08%)
+  Lua: 84.96 -> 84.90 (-0.07%)
+  prefill: 1093.76 -> 1365.51 (+24.85%)
+  long_decode: 63.40 -> 63.99 (+0.93%)
+  decode_score: 73.39 -> 73.71 (+0.43%)
+  sampled VRAM used change: +0.089 GiB
+  WARNING: response hashes differ. Generated work may differ. Check quality separately.
+VRAM sampled at checkpoints. No profile installed.

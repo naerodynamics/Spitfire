@@ -1,0 +1,4 @@
+Podman free GiB 965.5 temp free GiB 30.2
+card1: 1.45 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Server running: False

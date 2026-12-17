@@ -1,0 +1,9 @@
+Podman free GiB 942.0 temp free GiB 30.2
+GPU trials use label=disable and no network. Bench temporarily stops Millet.
+native 7cb0f3dedac263c8d78474130c5924595c1a38fd0734c0faa1306e0c7d726fe4 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 20402 MiB free)
+  ROCm1: AMD Radeon Graphics (30954 MiB, 30950 MiB free)
+
+boost 6b402feab5bce2cdad05b0859e8e8d180dd0ef87b54248a793e1f0a78d9e0253 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 20402 MiB free)
+

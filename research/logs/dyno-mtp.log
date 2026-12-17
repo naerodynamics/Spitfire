@@ -1,0 +1,130 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+card1: 15.97 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+stock 332c187175bec8ad7b37c11757161db94e5c5f884b5d1bfd29fd3ac6a8e1e04a Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 6032 MiB free)
+  ROCm1: AMD Ryzen 7 9800X3D 8-Core Processor (30954 MiB, 30944 MiB free)
+
+native 7cb0f3dedac263c8d78474130c5924595c1a38fd0734c0faa1306e0c7d726fe4 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 6032 MiB free)
+  ROCm1: AMD Radeon Graphics (30954 MiB, 30944 MiB free)
+
+Pausing Millet only. Recovery if interrupted: podman start millet4-llama
+card1: 1.84 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('stock', 21, 0, 'f16', 0)
+
+32K | CPU experts 21 | draft off
+After load: 15.15 GiB VRAM used
+  Explanation 1: 52.75 t/s | 160 tokens | response 865978fb21699f2f
+  Lua 1: 52.92 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 53.07 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 52.45 t/s | 160 tokens | response 1031396b37447802
+  Explanation 3: 51.93 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 3: 51.54 t/s | 160 tokens | response b01afa653d1e4526
+card1: 1.87 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('native', 21, 0, 'f16', 0)
+
+32K | CPU experts 21 | draft off
+After load: 15.18 GiB VRAM used
+  Explanation 1: 48.68 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 48.95 t/s | 160 tokens | response a3f154fca2a5419b
+  Lua 2: 48.87 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 49.23 t/s | 160 tokens | response b8a0038c1b6c1a43
+  Explanation 3: 48.22 t/s | 160 tokens | response 37cdbeb26300b953
+  Lua 3: 47.58 t/s | 160 tokens | response a3f154fca2a5419b
+card1: 1.87 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('native', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.00 GiB VRAM used
+  Explanation 1: 74.58 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 73.62 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.60 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 72.02 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 71.30 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 75.53 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+card1: 1.90 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('stock', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.03 GiB VRAM used
+  Explanation 1: 80.04 t/s | 160 tokens | response 1445b98b81c67628
+  Lua 1: 81.35 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 82.81 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 79.24 t/s | 160 tokens | response e55dcb04f826107b
+  Explanation 3: 72.72 t/s | 160 tokens | response 9b061f03eb7d2d82
+  Lua 3: 79.62 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 651/891 (73.1%)
+card1: 1.91 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('stock', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.05 GiB VRAM used
+  Explanation 1: 79.01 t/s | 160 tokens | response 1445b98b81c67628
+  Lua 1: 81.02 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 83.51 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 79.77 t/s | 160 tokens | response e55dcb04f826107b
+  Explanation 3: 75.53 t/s | 160 tokens | response 9b061f03eb7d2d82
+  Lua 3: 79.65 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 651/891 (73.1%)
+card1: 1.91 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('native', 21, 3, 'f16', 0)
+
+32K | CPU experts 21 | draft 3
+After load: 16.04 GiB VRAM used
+  Explanation 1: 73.85 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 1: 72.50 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 75.44 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 71.43 t/s | 160 tokens | response 8db6c1f53a95de13
+  Explanation 3: 69.81 t/s | 160 tokens | response edcb76cfe0f37b44
+  Lua 3: 74.20 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 637/934 (68.2%)
+card1: 1.92 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('native', 21, 0, 'f16', 0)
+
+32K | CPU experts 21 | draft off
+After load: 15.24 GiB VRAM used
+  Explanation 1: 49.03 t/s | 160 tokens | response f5bb60dc6d6a2058
+  Lua 1: 50.18 t/s | 160 tokens | response a3f154fca2a5419b
+  Lua 2: 50.34 t/s | 160 tokens | response 13425118dd610ddf
+  Explanation 2: 50.11 t/s | 160 tokens | response b8a0038c1b6c1a43
+  Explanation 3: 49.98 t/s | 160 tokens | response 37cdbeb26300b953
+  Lua 3: 50.04 t/s | 160 tokens | response a3f154fca2a5419b
+card1: 1.93 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (image, CPU layers, MTP, K, expert MiB) ('stock', 21, 0, 'f16', 0)
+
+32K | CPU experts 21 | draft off
+After load: 15.24 GiB VRAM used
+  Explanation 1: 50.53 t/s | 160 tokens | response 865978fb21699f2f
+  Lua 1: 52.28 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 52.06 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 51.27 t/s | 160 tokens | response 1031396b37447802
+  Explanation 3: 50.46 t/s | 160 tokens | response ccc7be1f64b1177e
+  Lua 3: 50.81 t/s | 160 tokens | response b01afa653d1e4526
+Restoring Millet
+Original Millet healthy
+('stock', 21, 0, 'f16', 0) | prose 51.60, Lua 52.17 t/s | min sampled free 4.55 GiB
+('native', 21, 0, 'f16', 0) | prose 49.13, Lua 49.49 t/s | min sampled free 4.63 GiB
+('native', 21, 3, 'f16', 0) | prose 71.73, Lua 74.82 t/s | min sampled free 3.67 GiB
+('stock', 21, 3, 'f16', 0) | prose 79.13, Lua 81.18 t/s | min sampled free 3.55 GiB
+('stock', 21, 0, 'f16', 0) -> ('native', 21, 0, 'f16', 0)
+  prose: -4.78% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: -5.13% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+('stock', 21, 3, 'f16', 0) -> ('native', 21, 3, 'f16', 0)
+  prose: -9.35% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: -7.84% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+('stock', 21, 0, 'f16', 0) -> ('stock', 21, 3, 'f16', 0)
+  prose: +53.35% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: +55.60% | response hash and count match
+('native', 21, 0, 'f16', 0) -> ('native', 21, 3, 'f16', 0)
+  prose: +45.98% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: +51.17% | DIFFERENT OUTPUT OR LENGTH - interpret with caution

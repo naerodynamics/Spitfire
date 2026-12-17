@@ -29,3 +29,24 @@ These are source releases for an existing installation. Read each release guide 
 ## Freeze policy
 
 The tags G2 and Z5R1 capture their respective launchers. G2 stands alone. Z5R1 also includes its G2 prerequisite and the optional [Raphael Research 0.2.1 source](integrations/raphael/README.md). Keep release trees unchanged. See [component notices](NOTICE.md).
+
+## Research archive
+
+Read the [retrospective](research/notes/NAERO-Spitfire-Retrospective.md) or browse the [lab index](research/README.md). The [run catalog](research/runs.csv) links the original files to their checksums. Use `python3 tools/results.py` for a tabular extract of console summaries.
+
+| Saved run | CPU expert layers | Lua median | Lua peak | Prefill | Inventory decode |
+|---|---:|---:|---:|---:|---:|
+| [G2 staging aggregate](research/logs/prefill.log) | 12 | 112.36 | 112.63 | 1,699.83 | 81.72 |
+| [G2 Lights Off record](research/logs/eleven-once.log) | 11 | 113.59 | 116.57 | 1,769.44 | 90.08 |
+| [Z5 adaptive trial](research/logs/spitfire-120.log) | 12 | 110.33 | 110.91 | 2,680.21 | 77.95 |
+| [Z5 Candidate B trial](research/logs/spitfire-120-B.log) | 11 | 111.88 | 114.97 | 2,147.46 | 87.26 |
+
+All rates are tokens per second. These runs used different settings. The 116.57 peak belongs to G2. Neither Z5 trial represents the daily 19-layer Peer profile. Inventory prompts used 5,829 tokens. These measurements establish neither sustained 32K stability nor general code quality.
+
+## Branches
+
+- **main** holds both frozen releases and their research record.
+- **develop** holds the paused Z5R2 E01 runner. No hardware result or promotion is recorded.
+- **G2** and **Z5R1** are annotated Git tags. To inspect a release without disturbing the working tree, run `git worktree add --detach ../Spitfire-G2 G2`.
+
+No remote is configured. Store future test output under the ignored runs/ directory. Review and sanitize selected records before committing them. New work belongs on develop or a branch based on it.

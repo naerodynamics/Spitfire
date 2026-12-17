@@ -1,0 +1,32 @@
+Podman free GiB 942.0 temp free GiB 30.2
+GPU trials use label=disable and no network. Bench temporarily stops Millet.
+card1: 15.59 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+native 7cb0f3dedac263c8d78474130c5924595c1a38fd0734c0faa1306e0c7d726fe4 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 6032 MiB free)
+  ROCm1: AMD Radeon Graphics (30954 MiB, 30944 MiB free)
+
+boost 6b402feab5bce2cdad05b0859e8e8d180dd0ef87b54248a793e1f0a78d9e0253 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 6032 MiB free)
+
+Pausing Millet only. Recovery if interrupted: podman start millet4-llama
+card1: 1.45 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring native
+
+32K | CPU experts 21 | draft 3
+  Explanation 1: 72.10 t/s
+  Lua 1: 71.99 t/s
+  Lua 2: 73.79 t/s
+  Explanation 2: 68.07 t/s
+  Explanation 3: 70.11 t/s
+  Lua 3: 73.85 t/s
+Draft acceptance: 637/934 (68.2%)
+card1: 1.45 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring boost
+
+32K | CPU experts 21 | draft 3
+Restoring Millet
+Original Millet healthy
+Only 0.77 GiB free at checkpoint. Skipping profile.

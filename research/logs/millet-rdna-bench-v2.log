@@ -1,0 +1,71 @@
+Podman free GiB 942.0 temp free GiB 30.2
+GPU trials use label=disable and no network. Bench temporarily stops Millet.
+card1: 15.76 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+native 7cb0f3dedac263c8d78474130c5924595c1a38fd0734c0faa1306e0c7d726fe4 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 6032 MiB free)
+  ROCm1: AMD Radeon Graphics (30954 MiB, 30944 MiB free)
+
+boost 6b402feab5bce2cdad05b0859e8e8d180dd0ef87b54248a793e1f0a78d9e0253 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 6032 MiB free)
+
+Pausing Millet only. Recovery if interrupted: podman start millet4-llama
+card1: 1.62 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring native
+
+32K | CPU experts 21 | draft 3
+After load: 15.75 GiB VRAM used
+  Explanation 1: 75.41 t/s
+  Lua 1: 75.20 t/s
+  Lua 2: 76.32 t/s
+  Explanation 2: 72.63 t/s
+  Explanation 3: 71.94 t/s
+  Lua 3: 75.97 t/s
+Draft acceptance: 637/934 (68.2%)
+card1: 1.61 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring boost
+Boost automatic expert cache explicitly OFF
+
+32K | CPU experts 21 | draft 3
+After load: 15.18 GiB VRAM used
+  Explanation 1: 50.09 t/s
+  Lua 1: 50.90 t/s
+  Lua 2: 52.34 t/s
+  Explanation 2: 52.55 t/s
+  Explanation 3: 52.86 t/s
+  Lua 3: 52.01 t/s
+Draft acceptance: 647/897 (72.1%)
+card1: 1.60 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring boost
+Boost automatic expert cache explicitly OFF
+
+32K | CPU experts 21 | draft 3
+After load: 15.17 GiB VRAM used
+  Explanation 1: 51.63 t/s
+  Lua 1: 52.13 t/s
+  Lua 2: 52.15 t/s
+  Explanation 2: 52.60 t/s
+  Explanation 3: 52.76 t/s
+  Lua 3: 51.93 t/s
+Draft acceptance: 647/897 (72.1%)
+card1: 1.62 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring native
+
+32K | CPU experts 21 | draft 3
+After load: 15.78 GiB VRAM used
+  Explanation 1: 74.41 t/s
+  Lua 1: 73.71 t/s
+  Lua 2: 75.40 t/s
+  Explanation 2: 71.66 t/s
+  Explanation 3: 71.15 t/s
+  Lua 3: 75.56 t/s
+Draft acceptance: 637/934 (68.2%)
+Restoring Millet
+Original Millet healthy
+native: prose 72.28, Lua 75.48 t/s, min sampled free 3.93 GiB
+boost: prose 52.57, Lua 52.07 t/s, min sampled free 4.62 GiB
+Median change vs native -27.27% -31.02%

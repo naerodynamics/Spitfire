@@ -1,0 +1,109 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+card1: 16.24 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+version: 1.1.1-dev (build 0, commit 6790357d4)
+built with GNU 13.3.0 for Linux x86_64
+
+matched a99c122a196b2d3766f85335119de39dee6a9ad0b9f8c39fc198d14f06b73037 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 6032 MiB free)
+  ROCm1: AMD Radeon Graphics (30954 MiB, 30944 MiB free)
+
+Stopping Millet temporarily. Recovery if interrupted: podman start millet4-llama
+card1: 2.10 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (K, V) ('f16', 'f16')
+
+32K | CPU experts 21 | draft 3
+After load: 16.24 GiB VRAM used
+  Explanation 1: 79.50 t/s | 160 tokens | response 1445b98b81c67628
+  Lua 1: 81.76 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 83.13 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 80.49 t/s | 160 tokens | response e55dcb04f826107b
+  Explanation 3: 76.05 t/s | 160 tokens | response 9b061f03eb7d2d82
+  Lua 3: 80.25 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 651/891 (73.1%)
+No recognized conversion warning in sampled logs. Dispatch unverified.
+card1: 2.10 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (K, V) ('q8_0', 'f16')
+
+32K | CPU experts 21 | draft 3
+After load: 16.05 GiB VRAM used
+  Explanation 1: 73.28 t/s | 160 tokens | response 1b9b1c272464c74e
+  Lua 1: 69.84 t/s | 160 tokens | response f702e1da72eb0aa7
+  Lua 2: 79.06 t/s | 160 tokens | response a6f74229efe142ce
+  Explanation 2: 74.18 t/s | 160 tokens | response ee25b4d117037d20
+  Explanation 3: 75.11 t/s | 160 tokens | response 2e00d10df966d10f
+  Lua 3: 75.79 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 636/941 (67.6%)
+No recognized conversion warning in sampled logs. Dispatch unverified.
+card1: 2.10 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (K, V) ('q8_0', 'q8_0')
+
+32K | CPU experts 21 | draft 3
+After load: 15.87 GiB VRAM used
+  Explanation 1: 78.58 t/s | 160 tokens | response 37cdbeb26300b953
+  Lua 1: 71.98 t/s | 160 tokens | response c932b9c21534e7d8
+  Lua 2: 79.28 t/s | 160 tokens | response a6f74229efe142ce
+  Explanation 2: 78.06 t/s | 160 tokens | response a87d7c9b07259add
+  Explanation 3: 76.16 t/s | 160 tokens | response 9d98e98713af8332
+  Lua 3: 71.89 t/s | 160 tokens | response 31cb43063c32f9ab
+Draft acceptance: 643/920 (69.9%)
+No recognized conversion warning in sampled logs. Dispatch unverified.
+card1: 2.09 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (K, V) ('q8_0', 'q8_0')
+
+32K | CPU experts 21 | draft 3
+After load: 15.87 GiB VRAM used
+  Explanation 1: 78.50 t/s | 160 tokens | response 37cdbeb26300b953
+  Lua 1: 73.01 t/s | 160 tokens | response c932b9c21534e7d8
+  Lua 2: 77.81 t/s | 160 tokens | response a6f74229efe142ce
+  Explanation 2: 80.15 t/s | 160 tokens | response a87d7c9b07259add
+  Explanation 3: 77.29 t/s | 160 tokens | response 9d98e98713af8332
+  Lua 3: 72.36 t/s | 160 tokens | response 31cb43063c32f9ab
+Draft acceptance: 643/920 (69.9%)
+No recognized conversion warning in sampled logs. Dispatch unverified.
+card1: 2.10 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (K, V) ('q8_0', 'f16')
+
+32K | CPU experts 21 | draft 3
+After load: 16.04 GiB VRAM used
+  Explanation 1: 74.69 t/s | 160 tokens | response 1b9b1c272464c74e
+  Lua 1: 71.49 t/s | 160 tokens | response f702e1da72eb0aa7
+  Lua 2: 80.39 t/s | 160 tokens | response a6f74229efe142ce
+  Explanation 2: 75.97 t/s | 160 tokens | response ee25b4d117037d20
+  Explanation 3: 74.74 t/s | 160 tokens | response 2e00d10df966d10f
+  Lua 3: 77.78 t/s | 160 tokens | response 13425118dd610ddf
+Draft acceptance: 636/941 (67.6%)
+No recognized conversion warning in sampled logs. Dispatch unverified.
+card1: 2.10 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Measuring (K, V) ('f16', 'f16')
+
+32K | CPU experts 21 | draft 3
+After load: 16.24 GiB VRAM used
+  Explanation 1: 79.92 t/s | 160 tokens | response 1445b98b81c67628
+  Lua 1: 81.34 t/s | 160 tokens | response b01afa653d1e4526
+  Lua 2: 82.89 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 79.31 t/s | 160 tokens | response e55dcb04f826107b
+  Explanation 3: 76.17 t/s | 160 tokens | response 9b061f03eb7d2d82
+  Lua 3: 80.30 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 651/891 (73.1%)
+No recognized conversion warning in sampled logs. Dispatch unverified.
+Restoring Millet
+Original Millet healthy
+('f16', 'f16') | draft accepted 73.1% | prose 79.41, Lua 81.55 t/s | min sampled free 3.50 GiB
+('q8_0', 'f16') | draft accepted 67.6% | prose 74.72, Lua 76.79 t/s | min sampled free 3.69 GiB
+('q8_0', 'q8_0') | draft accepted 69.9% | prose 78.28, Lua 72.68 t/s | min sampled free 3.86 GiB
+('f16', 'f16') -> ('q8_0', 'f16')
+  prose: -5.91% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: -5.84% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+('f16', 'f16') -> ('q8_0', 'q8_0')
+  prose: -1.42% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: -10.87% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+('q8_0', 'f16') -> ('q8_0', 'q8_0')
+  prose: +4.77% | DIFFERENT OUTPUT OR LENGTH - interpret with caution
+  Lua: -5.34% | DIFFERENT OUTPUT OR LENGTH - interpret with caution

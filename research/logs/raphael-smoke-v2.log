@@ -1,0 +1,147 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+NAERO | Millet Z | Spitfire Z5R1 Raphael | experimental smoke
+Current image c96c9f3a5aec90c7731964f9e3006d8d8d0efc238d85d3b6f6a576b60398e606 profile peer CPU expert layers 19 running True
+card1: 16.40 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Parked (inspection only) image 332c187175bec8ad7b37c11757161db94e5c5f884b5d1bfd29fd3ac6a8e1e04a profile peer CPU expert layers 21 running False
+z5 ee8cc28e1756adcca75e99ad64067b549e1bc649366c9f5b668b7dd3aaa3ac04 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 5040 MiB free)
+
+VRAM floor 3.0 GiB, 50 ms sampling. Estimates can miss peaks.
+Stopping Millet temporarily. Recovery after an unclean exit: check podman ps for millet-bench-0d08723fde before podman start millet4-llama
+Pass 1 of 1 adaptive3 Arm(maximum=3, adaptive=True, logical=1536, target=1536, batch_threads=6, draft=512, backend='z5', layers=19)
+card1: 1.01 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+adaptive3 z5 CPU 19 projected free 3.34 GiB
+Speculation ['--n-cpu-moe', '19', '--spec-type', 'draft-mtp-adaptive', '--spec-draft-n-max', '3', '--spec-draft-n-min-adaptive', '1', '--spec-draft-n-start', '3']
+Verified adaptive3 GGML_MOE_HOST_OFFLOAD=0 GGML_SCHED_PIPELINE=0 MTP_DRAFT_N_UBATCH=512
+  KV diagnostic: 0.03.542.388 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.542.391 I llama_context: flash_attn            = enabled
+  KV diagnostic: 0.03.947.502 I llama_context: K/V rows attention: dense form (opt-in: LLAMA_KV_ROWS_DISABLE=0; INVARIANTS.md r359)
+  KV diagnostic: 0.03.947.504 I llama_context: flash_attn            = enabled
+Observed (regular, batch) threads [('6', '6')]
+Observed n_batch [1536, 1536] expected [target, draft] [1536, 1536]
+Observed n_ubatch [1536, 512] expected [target, draft] [1536, 512]
+REQUEST {"first_s": 0.4182, "done_s": 0.6756, "fresh": 39, "cached": 0, "prompt_ms": 396.216, "tokens": 24, "decode": 89.3432879883776, "proposed": 17, "accepted": 17, "task": "warmup", "reuse": false, "hash": "ead2c68eb9982b39"}
+REQUEST {"first_s": 0.5715, "done_s": 3.5058, "fresh": 53, "cached": 0, "prompt_ms": 535.536, "tokens": 256, "decode": 86.90223192195022, "proposed": 234, "accepted": 176, "task": "lua", "reuse": false, "hash": "eacc2455f548e9fe"}
+REQUEST {"first_s": 0.3377, "done_s": 3.788, "fresh": 47, "cached": 0, "prompt_ms": 307.764, "tokens": 256, "decode": 73.90580285177857, "proposed": 250, "accepted": 151, "task": "prose", "reuse": false, "hash": "cfc0c2c7c5c273e3"}
+Corpus 1 cache after seed False
+REQUEST {"first_s": 5.2102, "done_s": 5.2962, "fresh": 11587, "cached": 0, "prompt_ms": 5176.56, "tokens": 8, "decode": 81.3953488372093, "proposed": 6, "accepted": 6, "task": "seed", "reuse": false, "hash": "b33970ef275009e8", "correct": true, "found": ["CEDAR-2846"]}
+REQUEST {"first_s": 5.0517, "done_s": 5.136, "fresh": 11587, "cached": 0, "prompt_ms": 5026.401, "tokens": 7, "decode": 71.17606586158628, "proposed": 6, "accepted": 4, "task": "follow", "reuse": false, "hash": "bc1046e9c4f20a49", "correct": true, "found": ["EMBER-7319"]}
+REQUEST {"first_s": 5.1779, "done_s": 5.2628, "fresh": 11588, "cached": 0, "prompt_ms": 5077.311, "tokens": 8, "decode": 82.47714204920351, "proposed": 6, "accepted": 6, "task": "edit", "reuse": false, "hash": "91e34e2a2f655fdb", "correct": true, "found": ["RAVEN-4821"]}
+REQUEST {"first_s": 5.0456, "done_s": 5.1301, "fresh": 11588, "cached": 0, "prompt_ms": 5020.807, "tokens": 8, "decode": 82.89222826151313, "proposed": 6, "accepted": 6, "task": "replay", "reuse": false, "hash": "91e34e2a2f655fdb", "correct": true, "found": ["RAVEN-4821"]}
+Corpus 2 cache after seed True
+REQUEST {"first_s": 5.1267, "done_s": 5.2108, "fresh": 11587, "cached": 0, "prompt_ms": 5072.081, "tokens": 8, "decode": 83.24909317952074, "proposed": 6, "accepted": 6, "task": "seed", "reuse": false, "hash": "b33970ef275009e8", "correct": true, "found": ["CEDAR-2846"]}
+REQUEST {"first_s": 0.757, "done_s": 0.8398, "fresh": 1536, "cached": 10051, "prompt_ms": 732.096, "tokens": 7, "decode": 72.4952878062926, "proposed": 6, "accepted": 4, "task": "follow", "reuse": true, "hash": "bc1046e9c4f20a49", "correct": true, "found": ["EMBER-7319"]}
+REQUEST {"first_s": 4.9995, "done_s": 5.0841, "fresh": 11575, "cached": 13, "prompt_ms": 4945.544, "tokens": 8, "decode": 82.72471578151222, "proposed": 6, "accepted": 6, "task": "edit", "reuse": true, "hash": "91e34e2a2f655fdb", "correct": true, "found": ["RAVEN-4821"]}
+REQUEST {"first_s": 0.0705, "done_s": 0.1481, "fresh": 4, "cached": 11584, "prompt_ms": 46.213, "tokens": 8, "decode": 90.22129996004485, "proposed": 6, "accepted": 6, "task": "replay", "reuse": true, "hash": "91e34e2a2f655fdb", "correct": true, "found": ["RAVEN-4821"]}
+follow cache off/on first visible 5.052/0.757s, reused 10051/11587
+edit cache off/on first visible 5.178/5.000s, reused 13/11588
+replay cache off/on first visible 5.046/0.070s, reused 11584/11588
+Observed depth changes (includes warmup) 1 first 12 [('3', '2')]
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  trace: 0.03.542.390 I llama_context: n_batch               = 1536
+  trace: 0.03.542.390 I llama_context: n_ubatch              = 1536
+  trace: 0.03.947.503 I llama_context: n_batch               = 1536
+  trace: 0.03.947.503 I llama_context: n_ubatch              = 512
+  trace: 0.03.964.758 I srv    load_model: prefill admission: fair share = on, chunk = n_ubatch, skew = 1, duty = 16, no-decode = n_batch
+  trace: 0.03.964.778 I spec common_specu: - n_max=3, n_min=0, p_min=0.00, n_embd=8192, backend_sampling=1
+  trace: 0.03.964.816 I spec common_specu: adaptive draft depth enabled (draft-mtp-adaptive)
+  trace: 0.03.972.753 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+  trace: 0.04.341.148 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 12, pos_max = 12, n_tokens = 13, size = 69.843 MiB)
+  trace: 0.04.493.534 I slot create_check: id  0 | task 0 | created context checkpoint 2 of 32 (pos_min = 34, pos_max = 34, n_tokens = 35, size = 69.843 MiB)
+  trace: 0.04.794.894 I slot print_timing: id  0 | task 0 | prompt eval time =     396.22 ms /    39 tokens (   10.16 ms per token,    98.43 tokens per second)
+  trace: 0.04.845.970 I srv        update:    - prompt 0x5579f9d384d0:      62 tokens, checkpoints:  2,   211.003 MiB of state,   211.003 MiB reserved
+  trace: 0.04.846.020 I slot   operator(): id  0 | task 10 | erased invalidated context checkpoint (pos_min = 12, pos_max = 12, n_tokens = 13, n_swa = 0, pos_next = 0, size = 69.843 MiB)
+  trace: 0.04.846.022 I slot   operator(): id  0 | task 10 | erased invalidated context checkpoint (pos_min = 34, pos_max = 34, n_tokens = 35, n_swa = 0, pos_next = 0, size = 69.843 MiB)
+  trace: 0.04.944.185 I slot create_check: id  0 | task 10 | created context checkpoint 1 of 32 (pos_min = 12, pos_max = 12, n_tokens = 13, size = 69.843 MiB)
+  trace: 0.05.341.963 I slot create_check: id  0 | task 10 | created context checkpoint 2 of 32 (pos_min = 48, pos_max = 48, n_tokens = 49, size = 69.843 MiB)
+  trace: 0.08.315.899 I slot print_timing: id  0 | task 10 | prompt eval time =     535.54 ms /    53 tokens (   10.10 ms per token,    98.97 tokens per second)
+  trace: 0.08.363.149 I srv        update:    - prompt 0x5579f9d384d0:      62 tokens, checkpoints:  2,   211.003 MiB of state,   211.003 MiB reserved
+  trace: 0.08.363.150 I srv        update:    - prompt 0x557a1441cae0:     308 tokens, checkpoints:  2,   216.971 MiB of state,   216.971 MiB reserved
+  trace: 0.08.363.193 I slot   operator(): id  0 | task 93 | erased invalidated context checkpoint (pos_min = 12, pos_max = 12, n_tokens = 13, n_swa = 0, pos_next = 0, size = 69.843 MiB)
+  trace: 0.08.363.194 I slot   operator(): id  0 | task 93 | erased invalidated context checkpoint (pos_min = 48, pos_max = 48, n_tokens = 49, n_swa = 0, pos_next = 0, size = 69.843 MiB)
+  trace: 0.08.460.261 I slot create_check: id  0 | task 93 | created context checkpoint 1 of 32 (pos_min = 12, pos_max = 12, n_tokens = 13, size = 69.843 MiB)
+  trace: 0.08.627.924 I slot create_check: id  0 | task 93 | created context checkpoint 2 of 32 (pos_min = 42, pos_max = 42, n_tokens = 43, size = 69.843 MiB)
+  trace: 0.12.121.310 I slot print_timing: id  0 | task 93 | prompt eval time =     307.76 ms /    47 tokens (    6.55 ms per token,   152.71 tokens per second)
+  trace: 0.12.172.413 I srv        update:    - prompt 0x5579f9d384d0:      62 tokens, checkpoints:  2,   211.003 MiB of state,   211.003 MiB reserved
+  trace: 0.12.172.414 I srv        update:    - prompt 0x557a1441cae0:     308 tokens, checkpoints:  2,   216.971 MiB of state,   216.971 MiB reserved
+  trace: 0.12.172.414 I srv        update:    - prompt 0x557a1b1b1370:     302 tokens, checkpoints:  2,   216.826 MiB of state,   216.826 MiB reserved
+  trace: 0.12.172.462 I slot   operator(): id  0 | task 201 | erased invalidated context checkpoint (pos_min = 12, pos_max = 12, n_tokens = 13, n_swa = 0, pos_next = 0, size = 69.843 MiB)
+  trace: 0.12.172.463 I slot   operator(): id  0 | task 201 | erased invalidated context checkpoint (pos_min = 42, pos_max = 42, n_tokens = 43, n_swa = 0, pos_next = 0, size = 69.843 MiB)
+  trace: 0.12.265.920 I slot create_check: id  0 | task 201 | created context checkpoint 1 of 32 (pos_min = 12, pos_max = 12, n_tokens = 13, size = 69.843 MiB)
+  server: 0.00.014.263 I cmn  common_param:   - ROCm0   : AMD Radeon RX 7900 XT (gfx1100) (20464 MiB, 20402 MiB free)
+  server: 0.00.014.309 I cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 8 | ROCm : NO_VMM = 1 | FA_QUANTS = f16-f16,q8_0-q8_0,q8_0-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX
+  server: 0.00.053.617 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon RX 7900 XT (gfx1100)) (0000:03:00.0) - 20402 MiB free
+  server: 0.00.134.425 I moe_cache_set_host_pool: host pool enabled: the loader's explicit budget (-lme N)
+  server: 0.00.322.028 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.322.029 I load_tensors:        ROCm0 model buffer size = 13536.16 MiB
+  server: 0.00.322.030 I load_tensors: ROCm_HostMap model buffer size =  5344.00 MiB
+  server: 0.00.322.030 I load_tensors: ROCm_HostMap model buffer size =  3344.00 MiB
+  server: 0.00.322.030 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.03.542.333 W common_init_result: slab draft reserve derived from the embedded MTP head: the speculative context needs 1101 MiB (kv 141 + compute 768 + slack 192); its 0 MiB of weights are loaded BEFORE this slab and are measured from the free VRAM instead of
+  server: 0.03.542.391 I llama_context: flash_attn            = enabled
+  server: 0.03.542.629 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.544.218 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.03.544.222 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.03.544.462 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.03.544.753 I llama_kv_cache:      ROCm0 KV buffer size =    80.00 MiB
+  server: 0.03.544.754 I llama_kv_cache: size =   80.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):   80.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.572.573 I sched_reserve:      ROCm0 compute buffer size =   488.43 MiB
+  server: 0.03.572.575 I sched_reserve:  ROCm_Host compute buffer size =    60.63 MiB
+  server: 0.03.947.504 I llama_context: flash_attn            = enabled
+  server: 0.03.947.742 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.03.948.819 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.03.948.822 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.03.948.952 I llama_kv_cache:      ROCm0 KV buffer size =     8.00 MiB
+  server: 0.03.948.954 I llama_kv_cache: size =    8.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):    8.00 MiB, V (f16):    0.00 MiB
+  server: 0.03.963.482 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.03.963.485 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.03.964.874 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    48.03 MiB
+  server: 0.03.968.666 I sched_reserve:      ROCm0 compute buffer size =   128.21 MiB
+  server: 0.03.968.668 I sched_reserve:  ROCm_Host compute buffer size =    20.56 MiB
+  server: 0.04.144.323 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 60.63 MiB to 60.64 MiB
+  server: 0.04.158.940 I sched_reserve:      ROCm0 compute buffer size =   488.43 MiB
+  server: 0.04.158.942 I sched_reserve:  ROCm_Host compute buffer size =    60.64 MiB
+  server: 0.04.849.483 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.04.946.928 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 322.53 MiB
+  server: 0.04.947.286 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 1.43 MiB
+  server: 0.04.950.488 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.05.331.205 I ggml_cuda (device 0): cuBLAS residency: workspace 8.0 MiB (GGML_CUDA_CUBLAS_WS_MIB), rocBLAS device memory 8 MiB (ROCBLAS_DEVICE_MEMORY_SIZE); hipBLASLt adds its own ~33 MiB at the first GEMM
+  server: 0.07.770.662 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 0.41 MiB
+  server: 0.08.366.360 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.08.463.019 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 7.48 MiB
+  server: 0.08.463.390 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 3.09 MiB
+  server: 0.12.175.995 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.41 MiB to 1.34 MiB
+  server: 0.12.269.530 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 433.26 MiB
+  server: 0.12.269.907 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 65.34 MiB
+  server: 0.17.484.023 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.50 MiB to 1.34 MiB
+  server: 0.17.571.068 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 433.26 MiB
+  server: 0.17.571.427 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 65.34 MiB
+  server: 0.22.713.116 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.50 MiB to 1.34 MiB
+  server: 0.22.809.751 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 433.26 MiB
+  server: 0.22.810.115 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 65.34 MiB
+  server: 0.27.915.745 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.50 MiB to 1.34 MiB
+  server: 0.28.002.365 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 433.26 MiB
+  server: 0.28.002.750 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 65.34 MiB
+  server: 0.33.091.902 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.50 MiB to 1.34 MiB
+  server: 0.33.188.233 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 433.26 MiB
+  server: 0.33.188.620 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 1.34 MiB to 65.34 MiB
+  server: 0.38.292.202 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 427.73 MiB
+  server: 0.38.292.576 I ggml_gallocr_reserve_n_impl: reallocating ROCm_Host buffer from size 0.50 MiB to 60.14 MiB
+  server: 0.39.181.007 I ggml_gallocr_reserve_n_impl: reallocating ROCm0 buffer from size 4.65 MiB to 433.26 MiB
+PASS 1 adaptive3 sampled minimum free GiB 3.364
+Restoring Millet
+Original Millet healthy
+
+adaptive3 passes 1 depth transitions 1 min free GiB 3.364
+lua cache False medians {"first_s": 0.572, "done_s": 3.506, "tokens": 256, "decode": 86.902, "cached": 0, "fresh": 53, "prompt_ms": 535.536} MTP acceptance 75.2%
+prose cache False medians {"first_s": 0.338, "done_s": 3.788, "tokens": 256, "decode": 73.906, "cached": 0, "fresh": 47, "prompt_ms": 307.764} MTP acceptance 60.4%
+follow cache False medians {"first_s": 5.052, "done_s": 5.136, "tokens": 7, "decode": 71.176, "cached": 0, "fresh": 11587, "prompt_ms": 5026.401} MTP acceptance 66.7%
+follow cache True medians {"first_s": 0.757, "done_s": 0.84, "tokens": 7, "decode": 72.495, "cached": 10051, "fresh": 1536, "prompt_ms": 732.096} MTP acceptance 66.7%
+edit cache False medians {"first_s": 5.178, "done_s": 5.263, "tokens": 8, "decode": 82.477, "cached": 0, "fresh": 11588, "prompt_ms": 5077.311} MTP acceptance 100.0%
+edit cache True medians {"first_s": 5.0, "done_s": 5.084, "tokens": 8, "decode": 82.725, "cached": 13, "fresh": 11575, "prompt_ms": 4945.544} MTP acceptance 100.0%
+replay cache False medians {"first_s": 5.046, "done_s": 5.13, "tokens": 8, "decode": 82.892, "cached": 0, "fresh": 11588, "prompt_ms": 5020.807} MTP acceptance 100.0%
+replay cache True medians {"first_s": 0.07, "done_s": 0.148, "tokens": 8, "decode": 90.221, "cached": 11584, "fresh": 4, "prompt_ms": 46.213} MTP acceptance 100.0%
+Client times include Podman. Check token counts and output hashes before comparing speed.
+Raphael smoke completed. No profile installed.

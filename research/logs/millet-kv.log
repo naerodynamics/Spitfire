@@ -1,0 +1,167 @@
+Trial only: label=disable, no external network, read-only model files.
+card1: 8.25 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+Using both DRM devices for enumeration. Only the RX 7900 XT will be selected.
+Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 20402 MiB free)
+  ROCm1: AMD Ryzen 7 9800X3D 8-Core Processor (30954 MiB, 30950 MiB free)
+Selected ROCm0
+Pausing Vulkan. Checkpoint reserve 1.0 GiB. Keep terminal open.
+Requested FA/K/V auto/f16/f16
+card1: 1.63 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+
+32K | CPU experts 16 | draft 3
+Runtime evidence (check for overrides and separate draft context):
+0.01.233.160 I llama_context: flash_attn            = auto
+0.01.235.883 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+0.01.235.886 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+0.01.237.791 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+0.01.237.792 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+0.01.243.771 I resolve_fused_ops: Flash Attention enabled
+0.01.244.945 W resolve_fused_ops: layer 3 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.244.946 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+0.01.367.014 I llama_context: flash_attn            = auto
+0.01.367.683 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+0.01.367.685 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+0.01.368.069 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+0.01.368.070 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+0.01.374.253 I resolve_fused_ops: Flash Attention enabled
+0.01.374.326 W resolve_fused_ops: layer 40 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.374.327 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+  Explanation 1: 88.55 t/s
+  Lua 1: 91.87 t/s
+  Lua 2: 88.60 t/s
+  Explanation 2: 85.95 t/s
+  Explanation 3: 82.61 t/s
+  Lua 3: 88.93 t/s
+Draft acceptance: 641/918 (69.8%)
+  Inventory: 5829 prompt tokens, 1375.12 prompt t/s, 59.28 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1454.24 prompt t/s, 55.37 generation t/s, code match True
+Requested FA/K/V on/f16/f16
+card1: 1.63 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+
+32K | CPU experts 16 | draft 3
+Runtime evidence (check for overrides and separate draft context):
+0.01.235.901 I llama_context: flash_attn            = enabled
+0.01.237.709 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+0.01.237.713 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+0.01.239.434 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+0.01.239.436 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+0.01.245.394 W resolve_fused_ops: layer 3 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.245.396 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+0.01.362.401 I llama_context: flash_attn            = enabled
+0.01.363.183 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+0.01.363.185 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+0.01.363.535 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+0.01.363.536 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+0.01.369.751 W resolve_fused_ops: layer 40 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.369.753 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+  Explanation 1: 88.67 t/s
+  Lua 1: 91.51 t/s
+  Lua 2: 88.08 t/s
+  Explanation 2: 85.68 t/s
+  Explanation 3: 82.00 t/s
+  Lua 3: 88.38 t/s
+Draft acceptance: 641/918 (69.8%)
+  Inventory: 5829 prompt tokens, 1457.86 prompt t/s, 60.05 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1464.33 prompt t/s, 55.98 generation t/s, code match True
+Requested FA/K/V on/q8_0/f16
+card1: 1.63 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+
+32K | CPU experts 16 | draft 3
+Runtime evidence (check for overrides and separate draft context):
+0.01.244.840 I llama_context: flash_attn            = enabled
+0.01.246.340 I llama_kv_cache:      ROCm0 KV buffer size =   490.00 MiB
+0.01.246.344 I llama_kv_cache: size =  490.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):  170.00 MiB, V (f16):  320.00 MiB
+0.01.247.623 I llama_kv_cache:      ROCm0 KV buffer size =    85.00 MiB
+0.01.247.624 I llama_kv_cache: size =   85.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):   85.00 MiB, V (f16):    0.00 MiB
+0.01.254.032 W resolve_fused_ops: layer 3 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.254.033 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+0.01.341.861 W ggml_cuda_flash_attn_ext_vec: no FlashAttention vector kernel compiled for K/V types q8_0-f16, converting K and V to f16 instead (slow). Add "q8_0-f16" to GGML_CUDA_FA_QUANTS to compile it.
+0.01.387.114 I llama_context: flash_attn            = enabled
+0.01.387.870 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+0.01.387.873 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+0.01.388.758 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+0.01.388.759 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+0.01.394.903 W resolve_fused_ops: layer 40 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.394.905 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+  Explanation 1: 90.71 t/s
+  Lua 1: 80.26 t/s
+  Lua 2: 78.14 t/s
+  Explanation 2: 88.65 t/s
+  Explanation 3: 85.76 t/s
+  Lua 3: 79.26 t/s
+Draft acceptance: 632/954 (66.2%)
+  Inventory: 5829 prompt tokens, 1437.97 prompt t/s, 60.43 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1450.99 prompt t/s, 59.27 generation t/s, code match True
+Requested FA/K/V on/q8_0/q8_0
+card1: 1.64 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+
+32K | CPU experts 16 | draft 3
+Runtime evidence (check for overrides and separate draft context):
+0.01.239.800 I llama_context: flash_attn            = enabled
+0.01.241.384 I llama_kv_cache:      ROCm0 KV buffer size =   340.00 MiB
+0.01.241.387 I llama_kv_cache: size =  340.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):  170.00 MiB, V (q8_0):  170.00 MiB
+0.01.243.193 I llama_kv_cache:      ROCm0 KV buffer size =    85.00 MiB
+0.01.243.194 I llama_kv_cache: size =   85.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):   85.00 MiB, V (q8_0):    0.00 MiB
+0.01.249.585 W resolve_fused_ops: layer 3 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.249.586 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+0.01.380.601 I llama_context: flash_attn            = enabled
+0.01.381.367 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+0.01.381.369 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+0.01.381.720 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+0.01.381.721 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+0.01.387.936 W resolve_fused_ops: layer 40 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.387.937 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+  Explanation 1: 87.02 t/s
+  Lua 1: 78.17 t/s
+  Lua 2: 92.43 t/s
+  Explanation 2: 81.95 t/s
+  Explanation 3: 84.30 t/s
+  Lua 3: 77.87 t/s
+Draft acceptance: 637/946 (67.3%)
+  Inventory: 5829 prompt tokens, 1447.56 prompt t/s, 58.33 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1457.29 prompt t/s, 67.77 generation t/s, code match True
+Requested FA/K/V auto/f16/f16
+card1: 1.63 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+
+32K | CPU experts 16 | draft 3
+Runtime evidence (check for overrides and separate draft context):
+0.01.234.624 I llama_context: flash_attn            = auto
+0.01.236.446 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+0.01.236.450 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+0.01.238.524 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+0.01.238.527 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+0.01.244.248 I resolve_fused_ops: Flash Attention enabled
+0.01.245.402 W resolve_fused_ops: layer 3 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.245.403 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+0.01.363.481 I llama_context: flash_attn            = auto
+0.01.364.230 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+0.01.364.233 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+0.01.364.846 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+0.01.364.848 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+0.01.370.886 I resolve_fused_ops: Flash Attention enabled
+0.01.370.957 W resolve_fused_ops: layer 40 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.370.958 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+  Explanation 1: 88.27 t/s
+  Lua 1: 91.29 t/s
+  Lua 2: 88.04 t/s
+  Explanation 2: 85.45 t/s
+  Explanation 3: 82.52 t/s
+  Lua 3: 88.36 t/s
+Draft acceptance: 641/918 (69.8%)
+  Inventory: 5829 prompt tokens, 1454.21 prompt t/s, 59.69 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1450.12 prompt t/s, 55.97 generation t/s, code match True
+Original Vulkan Millet is ready again.
+Requested FA/K/V | Prose |   Lua | Long prompt | Long gen | Hit | Short MTP | GiB sampled
+auto/f16/f16     | 85.95 | 88.93 |     1414.68 |    57.32 | 2/2 |     69.8% | 18.47
+on/f16/f16       | 85.68 | 88.38 |     1461.09 |    58.01 | 2/2 |     69.8% | 18.47
+on/q8_0/f16      | 88.65 | 79.26 |     1444.48 |    59.85 | 2/2 |     66.2% | 18.27
+on/q8_0/q8_0     | 84.30 | 78.17 |     1452.42 |    63.05 | 2/2 |     67.3% | 18.11
+auto/f16/f16     | 85.45 | 88.36 |     1452.17 |    57.83 | 2/2 |     69.8% | 18.47
+Medians in tokens/s. Compare both auto controls for drift. A code match is only a smoke test.

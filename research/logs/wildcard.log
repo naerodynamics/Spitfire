@@ -1,0 +1,613 @@
+Temporary GPU trials use label=disable, read-only models and no network. Do not switch profiles during testing.
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+version: 1.1.1-dev (build 0, commit 6790357d4)
+built with GNU 13.3.0 for Linux x86_64
+
+matched a99c122a196b2d3766f85335119de39dee6a9ad0b9f8c39fc198d14f06b73037 Available devices:
+  ROCm0: AMD Radeon RX 7900 XT (20464 MiB, 20410 MiB free)
+  ROCm1: AMD Radeon Graphics (30954 MiB, 30946 MiB free)
+
+Stopping Millet temporarily. Recovery if interrupted: podman start millet4-llama
+Pass 1 of 12 | CPU, MTP, requested KV (13, 2, 'f16')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 13 draft 2 f16 projected free 1.78 GiB
+
+32K | CPU experts 13 | draft 2
+After load: 17.82 GiB VRAM used
+  Explanation 1: 94.71 t/s | 160 tokens | response bebd97bbc4822be3
+  Lua 1: 92.43 t/s | 160 tokens | response d4b4b07d9b5cde71
+  Lua 2: 93.22 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 89.24 t/s | 160 tokens | response 37cdbeb26300b953
+  Explanation 3: 91.52 t/s | 160 tokens | response ff31a3f75e5bbfd5
+  Lua 3: 93.77 t/s | 160 tokens | response d4b4b07d9b5cde71
+Draft acceptance: 592/716 (82.7%)
+  Inventory: 5829 prompt tokens, 1470.52 prompt t/s, 71.72 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1608.88 prompt t/s, 67.13 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1607.26 prompt t/s, 68.71 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.537.158 I load_tensors:   CPU_Mapped model buffer size =  3040.00 MiB
+  server: 0.00.537.158 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.537.158 I load_tensors:   CPU_Mapped model buffer size =  1936.00 MiB
+  server: 0.00.537.159 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.537.159 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.537.160 I load_tensors:        ROCm0 model buffer size = 16320.16 MiB
+  server: 0.00.537.160 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.203.567 I llama_context: flash_attn            = enabled
+  server: 0.01.203.849 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.206.582 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.206.586 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.206.818 I llama_memory_recurrent:      ROCm0 RS buffer size =    68.13 MiB
+  server: 0.01.208.760 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+  server: 0.01.208.762 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.238.745 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.238.747 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.361.356 I llama_context: flash_attn            = enabled
+  server: 0.01.361.586 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.362.131 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.362.134 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.362.503 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.362.504 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.375.266 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.375.267 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.377.369 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.377.980 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.377.982 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.155.440 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.155.443 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 13 draft 2 f16 | prose 91.52 | Lua 93.22 peak 93.77 | prefill 1607.26 long decode 68.71 | hits 3/3 | MTP 82.7% | sampled used 18.11 GiB | score 80.03
+Pass 2 of 12 | CPU, MTP, requested KV (13, 3, 'f16')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 13 draft 3 f16 projected free 1.78 GiB
+
+32K | CPU experts 13 | draft 3
+After load: 17.82 GiB VRAM used
+  Explanation 1: 94.26 t/s | 160 tokens | response 37cdbeb26300b953
+  Lua 1: 86.68 t/s | 160 tokens | response a67bcf33f6ef1021
+  Lua 2: 92.31 t/s | 160 tokens | response d5bb547cd7fc41c9
+  Explanation 2: 96.37 t/s | 160 tokens | response f5ba9cbbda439f7b
+  Explanation 3: 92.45 t/s | 160 tokens | response 60fe701f2ae620aa
+  Lua 3: 84.58 t/s | 160 tokens | response 30619e43a57bc377
+Draft acceptance: 634/948 (66.9%)
+  Inventory: 5829 prompt tokens, 1607.44 prompt t/s, 65.05 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1670.37 prompt t/s, 63.51 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1615.26 prompt t/s, 71.41 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.470.461 I load_tensors:   CPU_Mapped model buffer size =  3040.00 MiB
+  server: 0.00.470.461 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.470.461 I load_tensors:   CPU_Mapped model buffer size =  1936.00 MiB
+  server: 0.00.470.462 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.470.462 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.470.463 I load_tensors:        ROCm0 model buffer size = 16320.16 MiB
+  server: 0.00.470.463 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.143.738 I llama_context: flash_attn            = enabled
+  server: 0.01.143.982 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.145.575 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.145.579 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.145.866 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.01.146.427 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+  server: 0.01.146.430 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.168.982 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.168.984 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.287.663 I llama_context: flash_attn            = enabled
+  server: 0.01.287.915 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.288.469 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.288.471 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.288.823 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.288.825 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.299.986 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.299.988 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.300.343 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.301.088 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.301.089 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.108.835 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.108.838 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 13 draft 3 f16 | prose 94.26 | Lua 86.68 peak 92.31 | prefill 1615.26 long decode 65.05 | hits 3/3 | MTP 66.9% | sampled used 18.11 GiB | score 75.09
+Pass 3 of 12 | CPU, MTP, requested KV (12, 2, 'f16')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 2 f16 projected free 1.23 GiB
+
+32K | CPU experts 12 | draft 2
+After load: 18.27 GiB VRAM used
+  Explanation 1: 83.80 t/s | 160 tokens | response 836e5c9bea73c142
+  Lua 1: 95.63 t/s | 160 tokens | response b0076d04984fad60
+  Lua 2: 97.81 t/s | 160 tokens | response a3f154fca2a5419b
+  Explanation 2: 95.74 t/s | 160 tokens | response 4a1e94652ca4a64e
+  Explanation 3: 87.71 t/s | 160 tokens | response e55cc265f0072589
+  Lua 3: 95.82 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 579/742 (78.0%)
+  Inventory: 5829 prompt tokens, 1652.04 prompt t/s, 66.88 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1665.57 prompt t/s, 73.11 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1671.10 prompt t/s, 70.02 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.487.151 I load_tensors:   CPU_Mapped model buffer size =  2752.00 MiB
+  server: 0.00.487.152 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.487.152 I load_tensors:   CPU_Mapped model buffer size =  1760.00 MiB
+  server: 0.00.487.152 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.487.153 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.487.153 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.487.154 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.171.692 I llama_context: flash_attn            = enabled
+  server: 0.01.171.923 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.173.125 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.173.128 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.173.362 I llama_memory_recurrent:      ROCm0 RS buffer size =    68.13 MiB
+  server: 0.01.173.773 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+  server: 0.01.173.775 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.196.653 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.196.655 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.314.369 I llama_context: flash_attn            = enabled
+  server: 0.01.314.633 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.315.172 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.315.174 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.315.544 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.315.546 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.328.204 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.328.206 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.328.557 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.329.271 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.329.272 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.108.272 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.108.275 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 12 draft 2 f16 | prose 87.71 | Lua 95.82 peak 97.81 | prefill 1665.57 long decode 70.02 | hits 3/3 | MTP 78.0% | sampled used 18.56 GiB | score 81.91
+Pass 4 of 12 | CPU, MTP, requested KV (12, 2, 'q8_0')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 2 q8_0 projected free 1.23 GiB
+
+32K | CPU experts 12 | draft 2
+After load: 17.92 GiB VRAM used
+  Explanation 1: 93.01 t/s | 160 tokens | response 1e49f7a87f506890
+  Lua 1: 96.05 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 91.70 t/s | 160 tokens | response fa58b2d9479e2720
+  Explanation 2: 93.40 t/s | 160 tokens | response 1e49f7a87f506890
+  Explanation 3: 98.22 t/s | 160 tokens | response aaad211f000c9abf
+  Lua 3: 86.00 t/s | 160 tokens | response 72315a393efd3679
+Draft acceptance: 585/734 (79.7%)
+  Inventory: 5829 prompt tokens, 1663.49 prompt t/s, 69.24 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1715.63 prompt t/s, 72.98 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1668.53 prompt t/s, 68.89 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.470.294 I load_tensors:   CPU_Mapped model buffer size =  2752.00 MiB
+  server: 0.00.470.295 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.470.295 I load_tensors:   CPU_Mapped model buffer size =  1760.00 MiB
+  server: 0.00.470.295 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.470.296 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.470.296 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.470.297 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.160.654 I llama_context: flash_attn            = enabled
+  server: 0.01.160.894 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.161.825 I llama_kv_cache:      ROCm0 KV buffer size =   340.00 MiB
+  server: 0.01.161.829 I llama_kv_cache: size =  340.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):  170.00 MiB, V (q8_0):  170.00 MiB
+  server: 0.01.161.949 I init_rotation:      ROCm0 rotation buffer size =     2.66 MiB
+  server: 0.01.162.933 I llama_memory_recurrent:      ROCm0 RS buffer size =    68.13 MiB
+  server: 0.01.163.722 I llama_kv_cache:      ROCm0 KV buffer size =    85.00 MiB
+  server: 0.01.163.723 I llama_kv_cache: size =   85.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):   85.00 MiB, V (q8_0):    0.00 MiB
+  server: 0.01.163.855 I init_rotation:      ROCm0 rotation buffer size =     2.50 MiB
+  server: 0.01.187.176 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.187.178 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.303.442 I llama_context: flash_attn            = enabled
+  server: 0.01.303.686 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.304.231 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.304.233 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.304.578 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.304.580 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.316.156 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.316.158 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.316.508 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.317.222 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.317.224 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.116.384 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.116.387 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 12 draft 2 q8_0 | prose 93.40 | Lua 91.70 peak 96.05 | prefill 1668.53 long decode 69.24 | hits 3/3 | MTP 79.7% | sampled used 18.21 GiB | score 79.69
+Pass 5 of 12 | CPU, MTP, requested KV (12, 3, 'q8_0')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 3 q8_0 projected free 1.23 GiB
+
+32K | CPU experts 12 | draft 3
+After load: 17.92 GiB VRAM used
+  Explanation 1: 83.20 t/s | 160 tokens | response 9c2a36d5d3d97efd
+  Lua 1: 89.67 t/s | 160 tokens | response c932b9c21534e7d8
+  Lua 2: 88.47 t/s | 160 tokens | response 499896bbcf597e6e
+  Explanation 2: 91.34 t/s | 160 tokens | response 2eb417f31583bcb2
+  Explanation 3: 94.51 t/s | 160 tokens | response 4784ce941fb9f29a
+  Lua 3: 88.22 t/s | 160 tokens | response 3e67ce719cb18744
+Draft acceptance: 621/983 (63.2%)
+  Inventory: 5829 prompt tokens, 1704.98 prompt t/s, 63.84 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1736.90 prompt t/s, 66.62 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1742.34 prompt t/s, 62.98 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.468.860 I load_tensors:   CPU_Mapped model buffer size =  2752.00 MiB
+  server: 0.00.468.861 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.468.861 I load_tensors:   CPU_Mapped model buffer size =  1760.00 MiB
+  server: 0.00.468.861 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.468.862 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.468.862 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.468.863 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.159.791 I llama_context: flash_attn            = enabled
+  server: 0.01.160.094 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.161.031 I llama_kv_cache:      ROCm0 KV buffer size =   340.00 MiB
+  server: 0.01.161.034 I llama_kv_cache: size =  340.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):  170.00 MiB, V (q8_0):  170.00 MiB
+  server: 0.01.161.105 I init_rotation:      ROCm0 rotation buffer size =     2.66 MiB
+  server: 0.01.161.940 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.01.162.627 I llama_kv_cache:      ROCm0 KV buffer size =    85.00 MiB
+  server: 0.01.162.628 I llama_kv_cache: size =   85.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):   85.00 MiB, V (q8_0):    0.00 MiB
+  server: 0.01.162.850 I init_rotation:      ROCm0 rotation buffer size =     2.50 MiB
+  server: 0.01.186.612 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.186.615 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.302.858 I llama_context: flash_attn            = enabled
+  server: 0.01.303.123 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.303.693 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.303.696 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.304.044 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.304.046 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.316.183 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.316.185 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.316.534 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.317.247 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.317.249 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.125.370 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.125.372 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 12 draft 3 q8_0 | prose 91.34 | Lua 88.47 peak 89.67 | prefill 1736.90 long decode 63.84 | hits 3/3 | MTP 63.2% | sampled used 18.21 GiB | score 75.15
+Pass 6 of 12 | CPU, MTP, requested KV (12, 3, 'f16')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 3 f16 projected free 1.23 GiB
+
+32K | CPU experts 12 | draft 3
+After load: 18.27 GiB VRAM used
+  Explanation 1: 95.79 t/s | 160 tokens | response 1445b98b81c67628
+  Lua 1: 99.41 t/s | 160 tokens | response 13425118dd610ddf
+  Lua 2: 98.63 t/s | 160 tokens | response 6fcbbff4a7723379
+  Explanation 2: 95.84 t/s | 160 tokens | response 39b1937797935936
+  Explanation 3: 79.76 t/s | 160 tokens | response e618401c3776b8c4
+  Lua 3: 100.99 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 634/945 (67.1%)
+  Inventory: 5829 prompt tokens, 1707.36 prompt t/s, 69.97 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1738.96 prompt t/s, 62.90 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1743.91 prompt t/s, 66.17 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.469.177 I load_tensors:   CPU_Mapped model buffer size =  2752.00 MiB
+  server: 0.00.469.177 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.469.178 I load_tensors:   CPU_Mapped model buffer size =  1760.00 MiB
+  server: 0.00.469.178 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.469.178 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.469.179 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.469.179 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.162.799 I llama_context: flash_attn            = enabled
+  server: 0.01.163.055 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.164.638 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.164.642 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.164.993 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.01.165.569 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+  server: 0.01.165.571 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.193.358 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.193.361 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.310.250 I llama_context: flash_attn            = enabled
+  server: 0.01.310.526 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.311.078 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.311.081 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.311.434 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.311.436 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.324.914 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.324.916 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.325.263 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.325.978 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.325.979 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.122.300 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.122.302 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 12 draft 3 f16 | prose 95.79 | Lua 99.41 peak 100.99 | prefill 1738.96 long decode 66.17 | hits 3/3 | MTP 67.1% | sampled used 18.56 GiB | score 81.10
+Pass 7 of 12 | CPU, MTP, requested KV (12, 3, 'f16')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 3 f16 projected free 1.23 GiB
+
+32K | CPU experts 12 | draft 3
+After load: 18.27 GiB VRAM used
+  Explanation 1: 97.14 t/s | 160 tokens | response 1445b98b81c67628
+  Lua 1: 100.76 t/s | 160 tokens | response 13425118dd610ddf
+  Lua 2: 98.97 t/s | 160 tokens | response 6fcbbff4a7723379
+  Explanation 2: 97.35 t/s | 160 tokens | response 39b1937797935936
+  Explanation 3: 82.19 t/s | 160 tokens | response e618401c3776b8c4
+  Lua 3: 101.11 t/s | 160 tokens | response a6f74229efe142ce
+Draft acceptance: 634/945 (67.1%)
+  Inventory: 5829 prompt tokens, 1694.51 prompt t/s, 71.54 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1670.96 prompt t/s, 63.71 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1744.90 prompt t/s, 67.75 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.469.140 I load_tensors:   CPU_Mapped model buffer size =  2752.00 MiB
+  server: 0.00.469.140 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.469.140 I load_tensors:   CPU_Mapped model buffer size =  1760.00 MiB
+  server: 0.00.469.141 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.469.141 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.469.142 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.469.142 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.161.129 I llama_context: flash_attn            = enabled
+  server: 0.01.161.377 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.162.963 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.162.966 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.163.253 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.01.164.002 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+  server: 0.01.164.004 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.188.969 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.188.971 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.306.868 I llama_context: flash_attn            = enabled
+  server: 0.01.307.140 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.307.693 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.307.695 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.308.047 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.308.048 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.322.493 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.322.495 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.322.844 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.323.563 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.323.565 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.129.966 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.129.969 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 12 draft 3 f16 | prose 97.14 | Lua 100.76 peak 101.11 | prefill 1694.51 long decode 67.75 | hits 3/3 | MTP 67.1% | sampled used 18.56 GiB | score 82.62
+Pass 8 of 12 | CPU, MTP, requested KV (12, 3, 'q8_0')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 3 q8_0 projected free 1.23 GiB
+
+32K | CPU experts 12 | draft 3
+After load: 17.92 GiB VRAM used
+  Explanation 1: 85.32 t/s | 160 tokens | response 9c2a36d5d3d97efd
+  Lua 1: 90.41 t/s | 160 tokens | response c932b9c21534e7d8
+  Lua 2: 90.37 t/s | 160 tokens | response 499896bbcf597e6e
+  Explanation 2: 93.30 t/s | 160 tokens | response 2eb417f31583bcb2
+  Explanation 3: 96.23 t/s | 160 tokens | response 4784ce941fb9f29a
+  Lua 3: 90.70 t/s | 160 tokens | response 3e67ce719cb18744
+Draft acceptance: 621/983 (63.2%)
+  Inventory: 5829 prompt tokens, 1649.29 prompt t/s, 64.59 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1663.23 prompt t/s, 67.57 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1667.09 prompt t/s, 64.54 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.466.105 I load_tensors:   CPU_Mapped model buffer size =  2752.00 MiB
+  server: 0.00.466.105 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.466.106 I load_tensors:   CPU_Mapped model buffer size =  1760.00 MiB
+  server: 0.00.466.106 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.466.106 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.466.107 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.466.107 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.156.993 I llama_context: flash_attn            = enabled
+  server: 0.01.157.252 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.158.196 I llama_kv_cache:      ROCm0 KV buffer size =   340.00 MiB
+  server: 0.01.158.199 I llama_kv_cache: size =  340.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):  170.00 MiB, V (q8_0):  170.00 MiB
+  server: 0.01.158.345 I init_rotation:      ROCm0 rotation buffer size =     2.66 MiB
+  server: 0.01.159.243 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.01.159.979 I llama_kv_cache:      ROCm0 KV buffer size =    85.00 MiB
+  server: 0.01.159.981 I llama_kv_cache: size =   85.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):   85.00 MiB, V (q8_0):    0.00 MiB
+  server: 0.01.160.135 I init_rotation:      ROCm0 rotation buffer size =     2.50 MiB
+  server: 0.01.183.274 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.183.276 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.300.503 I llama_context: flash_attn            = enabled
+  server: 0.01.300.770 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.301.314 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.301.317 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.301.674 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.301.676 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.316.152 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.316.154 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.316.505 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.317.211 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.317.212 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.109.847 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.109.850 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 12 draft 3 q8_0 | prose 93.30 | Lua 90.41 peak 90.70 | prefill 1663.23 long decode 64.59 | hits 3/3 | MTP 63.2% | sampled used 18.21 GiB | score 76.42
+Pass 9 of 12 | CPU, MTP, requested KV (12, 2, 'q8_0')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 2 q8_0 projected free 1.23 GiB
+
+32K | CPU experts 12 | draft 2
+After load: 17.92 GiB VRAM used
+  Explanation 1: 92.71 t/s | 160 tokens | response 1e49f7a87f506890
+  Lua 1: 95.84 t/s | 160 tokens | response a6f74229efe142ce
+  Lua 2: 93.11 t/s | 160 tokens | response fa58b2d9479e2720
+  Explanation 2: 93.46 t/s | 160 tokens | response 1e49f7a87f506890
+  Explanation 3: 97.69 t/s | 160 tokens | response aaad211f000c9abf
+  Lua 3: 86.09 t/s | 160 tokens | response 72315a393efd3679
+Draft acceptance: 585/734 (79.7%)
+  Inventory: 5829 prompt tokens, 1703.32 prompt t/s, 69.93 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1664.81 prompt t/s, 73.12 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1742.17 prompt t/s, 69.45 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.470.657 I load_tensors:   CPU_Mapped model buffer size =  2752.00 MiB
+  server: 0.00.470.657 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.470.658 I load_tensors:   CPU_Mapped model buffer size =  1760.00 MiB
+  server: 0.00.470.658 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.470.658 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.470.659 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.470.659 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.162.369 I llama_context: flash_attn            = enabled
+  server: 0.01.162.626 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.163.557 I llama_kv_cache:      ROCm0 KV buffer size =   340.00 MiB
+  server: 0.01.163.561 I llama_kv_cache: size =  340.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):  170.00 MiB, V (q8_0):  170.00 MiB
+  server: 0.01.163.633 I init_rotation:      ROCm0 rotation buffer size =     2.66 MiB
+  server: 0.01.164.519 I llama_memory_recurrent:      ROCm0 RS buffer size =    68.13 MiB
+  server: 0.01.165.170 I llama_kv_cache:      ROCm0 KV buffer size =    85.00 MiB
+  server: 0.01.165.172 I llama_kv_cache: size =   85.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (q8_0):   85.00 MiB, V (q8_0):    0.00 MiB
+  server: 0.01.165.230 I init_rotation:      ROCm0 rotation buffer size =     2.50 MiB
+  server: 0.01.192.632 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.192.634 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.310.047 I llama_context: flash_attn            = enabled
+  server: 0.01.310.373 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.310.926 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.310.928 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.311.273 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.311.274 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.324.418 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.324.420 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.324.774 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.325.483 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.325.485 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.112.652 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.112.654 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 12 draft 2 q8_0 | prose 93.46 | Lua 93.11 peak 95.84 | prefill 1703.32 long decode 69.93 | hits 3/3 | MTP 79.7% | sampled used 18.21 GiB | score 80.69
+Pass 10 of 12 | CPU, MTP, requested KV (12, 2, 'f16')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 12 draft 2 f16 projected free 1.23 GiB
+
+32K | CPU experts 12 | draft 2
+After load: 18.27 GiB VRAM used
+  Explanation 1: 84.99 t/s | 160 tokens | response 836e5c9bea73c142
+  Lua 1: 95.95 t/s | 160 tokens | response b0076d04984fad60
+  Lua 2: 97.71 t/s | 160 tokens | response a3f154fca2a5419b
+  Explanation 2: 96.66 t/s | 160 tokens | response 4a1e94652ca4a64e
+  Explanation 3: 89.74 t/s | 160 tokens | response e55cc265f0072589
+  Lua 3: 96.57 t/s | 160 tokens | response b01afa653d1e4526
+Draft acceptance: 579/742 (78.0%)
+  Inventory: 5829 prompt tokens, 1707.43 prompt t/s, 67.97 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1738.30 prompt t/s, 74.42 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1743.58 prompt t/s, 71.47 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.469.982 I load_tensors:   CPU_Mapped model buffer size =  2752.00 MiB
+  server: 0.00.469.982 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.469.983 I load_tensors:   CPU_Mapped model buffer size =  1760.00 MiB
+  server: 0.00.469.983 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.469.983 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.469.984 I load_tensors:        ROCm0 model buffer size = 16784.16 MiB
+  server: 0.00.469.984 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.161.556 I llama_context: flash_attn            = enabled
+  server: 0.01.161.819 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.164.958 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.164.962 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.165.316 I llama_memory_recurrent:      ROCm0 RS buffer size =    68.13 MiB
+  server: 0.01.167.409 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+  server: 0.01.167.410 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.196.902 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.196.904 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.313.620 I llama_context: flash_attn            = enabled
+  server: 0.01.313.873 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.314.422 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.314.424 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.314.776 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.314.777 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.326.937 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.326.939 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.327.379 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.328.108 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.328.109 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.125.836 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.125.839 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 12 draft 2 f16 | prose 89.74 | Lua 96.57 peak 97.71 | prefill 1738.30 long decode 71.47 | hits 3/3 | MTP 78.0% | sampled used 18.56 GiB | score 83.08
+Pass 11 of 12 | CPU, MTP, requested KV (13, 3, 'f16')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 13 draft 3 f16 projected free 1.78 GiB
+
+32K | CPU experts 13 | draft 3
+After load: 17.82 GiB VRAM used
+  Explanation 1: 97.42 t/s | 160 tokens | response 37cdbeb26300b953
+  Lua 1: 87.55 t/s | 160 tokens | response a67bcf33f6ef1021
+  Lua 2: 95.35 t/s | 160 tokens | response d5bb547cd7fc41c9
+  Explanation 2: 98.33 t/s | 160 tokens | response f5ba9cbbda439f7b
+  Explanation 3: 95.32 t/s | 160 tokens | response 60fe701f2ae620aa
+  Lua 3: 86.71 t/s | 160 tokens | response 30619e43a57bc377
+Draft acceptance: 634/948 (66.9%)
+  Inventory: 5829 prompt tokens, 1593.39 prompt t/s, 65.59 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1602.60 prompt t/s, 64.40 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1679.41 prompt t/s, 72.97 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.472.851 I load_tensors:   CPU_Mapped model buffer size =  3040.00 MiB
+  server: 0.00.472.852 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.472.852 I load_tensors:   CPU_Mapped model buffer size =  1936.00 MiB
+  server: 0.00.472.852 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.472.853 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.472.853 I load_tensors:        ROCm0 model buffer size = 16320.16 MiB
+  server: 0.00.472.853 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.146.603 I llama_context: flash_attn            = enabled
+  server: 0.01.146.850 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.148.427 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.148.431 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.148.797 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+  server: 0.01.149.407 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+  server: 0.01.149.409 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.172.147 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.172.149 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.290.020 I llama_context: flash_attn            = enabled
+  server: 0.01.290.279 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.290.837 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.290.840 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.291.196 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.291.197 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.304.535 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.304.537 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.304.880 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.305.593 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.305.595 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.125.153 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.125.156 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 13 draft 3 f16 | prose 97.42 | Lua 87.55 peak 95.35 | prefill 1602.60 long decode 65.59 | hits 3/3 | MTP 66.9% | sampled used 18.11 GiB | score 75.78
+Pass 12 of 12 | CPU, MTP, requested KV (13, 2, 'f16')
+card1: 0.07 / 19.98 GiB
+card0: 0.02 / 2.00 GiB
+CPU 13 draft 2 f16 projected free 1.78 GiB
+
+32K | CPU experts 13 | draft 2
+After load: 17.82 GiB VRAM used
+  Explanation 1: 95.67 t/s | 160 tokens | response bebd97bbc4822be3
+  Lua 1: 92.74 t/s | 160 tokens | response d4b4b07d9b5cde71
+  Lua 2: 94.13 t/s | 160 tokens | response b01afa653d1e4526
+  Explanation 2: 91.42 t/s | 160 tokens | response 37cdbeb26300b953
+  Explanation 3: 91.19 t/s | 160 tokens | response ff31a3f75e5bbfd5
+  Lua 3: 92.62 t/s | 160 tokens | response d4b4b07d9b5cde71
+Draft acceptance: 592/716 (82.7%)
+  Inventory: 5829 prompt tokens, 1591.44 prompt t/s, 71.85 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1599.38 prompt t/s, 67.15 generation t/s, code match True
+  Inventory: 5829 prompt tokens, 1680.78 prompt t/s, 69.19 generation t/s, code match True
+No recognized conversion warning in sampled logs. Dispatch unverified.
+  server: 0.00.467.635 I load_tensors:   CPU_Mapped model buffer size =  3040.00 MiB
+  server: 0.00.467.636 I load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+  server: 0.00.467.636 I load_tensors:   CPU_Mapped model buffer size =  1936.00 MiB
+  server: 0.00.467.636 I load_tensors:   CPU_Mapped model buffer size =   352.00 MiB
+  server: 0.00.467.637 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+  server: 0.00.467.637 I load_tensors:        ROCm0 model buffer size = 16320.16 MiB
+  server: 0.00.467.638 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+  server: 0.01.139.293 I llama_context: flash_attn            = enabled
+  server: 0.01.139.554 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.141.166 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+  server: 0.01.141.169 I llama_kv_cache: size =  640.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+  server: 0.01.141.539 I llama_memory_recurrent:      ROCm0 RS buffer size =    68.13 MiB
+  server: 0.01.142.096 I llama_kv_cache:      ROCm0 KV buffer size =   160.00 MiB
+  server: 0.01.142.097 I llama_kv_cache: size =  160.00 MiB ( 32768 cells,  10 layers,  1/1 seqs), K (f16):  160.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.165.146 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.01.165.148 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+  server: 0.01.284.526 I llama_context: flash_attn            = enabled
+  server: 0.01.284.848 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+  server: 0.01.285.382 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+  server: 0.01.285.385 I llama_kv_cache: size =   64.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   32.00 MiB, V (f16):   32.00 MiB
+  server: 0.01.285.734 I llama_kv_cache:      ROCm0 KV buffer size =    16.00 MiB
+  server: 0.01.285.735 I llama_kv_cache: size =   16.00 MiB ( 32768 cells,   1 layers,  1/1 seqs), K (f16):   16.00 MiB, V (f16):    0.00 MiB
+  server: 0.01.299.237 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.299.239 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.01.299.590 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+  server: 0.01.300.299 I sched_reserve:      ROCm0 compute buffer size =   124.88 MiB
+  server: 0.01.300.301 I sched_reserve:  ROCm_Host compute buffer size =    28.56 MiB
+  server: 0.02.123.664 I sched_reserve:      ROCm0 compute buffer size =   403.27 MiB
+  server: 0.02.123.667 I sched_reserve:  ROCm_Host compute buffer size =    28.60 MiB
+CPU 13 draft 2 f16 | prose 91.42 | Lua 92.74 peak 94.13 | prefill 1599.38 long decode 69.19 | hits 3/3 | MTP 82.7% | sampled used 18.11 GiB | score 80.10
+Restoring Millet
+Original Millet healthy
+LIGHTS OFF | b13235 native | 32768 | Flash Attention on | 6 threads
+Two-pass medians. Score = geometric mean of Lua and long decode, requires all hits.
+CPU 13 draft 2 f16 | prose 91.47 | Lua 92.98 peak 94.13 | prefill 1603.32 long decode 68.95 | hits 6/6 | MTP 82.7% | sampled used 18.11 GiB | score 80.07
+CPU 13 draft 3 f16 | prose 95.85 | Lua 87.13 peak 95.35 | prefill 1611.35 long decode 65.32 | hits 6/6 | MTP 66.9% | sampled used 18.11 GiB | score 75.44
+CPU 12 draft 2 f16 | prose 88.72 | Lua 96.26 peak 97.81 | prefill 1689.27 long decode 70.74 | hits 6/6 | MTP 78.0% | sampled used 18.56 GiB | score 82.52
+CPU 12 draft 2 q8_0 | prose 93.43 | Lua 92.41 peak 96.05 | prefill 1685.92 long decode 69.69 | hits 6/6 | MTP 79.7% | sampled used 18.21 GiB | score 80.25
+CPU 12 draft 3 q8_0 | prose 92.32 | Lua 90.02 peak 90.70 | prefill 1686.04 long decode 64.56 | hits 6/6 | MTP 63.2% | sampled used 18.21 GiB | score 76.23
+CPU 12 draft 3 f16 | prose 95.82 | Lua 100.09 peak 101.11 | prefill 1723.16 long decode 66.96 | hits 6/6 | MTP 67.1% | sampled used 18.56 GiB | score 81.86
+MTP 2 Q8 score vs F16: -2.75%
+Different short outputs. Results include workload variation.
+MTP 3 Q8 score vs F16: -6.88%
+Different short outputs. Results include workload variation.
+Lua median leader (12, 3, 'f16') 100.09 t/s
+Long decode leader (12, 2, 'f16') 70.74 t/s
+Highest balanced score (requested settings only, not installed): --n-cpu-moe 12 --spec-type draft-mtp --spec-draft-n-max 2 --threads 6 -c 32768 --flash-attn on --cache-type-k f16 --cache-type-v f16
+Sampled VRAM only. Check conversion warnings. Retrieval is a smoke test.
